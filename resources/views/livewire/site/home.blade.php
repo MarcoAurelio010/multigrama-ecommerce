@@ -1,5 +1,5 @@
 <div>
-    <a class="btn--whatsapp" href=""><img src="{{asset('img/default-assets/rodape_whatsapp_icn.svg')}}" alt="Whatsapp"></a>
+    <a class="btn--whatsapp" href="https://api.whatsapp.com/send?phone=5519997492152" target="_blank"><img src="{{asset('img/default-assets/rodape_whatsapp_icn.svg')}}" alt="Whatsapp"></a>
 
     <section class="pre-slider">
        @livewire('components.benefits-slider.benefits')
@@ -19,7 +19,9 @@
         <livewire:components.products.home.product-list :realeses="'desc'" :limit="8" :key="'list_products_realeses'"/>
     </section>
     
-    <section class="parallax__separator"></section>
+    <section class="parallax__separator">
+        Kfezinho; mais que um produto, uma cultura.
+    </section>
     
     <section class="container products-featured separator">
         <h2 class="title">Produtos <span>em destaque</span></h2>
@@ -32,12 +34,10 @@
         <a class="btn btn__cta" href="{{route('site.post.list')}}">Ver mais</a>
     </section>
 
-    <section class="newsletter separator" id="newsletter">
-        @livewire('components.newsletter.newsletter')
-    </section>
-
     {{-- <section class="instagram container separator" id="instagram">
         <h2 class="title"><span>Siga-nos no instagram</span></h2>
         @livewire('components.instagram.instagram-posts')
     </section> --}}
+
+    <hr class="separator">
 </div>

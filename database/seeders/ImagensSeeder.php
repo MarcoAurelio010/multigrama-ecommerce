@@ -18,7 +18,7 @@ class ImagensSeeder extends Seeder
         DB::table('imagens')->insert([
             [
                 'id' => 1,
-                'source' => 'regata_vermelha.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 1,
                 'created_at' => now(),
@@ -26,7 +26,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 2,
-                'source' => 'regata_vermelha.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 1,
                 'created_at' => now(),
@@ -34,7 +34,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 3,
-                'source' => 'regata_vermelha.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 5,
                 'created_at' => now(),
@@ -42,7 +42,7 @@ class ImagensSeeder extends Seeder
             ], 
             [
                 'id' => 4,
-                'source' => 'regata_azul.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 4,
                 'created_at' => now(),
@@ -50,7 +50,7 @@ class ImagensSeeder extends Seeder
             ], 
             [
                 'id' => 5,
-                'source' => 'regata_azul.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 4,
                 'created_at' => now(),
@@ -58,7 +58,7 @@ class ImagensSeeder extends Seeder
             ], 
             [
                 'id' => 6,
-                'source' => 'regata_vermelha.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => 5,
                 'created_at' => now(),
@@ -66,7 +66,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 7,
-                'source' => 'regata_listagem.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => null,
                 'created_at' => now(),
@@ -74,7 +74,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 8,
-                'source' => 'regata_listagem.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 1,
                 'id_produto_combinado' => null,
                 'created_at' => now(),
@@ -82,7 +82,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 9,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 2,
                 'id_produto_combinado' => null,
                 'created_at' => now(),
@@ -90,7 +90,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 10,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 2,
                 'id_produto_combinado' => null,
                 'created_at' => now(),
@@ -98,7 +98,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 11,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 2,
                 'id_produto_combinado' => 2,
                 'created_at' => now(),
@@ -106,7 +106,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 12,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 2,
                 'id_produto_combinado' => 2,
                 'created_at' => now(),
@@ -114,7 +114,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 13,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 3,
                 'id_produto_combinado' => null,
                 'created_at' => now(),
@@ -122,7 +122,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 14,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 3,
                 'id_produto_combinado' => 3,
                 'created_at' => now(),
@@ -130,7 +130,7 @@ class ImagensSeeder extends Seeder
             ],
             [
                 'id' => 15,
-                'source' => 'Banner_Calcado_img.jpg',
+                'source' => 'produto_img.jpg',
                 'id_produto' => 3,
                 'id_produto_combinado' => 3,
                 'created_at' => now(),

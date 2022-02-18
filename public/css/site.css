@@ -1,4 +1,8 @@
 /* ================HEADER================ */
+i {
+    font-size: 25px;
+}
+
 header {
     position: sticky;
     z-index: 999;
@@ -16,7 +20,7 @@ header {
     box-shadow: 0px 3px 10px #00000029;
     font-weight: 700;
     font-size: var(--fs-text);
-    padding: 0 60px;
+    padding: 5px 60px;
     min-height: 90px;
 }
 
@@ -26,12 +30,16 @@ header {
 
 .content__list,
 .header__input__wrapper {
-    margin-right: 60px;
+    margin-right: 30px;
 }
 
 .logo {
-    font-size: var(--fs-text--variant);
     margin-right: auto;
+    height: 100px;
+}
+
+.logo img {
+    height: 100%;
 }
 
 #btn-mobile {
@@ -44,7 +52,7 @@ header {
 }
 
 .content__item {
-    margin-left: 60px;
+    margin-left: 30px;
 }
 
 .content__item a:hover {
@@ -69,7 +77,7 @@ header {
 
 .header__input::placeholder {
     font-weight: 600;
-    color: var(--clr-header__input__placeholder);
+    color: #707070;
     opacity: 1;
 }
 
@@ -338,8 +346,7 @@ header {
 .carousel__banner {
     display: block;
     width: 100%;
-    min-height: 450px;
-    max-height: 750px;
+    height: calc(90vh - 160px) !important;
     object-fit: cover;
 }
 
@@ -394,6 +401,11 @@ header {
     margin-bottom: 30px;
 }
 
+.carousel__title p {
+    font-size: var(--fs-text);
+    margin-top: 20px;
+}
+
 .swiper-pagination {
     bottom: 30px !important;
 }
@@ -417,6 +429,10 @@ header {
 
 .categorySwiper {
     padding: 0 100px;
+}
+
+#category .swiper-wrapper {
+    padding: 20px 0;
 }
 
 .category__link:hover {
@@ -481,7 +497,7 @@ header {
 
 .product__img {
     width: 100%;
-    height: 140px;
+    height: 320px;
     object-fit: cover;
 }
 
@@ -507,11 +523,17 @@ header {
 
 /* ================PARALLAX SEPARATOR================ */
 .parallax__separator {
-    background: url("../img/demo-project/parallax_casal_img.jpg") no-repeat center top;
+    background: url("../img/kfezinho/parallax.jpg") no-repeat center top;
     background-size: cover;
     background-attachment: fixed;
     width: 100%;
     height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    font-family: var(--ff-title);
+    color: #fff;
 }
 
 /* ================NEWS================ */
@@ -638,7 +660,7 @@ header {
 
 /* ================POST================ */
 .blog__section {
-    background-image: url(../img/demo-project/foto_header_img@2x.jpg);
+    background-image: url(../img/kfezinho/acompanhamentos_img.jpg);
 }
 
 /* ================POST================ */
@@ -1260,6 +1282,7 @@ input::-webkit-inner-spin-button {
 
 .product__especifications h2 {
     font-size: var(--fs-title);
+    margin-bottom: 30px;
 }
 
 /* ================REGISTER================ */
@@ -1529,22 +1552,13 @@ input::-webkit-inner-spin-button {
     display: flex;
 }
 
-.myaccount-options {
+.orders-options {
     display: flex;
     flex-direction: column;
     min-height: 100%;
     width: 25%;
     padding: 100px 30px 0 50px;
     border-right: 1px solid #d6d6d7;
-}
-
-.myaccount-options-mobile {
-    display: none;
-}
-
-.client-container {
-    min-width: 75%;
-    padding: 50px 70px 50px 70px;
 }
 
 .options-container {
@@ -1565,41 +1579,30 @@ input::-webkit-inner-spin-button {
     padding: 35px 0;
 }
 
-.buttons-mydata {
-    display: flex;
-    align-items: center;
-    height: 55px;
-    width: 100%;
-    background: black;
-}
-
-.buttons-mydata img {
-    margin-right: 15px;
-    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(93deg) brightness(103%) contrast(103%);
-}
-
-.buttons-mydata a {
-    display: flex;
-    align-items: center;
-    font-family: var(--ff-body);
-    font-size: var(--fs-text--variant);
-    font-weight: 700;
-    width: 100%;
-    height: 100%;
-    padding-left: 40px;
-    color: white;
-}
-
 .buttons-orders {
     display: flex;
+    justify-content: center;
     align-items: center;
     height: 55px;
     width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 0 10px;
     margin-top: 25px;
 }
 
-.buttons-orders img {
-    margin-right: 15px;
+.buttons-orders i,
+.buttons-orders a {
+    color: #000;
+}
+
+.buttons-orders.active {
+    background: #000;
+}
+
+.buttons-orders.active i,
+.buttons-orders.active a {
+    color: #fff;
 }
 
 .buttons-orders a {
@@ -1608,10 +1611,12 @@ input::-webkit-inner-spin-button {
     font-family: var(--ff-body);
     font-size: var(--fs-text--variant);
     font-weight: 700;
-    width: 100%;
+    width: 14ch;
     height: 100%;
-    padding-left: 40px;
-    color: black;
+}
+
+.orders-content {
+    width: 100%;
 }
 
 .client-data {
@@ -1679,21 +1684,8 @@ input::-webkit-inner-spin-button {
     display: flex;
 }
 
-.orders-options {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    width: 25%;
-    padding: 100px 30px 0 50px;
-    border-right: 1px solid #d6d6d7;
-}
-
-.orders-options-mobile {
-    display: none;
-}
-
 .orders-container {
-    min-width: 75%;
+    width: 75%;
     padding: 50px 70px 50px 70px;
 }
 
@@ -1729,7 +1721,10 @@ input::-webkit-inner-spin-button {
 }
 
 .order-in-shipping-title {
+    min-height: 55px;
+    height: 100%;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     padding: 10px 15px 10px 40px;
     color: white;
@@ -1776,8 +1771,9 @@ input::-webkit-inner-spin-button {
 }
 
 .in-shipping-individual-product img {
-    max-height: 110px;
-
+    height: 80px;
+    width: 80px;
+    object-fit: cover;
 }
 
 .in-shipping-individual-product>div {
@@ -1797,13 +1793,25 @@ input::-webkit-inner-spin-button {
 }
 
 .individual-product-status {
-    display: flex;
+    display: none;
     justify-content: center;
-    padding: 50px 0;
+    padding: 40px 0;
 }
 
-.individual-product-status-mobile {
+.order-in-shipping.active .individual-product-status {
+    display: flex;
+}
+
+.order-in-shipping .la-angle-up {
     display: none;
+}
+
+.order-in-shipping.active .la-angle-down {
+    display: none;
+}
+
+.order-in-shipping.active .la-angle-up {
+    display: block;
 }
 
 .orders-status {
@@ -1872,13 +1880,15 @@ input::-webkit-inner-spin-button {
 }
 
 .order-status-separator {
-    width: 167px;
+    display: flex;
+    flex-grow: 1;
     height: 3px;
     background: #0089AA;
 }
 
 .order-status-pending-separator {
-    width: 167px;
+    display: flex;
+    flex-grow: 1;
     height: 1px;
     background: black;
 }
@@ -2063,4 +2073,32 @@ input::-webkit-inner-spin-button {
 .contact iframe {
     width: 100%;
     margin-bottom: -6px;
+}
+
+/* ================EXCHANGE================ */
+.exchange a {
+    display: flex;
+    align-items: center;
+    font-size: var(--fs-text--variant);
+    text-transform: uppercase;
+    margin: 30px 0 60px 0;
+    font-weight: 700;
+}
+
+.exchange i {
+    font-size: 18px;
+}
+
+.exchange h1 {
+    font-weight: 700;
+    font-size: var(--fs-title);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.exchange-background {
+    width: 100%;
+    height: inherit;
+    background: url('../img/kfezinho/acompanhamentos_img.jpg') no-repeat center;
+    background-size: cover;
 }

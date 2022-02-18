@@ -323,6 +323,12 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     word-wrap: normal !important;
 }
 
+.note-editor .note-toolbar > .note-btn-group, .note-popover .popover-content > .note-btn-group,
+.note-editor .note-toolbar .note-para .note-dropdown-menu > div + div, .note-popover .popover-content .note-para .note-dropdown-menu > div + div {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
 .note-editor:focus-within {
     color: #495057 !important;
     background-color: #fff !important;
@@ -335,7 +341,7 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
 .note-popover .popover-content {
     background: transparent;
     border: none;
-    margin-top: -38px;
+    margin-top: -43px !important;
     display: flex;
     justify-content: flex-end;
 }
@@ -724,15 +730,17 @@ input~.note-editor .note-statusbar {
 }
 
 /* ================Banner Preview================ */
-.banner-preview .owl-carousel--banners {
+.banner-preview .banner-preview-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
 .banner-preview .item {
-    position: relative;
-    text-transform: initial;
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
 }
 
 .banner-preview-mask {
@@ -745,7 +753,9 @@ input~.note-editor .note-statusbar {
 }
 
 .banner-preview .item img {
-    max-width: 100%;
+    height: inherit;
+    width: 100%;
+    object-fit: cover;
     border-radius: 15px;
 }
 
@@ -766,7 +776,7 @@ input~.note-editor .note-statusbar {
 }
 
 .banner-preview .carousel__wrapper.variation1 .carousel__title {
-    max-width: 15ch;
+    max-width: 17ch;
 }
 
 .banner-preview .carousel__wrapper.variation2 {
@@ -787,20 +797,30 @@ input~.note-editor .note-statusbar {
     margin-bottom: 8px;
 }
 
+.banner-preview .carousel__title p {
+    margin-top: 10px;
+    font-size: 6px;
+}
+
 .banner-preview .btn__banner {
     font-size: 9px;
+    width: max-content;
 }
 
 .banner-preview .btn__banner:hover,
 .banner-preview .btn__banner:focus {
     border: 1px solid #fff;
     color: #fff;
+    filter: brightness(1);
     background: transparent;
-    cursor: default;
+    cursor: pointer;
 }
 
 .banner-preview-item {
     position: relative;
+    height: 0;
+    width: 100%;
+    padding-top: 56.25%;
 }
 
 .banner-preview-options {
@@ -810,7 +830,8 @@ input~.note-editor .note-statusbar {
     display: flex;
 }
 
-.banner-preview-options a {
+.banner-preview-options a,
+.banner-preview-options button {
     background: #fff;
     height: 30px;
     width: 30px;
@@ -822,7 +843,9 @@ input~.note-editor .note-statusbar {
 }
 
 .banner-preview-options a:hover,
-.banner-preview-options a:focus {
+.banner-preview-options a:focus,
+.banner-preview-options button:hover,
+.banner-preview-options button:hover {
     filter: brightness(0.9);
 }
 

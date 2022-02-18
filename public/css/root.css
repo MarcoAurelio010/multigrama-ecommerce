@@ -3,20 +3,20 @@
     --clr-body__background: #fff;
     --clr-header: #fff;
     --clr-menu: #fff;
-    --clr-header__link: #21362d;
-    --clr-header__input__placeholder: #21362d;
+    --clr-header__link: #000;
+    --clr-header__input__placeholder: #000;
     --clr-bag__counter__text: #fff;
-    --clr-bag__counter__background: #21362d;
+    --clr-bag__counter__background: #000;
     --clr-menu-bag__background: #fff;
     --clr-menu-bag__text: #212529;
     --clr-pre-slider__text: #fff;
-    --clr-pre-slider__background: #21362d;
+    --clr-pre-slider__background: #000;
     --clr-carousel__text: #fff;
     --clr-category: #212529;
-    --clr-title: #21362d;
+    --clr-title: #000;
     --clr-product__background: #fff;
     --clr-product__text: #212529;
-    --clr-product__bag: #21362d;
+    --clr-product__bag: #000;
     --clr-news: #707070;
     --clr-newsletter__background: #000;
     --clr-newsletter__text: #fff;
@@ -25,13 +25,14 @@
     --clr-footer__text: #212529;
     --clr-copyright__background: #000;
     --clr-copyright__text: #fff;
-    --clr-post-breadcrumb: #21362d;
+    --clr-post-breadcrumb: #000;
     --clr-order-menu: #fff;
 
     --mt-section: 80px;
 
     --ff-body: "Montserrat", sans-serif;
     --ff-alternative: "Open Sans", sans-serif;
+    --ff-title: "looking-flowers-script", serif;
 
     --fs-banner: clamp(2.125rem,
             1.912621359223301rem + 0.9061488673139159vw,
@@ -91,6 +92,10 @@ form {
 
 label {
     text-transform: initial;
+}
+
+hr.separator {
+    background: #eaeaeb;
 }
 
 a {
@@ -219,7 +224,6 @@ input[type=number] {
 .btn__banner {
     border: 1px solid #fff;
     color: #fff;
-    max-width: max-content;
     text-transform: none;
     font-weight: 700;
 }
@@ -227,7 +231,7 @@ input[type=number] {
 .btn__banner:hover,
 .btn__banner:focus {
     background: #fff;
-    color: #21362d;
+    color: #000;
 }
 
 .btn__hollow--dark {
@@ -264,29 +268,29 @@ input[type=number] {
 
 .btn__cta {
     display: block;
-    border: 1px solid #21362d;
-    color: #21362d;
+    border: 1px solid #000;
+    color: #000;
     margin: 40px auto 80px auto;
     font-weight: 700;
 }
 
 .btn__cta:hover,
 .btn__cta:focus {
-    background: #21362d;
+    background: #000;
     color: #fff;
 }
 
 .btn__cta--products {
     display: block;
-    border: 1px solid #21362d;
-    color: #21362d;
+    border: 1px solid #000;
+    color: #000;
     margin: 40px auto 80px auto;
     font-weight: 700;
 }
 
 .btn__cta--products:hover,
 .btn__cta--products:focus {
-    background: #21362d;
+    background: #000;
     color: #fff;
     text-transform: initial;
 }

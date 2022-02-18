@@ -1,5 +1,5 @@
 <div class="header">
-    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/demo-project/menu_sneakers_icn.png')}}" alt="Sneakers, icon">SNEAKERS</a>
+    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_img.png')}}" alt="Kfezinho, icon"></a>
 
     <nav id="nav">
         <button aria-label="Abrir Menu" id="btn-mobile" aria-haspopup="true" aria-controls="menu" aria-expanded="false">

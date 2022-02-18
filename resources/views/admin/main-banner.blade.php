@@ -18,11 +18,11 @@
     @if(count($banners) === 0)
         <p class="text-center">Não há banners cadastrados no momento.</p>
     @endif
-    <div class="owl-carousel owl-carousel--banners">
+    <div class="banner-preview-grid">
         @foreach ($banners as $banner)
             <div class="banner-preview-item">
                 <div class="item">
-                    <img src="@if (!blank($banner->imagem)) {{asset('img/uploads/banners/'.$banner->imagem)}} @else {{asset('img/uploads/banners/banner_placeholder.jpg')}} @endif" class="carousel__banner" alt="Imagem do produto">
+                    <img src="@if (!blank($banner->imagem)) {{asset('img/uploads/banners/'.$banner->imagem)}} @else {{asset('img/uploads/banners/banner_placeholder.jpg')}} @endif" class="carousel__banner" alt="">
                     <div class="carousel__wrapper variation{{$banner->modelo}}">
                         <h1 class="carousel__title">
                             {!!$banner->texto!!}
@@ -35,7 +35,7 @@
                 </div>
                 <div class="banner-preview-mask"></div>
                 <div class="banner-preview-options">
-                    <a href="{{route('admin.banners.variation',['id' => $banner->id])}}" title="Editar modelo">
+                    <a href="{{route('admin.banners.variation',['id' => $banner->id])}}" title="Alinhar">
                         <i class="las la-align-center"></i>
                     </a>
                     <a href="{{route('admin.banners.edit',['id' => $banner->id])}}" title="Editar">

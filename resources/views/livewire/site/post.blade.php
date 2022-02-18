@@ -14,4 +14,6 @@
     @livewire('components.news.news-list',['limit' => 3, 'idPostInView' => $post->id])
 
     <a class="btn btn__cta" href="{{route('site.post.list')}}">Ver mais</a>
+
+    <hr class="separator">
 </div>

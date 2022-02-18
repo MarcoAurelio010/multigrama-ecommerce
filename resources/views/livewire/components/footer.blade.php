@@ -59,18 +59,18 @@
         <div class="footer-information">
             <div>
                 <p class="footer-title">SAC</p>
-                <p class="footer-list"><a href="https://api.whatsapp.com/send?phone=5511930433311" target="_blank">(11) 93043-3311</a> - <a href="mailto:contato@clixs.com.br">contato@clixs.com.br</a></p>
-                <p class="footer-list">Horário de Atendimento: Segunda a sexta das 08:00 às 17:30h e aos sábados das 08:00 às 12:00h</p>
-                <p class="footer-title">SNEAKERS</p>
-                <p class="footer-list">Razão Social/Nome: Sneakers LTDA.</p>
-                <p class="footer-list">CNPJ: 00.000.000/0001-00</p>
-                <p class="footer-list">Endereço: Rua Lorem Ipsum, 001, Lorem Ipsum - Lorem Ipsum, SP</p>
-                <p class="footer-list">CEP: 52.152-100</p>
+                <p class="footer-list"><a href="https://api.whatsapp.com/send?phone=5519997492152" target="_blank">(19) 99749-2152</a> - <a href="mailto:contato@kfezinho.com.br">contato@kfezinho.com.br</a></p>
+                <p class="footer-list">Horário de Atendimento: Segunda à Sábado das 08:00 às 19:00.</p>
+                <p class="footer-title">KFEZINHO</p>
+                <p class="footer-list">Razão Social/Nome: Kfezinho Comercio Virtual de Bebidas Ltda</p>
+                <p class="footer-list">CNPJ: 44.031.405/0001-30</p>
+                <p class="footer-list">Endereço: Rua Francisco da Silva Leme, 201, Torre 1, 303 <br> Bragança Paulista - SP</p>
+                <p class="footer-list">CEP: 12916-593</p>
             </div>
         </div>
     </div>
     <div class="footer-copyright-line">
-        <p class="copyright-line__text">© Copyright 2021 <strong>SNEAKERS</strong> - Todos os Direitos Reservados</p>
+        <p class="copyright-line__text">© Copyright 2021 <strong>KFEZINHO</strong> - Todos os Direitos Reservados</p>
         <a class="copyright-line__text" href="https://www.clixs.com.br/" target="_blank">Powered Byㅤ<img class="copyright-line__image" src="{{asset('img/default-assets/rodape_clix_icn.svg')}}" alt="Logo da Clixs, desenvolvedora da loja"></a>
     </div>
 </div>

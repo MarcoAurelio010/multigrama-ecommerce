@@ -135,12 +135,46 @@ function togglePaymentMethod() {
     }
 }
 
+function toggleOrderInformation() {
+    const productOrder = document.querySelectorAll(".order-in-shipping");
+    const productOrderToggle = document.querySelectorAll(".toggle-order");
+
+    productOrderToggle.forEach((item, index) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            productOrder[index].classList.toggle('active');
+        });
+    });
+}
+
+function togglePasswordVisibility() {
+    const togglePassword = document.querySelectorAll(".show-password");
+
+    togglePassword.forEach((item) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+    
+            let inputPassword = document.querySelectorAll(".password");
+    
+            inputPassword.forEach((item) => {
+                if (item.type === "password") {
+                    item.type = "text";
+                } else {
+                    item.type = "password";
+                }
+            });
+        });
+    });
+}
+
 function benefitsCarousel() {
     var swiper = new Swiper(".benefitsSwiper", {
         slidesPerView: 1,
+        loop: true,
         breakpoints: {
             1140: {
-                slidesPerView: 4,
+                slidesPerView: 2,
+                loop: false,
             },
         },
     });
@@ -163,6 +197,7 @@ function bannerCarousel() {
 function categoryCarousel() {
     var swiper = new Swiper(".categorySwiper", {
         slidesPerView: 1,
+        loop: true,
         spaceBetween: 30,
         breakpoints: {
             640: {
@@ -173,12 +208,6 @@ function categoryCarousel() {
             },
             992: {
                 slidesPerView: 4,
-            },
-            1140: {
-                slidesPerView: 5,
-            },
-            1440: {
-                slidesPerView: 6,
             },
         },
         navigation: {
@@ -209,35 +238,15 @@ function productCarousel() {
     });
 }
 
-document.addEventListener("updateCarousel", () => {
-    productCarousel();
-});
-
 function removeProductModal() {
     document.addEventListener("confirmRemoveProduct", () => {
         $("#removeItemModal").modal("show");
     });
 }
 
-function togglePasswordVisibility() {
-    const togglePassword = document.querySelectorAll(".show-password");
-
-    togglePassword.forEach((item) => {
-        item.addEventListener("click", (e) => {
-            e.preventDefault();
-    
-            let inputPassword = document.querySelectorAll(".password");
-    
-            inputPassword.forEach((item) => {
-                if (item.type === "password") {
-                    item.type = "text";
-                } else {
-                    item.type = "password";
-                }
-            });
-        });
-    });
-}
+document.addEventListener("updateCarousel", () => {
+    productCarousel();
+});
 
 responsiveMenu();
 asideBagMenu();
@@ -246,9 +255,10 @@ productAttribute();
 jqueryMasks();
 toggleDeliveryAddress();
 togglePaymentMethod();
+toggleOrderInformation();
+togglePasswordVisibility();
 benefitsCarousel();
 bannerCarousel();
 categoryCarousel();
 productCarousel();
 removeProductModal();
-togglePasswordVisibility();

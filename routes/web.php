@@ -111,6 +111,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/frete', [SitePedidosController::class, 'consultShipping'])->name('correios');
 });
 
-Route::get('/teste', function () {
-    return view('admin.categories');
-});
+// Route::get('/teste', function () {
+//     return view('site.contact');
+// });

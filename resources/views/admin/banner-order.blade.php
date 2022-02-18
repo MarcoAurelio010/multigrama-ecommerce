@@ -14,13 +14,13 @@
 </header>    
 
 <div class="container-fluid banner-preview">
-    <div class="owl-carousel owl-carousel--banners">
+    <div class="banner-preview-grid">
         @foreach ($variations as $variation)
             <form action="{{route('admin.banners.update.variation')}}" method="POST">
                 @csrf
                 <input type="hidden" name="id" value="{{$banner->id}}">
                 <input type="hidden" name="variation" value="{{$variation ?? null}}">
-                <button type="submit">
+                <button type="submit" class="banner-preview-item">
                     <div class="item">   
                         <img src="@if (!blank($banner->imagem)) {{asset('img/uploads/banners/'.$banner->imagem)}} @else {{asset('img/uploads/banners/banner_placeholder.jpg')}} @endif" class="carousel__banner" alt="Imagem do produto">
                         <div class="carousel__wrapper variation{{$variation}}">
