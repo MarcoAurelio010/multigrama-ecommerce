@@ -1,0 +1,45 @@
+@extends('layouts.app')
+@section('content')
+    <section class="login-background">
+        <div class="login-container">
+            <div class="signup-options">
+                <div class="options-left">
+                    <a href="#"><img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}"></a>
+                    <p>Acesso por E-mail</p>
+                </div>
+            </div>
+            <form action="{{route('login')}}" method="POST">
+                @csrf
+                <div class="login-inputs">
+                    <div class="login-email-wrapper">
+                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" placeholder="Email" type="email">
+                        <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
+                    </div>
+                    <div class="login-email-wrapper">
+                        <input class="password login-email form-control" id="customerLoginPassword" inputmode="numeric" name="password" placeholder="Senha" type="password">
+                        <img class="password-1st-ico" src="{{asset('img/default-assets/senha_icn.svg')}}">
+                        <a href="#" class="show-password">
+                            <img src="{{asset('img/default-assets/banner_olho_icn.svg')}}">
+                        </a>
+                    </div>
+                    <div class="login-remember-lostpassword">
+                        {{-- <div>
+                            <input class="login-remember-ckb" id="ckb1" type="checkbox" name="remember-me">
+                            <a class="login-remember-text" for="ckb1">
+                                Lembrar-me
+                            </a>
+                        </div> --}}
+                        <a href="{{route('password.request')}}">Esqueci minha senha</a>
+                    </div>
+                </div>
+                <div class="login-button-div">
+                    <button class="btn btn__primary login-button" type="submit">Entrar</button>
+                    <p>Ainda não possui uma conta?</p>
+                    <a class="" href="{{route('register')}}">Cadastre-se</a>
+                </div>
+            </form>
+        </div>
+    </section>
+    <hr class="separator">
+@endsection
+

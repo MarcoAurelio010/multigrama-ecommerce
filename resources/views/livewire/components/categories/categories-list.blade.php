@@ -1,0 +1,9 @@
+<div class="swiper categorySwiper" style="--swiper-navigation-color: #000; --swiper-pagination-color: #000"> 
+    <div class="swiper-wrapper">
+        @foreach ($categories as $category)
+            <livewire:components.categories.categories-item :category="$category" :key="$category->id" />
+        @endforeach
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</div>

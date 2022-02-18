@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Services;
+
+use App\Repositories\ProdutoPedidoRepository;
+
+class ProdutoPedidoService extends AbstractService
+{
+    /** @var ProdutoPedidoRepository */
+    public $productOrderRepository;
+
+    /**
+     * ProdutoPedidoService constructor
+     * @param PedidoRepository
+     */
+    public function __construct(ProdutoPedidoRepository $productOrderRepository)
+    {
+        $this->productOrderRepository = $productOrderRepository;
+        parent::__construct($productOrderRepository);
+    }
+
+    public function bestSellingProduct($dateFilter)
+    {
+        $queryBuilder = $this->productOrderRepository->query();
+        $queryBuilder->with(['produto.imagens' => function ($query) {
+            $query->where('id_produto_combinado', '=', null);
+        }])
+            ->whereBetween('created_at', [$dateFilter[0]->format('Y-m-d H:i:s'), $dateFilter[1]->format('Y-m-d H:i:s')])
+            ->select('id_produto')
+            ->groupBy('id_produto')
+            ->orderByRaw('count(*) desc')
+            ->limit(1);
+
+        $productOrder = $this->productOrderRepository->getQuery($queryBuilder)->first();
+        return $productOrder->produto;
+    }
+}
