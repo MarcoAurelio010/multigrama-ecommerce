@@ -15,6 +15,9 @@
 </header>    
 
 <div class="container-fluid banner-preview">
+    @if(count($banners) === 0)
+        <p class="text-center">Não há banners cadastrados no momento.</p>
+    @endif
     <div class="owl-carousel owl-carousel--banners">
         @foreach ($banners as $banner)
             <div class="banner-preview-item">
@@ -57,6 +60,11 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div id="sortable">
+                    @if(count($banners) === 0)
+                        <div class="banner__order">
+                            <p class="text-center">Não há banners no momento</p>
+                        </div>
+                    @endif
                     @foreach ($banners as $banner)
                         <div class="banner__order" id="{{$banner->id}}">
                             <span>{!!$banner->texto!!}</span>

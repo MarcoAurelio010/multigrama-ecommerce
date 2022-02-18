@@ -7,7 +7,7 @@
                             <a href="{{route('admin.products.index')}}" class="btn__admin__return" title="Voltar">
                                 <img src="{{ asset('img/default-assets/banner_setaesq_icn.svg') }}"
                                     alt="Seta apontando para esquerda" />
-                                <h1 class="admin__header__title">Criar Produto</h1>
+                                <h1 class="admin__header__title">{{ $produto->id ? 'Editar' : 'Criar' }} Produto</h1>
                             </a>
                         </div>
                         <button type="button" title="Salvar" wire:click="save">
@@ -26,16 +26,17 @@
                                 @foreach($imagens as $imagem)
                                 <div class="swiper-slide" wire:key="imagem_{{ $imagem['id'] }}">
                                     <div class="img-preview">
-                                        <img src="{{asset($imagem['source'])}}" alt="{{ $produto->nome }}" />
-                                        <a wire:click="setImagemVariablesAndDeleteImagem({{ $produto->id }}, 'imagens', null, {{ $imagem['id'] }}, {{ $loop->index }})" class="del-image">
-                                            <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
-                                        </a>
+                                        <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="{{ $produto->nome }}" />
                                     </div>
                                 </div>
                                 @endforeach
                                 <div class="swiper-slide">
                                     <div class="img-preview">
-                                        Arraste ou clique nos campos abaixo para inserir um arquivo
+                                        @if($produto->id)
+                                            Arraste ou clique nos campos abaixo para inserir um arquivo
+                                        @else
+                                            Após salvar o produto, faça upload de uma imagem.
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -44,25 +45,28 @@
                             <div class="swiper-button-prev"></div>
                         </div>
 
+                        @if($produto->id)
                         <small>*Tamanho das imagens: 1000x1000px em .jpg ou .png</small>
 
                         <div thumbsSlider="" class="swiper swiper-thumb">
                             <div class="swiper-wrapper">
                                 @foreach($imagens as $imagem)
                                 <div class="swiper-slide" wire:key="imagem_thumb_{{ $imagem['id'] }}">
-                                        <img src="{{asset($imagem['source'])}}" alt="Miniatura" />
+                                        <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="Miniatura" />
+                                        <a wire:click="setImagemVariablesAndDeleteImagem({{ $produto->id }}, 'imagens', null, {{ $imagem['id'] }}, {{ $loop->index }})" class="del-image">
+                                            <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
+                                        </a>
                                 </div>
                                 @endforeach
-                                @if($produto->id)
                                 <div class="swiper-slide" wire:key="imagem_add" wire:click="setImagemVariables({{ $produto->id }}, 'imagens', null)">
                                     <input wire:model="photo" type='file' class="choose-file" name="imagem-produto-1" />
                                     <label for="imagem-produto-1" class="choose-file-label">
                                         <i class="las la-upload"></i>
                                     </label>
                                 </div>
-                                @endif
                             </div>
                         </div>
+                        @endif
                     </div>
 
                     <div class="col-md-4 create-product__inputs">
@@ -175,6 +179,7 @@
                     </div>
                 </div>
 
+                @if($produto->id)
                 <div class="product-variant">
                     <p class="block-title mt-5 mb-2">Variantes do produto</p>
                     <table class="w-100">
@@ -217,7 +222,7 @@
                                         <div class="swiper-wrapper">
                                             @foreach($imagensProdutos[$indexProdutoCombinado] as $imagem)
                                             <div class="swiper-slide" wire:key="imagem_thumb_{{ $imagem['id'] }}">
-                                                <img src="{{asset($imagem['source'])}}" alt="Miniatura" />
+                                                <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="Miniatura" />
                                                 <a wire:click="setImagemVariablesAndDeleteImagem({{ $produtoCombinado['id'] }}, 'imagensProdutos', {{ $indexProdutoCombinado }}, {{ $imagem['id'] }}, {{ $loop->index }})" class="del-image">
                                                     <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
                                                 </a>
@@ -231,6 +236,8 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @else
+                                        <small>Após salvar o produto, faça upload de uma imagem.</small>
                                     @endif
                                 </div>
                             </td>
@@ -461,6 +468,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
         </form>
 

@@ -12,7 +12,7 @@ services:
       - clixshop-mysql-data:/var/lib/mysql
       - ./mysql/my.cnf:/etc/mysql/my.cnf
     ports:
-      - "3307:3306"
+      - "3306:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=clixshop
       - MYSQL_DATABASE=clixshop

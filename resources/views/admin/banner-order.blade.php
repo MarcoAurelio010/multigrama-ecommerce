@@ -16,20 +16,25 @@
 <div class="container-fluid banner-preview">
     <div class="owl-carousel owl-carousel--banners">
         @foreach ($variations as $variation)
-            <div class="item">   
-                <img src="{{asset('img/demo-project/Banner_Calcado_img.jpg')}}" class="carousel__banner" alt="Imagem do produto">
-                <div class="carousel__wrapper variation{{$variation}}">
-                    <h1 class="carousel__title">Variedade em
-                        <strong>Tênis e sapatos</strong>
-                    </h1>
-                    <form action="{{route('admin.banners.update.variation')}}" method="POST">
-                        @csrf
-                        <input type="hidden" name="id" value="{{$id ?? null}}">
-                        <input type="hidden" name="variation" value="{{$variation ?? null}}">
-                        <button class="btn btn__banner" >Clique para escolher</button>
-                    </form>
-                </div>
-            </div>
+            <form action="{{route('admin.banners.update.variation')}}" method="POST">
+                @csrf
+                <input type="hidden" name="id" value="{{$banner->id}}">
+                <input type="hidden" name="variation" value="{{$variation ?? null}}">
+                <button type="submit">
+                    <div class="item">   
+                        <img src="@if (!blank($banner->imagem)) {{asset('img/uploads/banners/'.$banner->imagem)}} @else {{asset('img/uploads/banners/banner_placeholder.jpg')}} @endif" class="carousel__banner" alt="Imagem do produto">
+                        <div class="carousel__wrapper variation{{$variation}}">
+                            <h1 class="carousel__title">
+                                {!!$banner->texto!!}
+                                <p>{{$banner->sub_texto}}</p>
+                            </h1>
+                            @if($banner->botao)
+                                <a class="btn btn__banner" href="{{$banner->link_botao}}">{{$banner->texto_botao}}</a>
+                            @endif
+                        </div>
+                    </div>
+                </button>
+            </form>
         @endforeach
     </div>
 </div>

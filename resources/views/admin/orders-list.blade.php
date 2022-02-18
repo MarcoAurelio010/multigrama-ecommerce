@@ -28,6 +28,11 @@
         <th>STATUS</th>
         <th>VALOR TOTAL</th>
     </tr>
+    @if(count($orders) === 0)
+        <tr>
+            <td colspan="6" class="text-center pt-3">Nenhum pedido no momento.</td>
+        </tr>
+    @endif
     @foreach ($orders as $order)
         <tr class="table_row_link" onClick="location.href='{{route('admin.orders.edit',['order' => $order->id])}}';">
             <td class="pl-4">#{{$order->id}}</td>

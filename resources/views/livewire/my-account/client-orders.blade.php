@@ -42,6 +42,9 @@
         <div>
             <h1>Pedidos</h1>
         </div>
+        @if(count($orders) === 0)
+            <p class="text-center pt-3">Você ainda não tem pedidos realizados.</p>
+        @endif
         @foreach ($orders as $order)
             <div class="order-in-shipping">
                     <div class="order-in-shipping-title @if($order['status'] === $order::STATUS_ORDER_MADE || $order['status'] === $order::STATUS_PAID_ORDER) order-awaiting-payment-status @elseif($order['status'] === $order::STATUS_CANCELED) order-canceled-status @elseif($order['status'] === $order::STATUS_ORDER_SENT) order-sent-status @endif">

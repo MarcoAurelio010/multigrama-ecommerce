@@ -95,4 +95,14 @@ class Produtos extends Model
     {
         return $this->hasMany(ProdutosCombinados::class, 'id_produto');
     }
+
+    public function pathCategories()
+    {
+        $path = [];
+        $this->categorias->map(function ($item) use (&$path) {
+            $path[] = [$item->id => $item];
+            return $path;
+        });
+        return $path;
+    }
 }

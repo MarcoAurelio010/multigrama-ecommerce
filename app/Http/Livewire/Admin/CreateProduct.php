@@ -11,6 +11,7 @@ use App\Services\CategoriaService;
 use App\Services\ProdutoCombinadoService;
 use App\Services\ProdutoService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Livewire\Component;
 use Livewire\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -97,9 +98,7 @@ class CreateProduct extends Component
     public function mount(int $product = null)
     {
         if ($product === null) {
-            $this->produto = new Produtos([
-                'status' => 1,
-            ]);
+            $this->produto = new Produtos();
             return;
         }
 
@@ -168,19 +167,27 @@ class CreateProduct extends Component
 
     public function save()
     {
+        $updating = $this->produto->id;
         $this->validate();
 
-        DB::transaction(function () {
+        DB::transaction(function () use ($updating) {
             $this->produto->preco = parseNumber($this->produto->preco);
             $this->produto->peso = parseNumber($this->produto->peso);
             $this->produto->largura = parseNumber($this->produto->largura);
             $this->produto->altura = parseNumber($this->produto->altura);
             $this->produto->comprimento = parseNumber($this->produto->comprimento);
 
-            if ($this->produto->id) {
+            if ($updating) {
                 $this->produtoService->update($this->produto, $this->produto->toArray());
             } else {
-                $this->produto = $this->produtoService->create($this->produto->toArray());
+                $this->produto = $this->produtoService->create(
+                    array_merge(
+                    [
+                        'status' => Produtos::STATUS_ACTIVE,
+                    ],
+                    $this->produto->toArray(),
+                    )
+                );
             }
 
             $this->produto->categorias()->sync($this->categoriasId);
@@ -211,6 +218,10 @@ class CreateProduct extends Component
             }
         });
 
+        if (!$updating) {
+            return $this->redirect(route('admin.products.edit', ['product' => $this->produto->id]));
+        }
+
         $this->loadProduto($this->produto->id);
     }
 
@@ -227,10 +238,11 @@ class CreateProduct extends Component
 
         $path = $this->produto::DIR_UPLOADS_IMAGES;
         $filename = md5($this->produtoId . time()) . '.' . $this->photo->guessExtension();
-        $this->photo->storeAs('public/' . $path, $filename);
+        $tempPath = $this->photo->store('temp');
+        File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
 
         $imagem = new Imagens([
-            'source' => 'storage/' . $path . '/' . $filename,
+            'source' => $filename,
             $columnTarget => $this->produtoId,
         ]);
 
@@ -275,11 +287,11 @@ class CreateProduct extends Component
         $imagem->delete();
 
         $updatedIndex = null;
-        if ($this->imageIndex === null) {
-            array_splice($this->{$this->imageTarget}, $index, 1);
+        if ($this->imageIndex !== null) {
+            array_splice($this->{$this->imageTarget}[$this->imageIndex], $index, 1);
             $updatedIndex = count($this->{$this->imageTarget}[$this->imageIndex]);
         } else {
-            array_splice($this->{$this->imageTarget}[$this->imageIndex], $index, 1);
+            array_splice($this->{$this->imageTarget}, $index, 1);
             $updatedIndex = count($this->{$this->imageTarget});
         }
 

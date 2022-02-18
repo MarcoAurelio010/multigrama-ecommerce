@@ -42,6 +42,11 @@
                 <button type="submit"><img src="{{asset('img/default-assets/lixeira_icn.svg')}}" width="15" alt="Lixeira"></button>
             </th>
         </tr>
+        @if(count($categories) === 0)
+            <tr>
+                <td colspan="4" class="text-center pt-3">Nenhuma categoria cadastrado no momento.</td>
+            </tr>
+        @endif
         @foreach ($categories as $category)
             <tr>
                 <td title="Selecionar">

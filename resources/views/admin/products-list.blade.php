@@ -44,6 +44,11 @@
             </a>
         </th>
     </tr>
+    @if(count($products) === 0)
+        <tr>
+            <td colspan="4" class="text-center pt-3">Nenhum produto cadastrado no momento.</td>
+        </tr>
+    @endif
     @foreach ($products as $product)
         <tr class="table_row_link" onClick="location.href='{{route('admin.products.edit',['product' => $product->id])}}';">
             <td>{{formatDateWithoutTime($product->created_at)}}</td>

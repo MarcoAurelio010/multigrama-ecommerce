@@ -46,8 +46,7 @@ class Products extends Component
     public function mount($categoryId = null, AtributoService $attrService, CategoriaService $categoryService)
     {
         $this->search = request()->search ?? '';
-        $category = $categoryService->find($categoryId);
-        if (filled($category)) {
+        if (filled($categoryId)) {
             $this->category = $categoryService->find($categoryId);
         }
         $this->attributes = $attrService->allWithValues();
@@ -74,7 +73,7 @@ class Products extends Component
                 }
             }
         }
-        if ($this->category) {
+        if (isset($this->category) && filled($this->category)) {
             $queryBuilder = $prodService->whereCategory($this->category->id, $queryBuilder);
         }
         if (count($this->filters) > 0) {

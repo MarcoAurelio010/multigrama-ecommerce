@@ -28,6 +28,11 @@
             <th class="admin__blog__row__content"></th>
             <th class="admin__blog__row__content"></th>
         </tr>
+        @if(count($posts) === 0)
+            <tr>
+                <td colspan="6" class="text-center pt-3">Nenhum blog cadastrado no momento.</td>
+            </tr>
+        @endif
         @foreach ($posts as $post)
             <tr>
                 <td class="admin__blog__row__content">

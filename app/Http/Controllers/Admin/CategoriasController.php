@@ -81,7 +81,7 @@ class CategoriasController extends Controller
                 $string = str_replace(' ', '-', $request->imagem_thumb->getClientOriginalName());
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
-                $filename = time() . $path;
+                $filename = time() . 'thumb' . $path;
                 $request->file('imagem_thumb')->move(Categoria::DIR_UPLOADS_IMAGES, $filename);
                 $data['imagem_thumb'] = $filename;
             }

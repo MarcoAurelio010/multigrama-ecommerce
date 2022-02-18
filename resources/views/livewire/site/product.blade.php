@@ -1,9 +1,10 @@
 <div>
     <div class="container">
         <div class="product__path">
-            <a href="">LANÇAMENTOS</a>
+            @foreach ($product->pathCategories() as $key => $category)
+            <a href="{{route('site.porcategoria',array_key_first($category))}}">{{array_shift($category)->nome}}</a>
             <span>/</span>
-            <a href="">Nike</a>
+            @endforeach
         </div>
     
         <div class="row">

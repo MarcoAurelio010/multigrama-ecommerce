@@ -53,9 +53,23 @@ class BannersController extends Controller
 
     public function showVariation(Request $request)
     {
-        $id = array_key_exists('id', $request->all()) ? $request->id : null;
-        $variations = [1, 2, 3, 4];
-        return view('admin.banner-order')->with(compact('id', 'variations'));
+        try {
+            $id = array_key_exists('id', $request->all()) ? $request->id : null;
+            if (blank($id)) {
+                throw new Exception("Erro, Nenhum banner selecionado.", 1);
+            }
+            $banner = $this->bannerService->find($id);
+            if (blank($banner)) {
+                throw new Exception("Erro, banner selecionado não foi encontrado.", 1);
+            }
+            $variations = [1, 2, 3, 4];
+            session()->flash('success', 'Banner atualizado com sucesso.');
+            return view('admin.banner-order')->with(compact('banner', 'variations'));
+        } catch (Exception $e) {
+            session()->flash('errors', [$e->getMessage()]);
+            return redirect()->route('admin.banners.index');
+        }
+        
     }
 
     public function updateVariation(Request $request)

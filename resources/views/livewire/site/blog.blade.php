@@ -2,7 +2,7 @@
     <div class="section__header blog__section">
         <h1 class="section__title">Novidades</h1>
 
-        <a href="{{route('site.index')}}"><img class="section__arrow" src="{{asset('img/default-assets/categoria_setavoltar_icn.svg')}}" alt="Seta apontando para a esquerda"></a>
+        <a class="section__arrow" href="{{route('site.index')}}"><img class="section__arrow" src="{{asset('img/default-assets/categoria_setavoltar_icn.svg')}}" alt="Seta apontando para a esquerda"></a>
     </div>
 
     <div class="container">

@@ -21,7 +21,7 @@ class ProdutoRepository extends RepositoryAbstract
      */
     public function createProduto(array $data): Model
     {
-        return $this->model->createProduto($data);
+        return $this->model->create($data);
     }
 
     /**

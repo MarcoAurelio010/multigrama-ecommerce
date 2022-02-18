@@ -24,11 +24,15 @@
         <div class="dashboard__item">
             <h2>produto mais vendido</h2>
             <div class="dashboard__item__wrapper">
-                <img src="{{asset(!empty($product->imagens) && isset($product->imagens[0]->source) && !blank($product->imagens[0]->source) ? 'img/uploads/products/'.$product->imagens[0]->source : 'img/uploads/products/produto_placeholder.jpg')}}" alt="Imagem do produto">
-                <p>{{$product->nome}}</p>
-                <strong>
-                    {{formatPrice($product->preco)}}
-                </strong>
+                @if(filled($product))
+                    <img src="{{asset(!empty($product->imagens) && isset($product->imagens[0]->source) && !blank($product->imagens[0]->source) ? 'img/uploads/products/'.$product->imagens[0]->source : 'img/uploads/products/produto_placeholder.jpg')}}" alt="Imagem do produto">
+                    <p>{{$product->nome}}</p>
+                    <strong>
+                        {{formatPrice($product->preco)}}
+                    </strong>
+                @else
+                    <p class="text-center">Não há produto mais vendido no momento</p>
+                @endif
             </div>
         </div>
         <div class="dashboard__item">
@@ -58,6 +62,11 @@
                     <th>Valor</th>
                     <th>Status</th>
                 </tr>
+                @if(count($ordersOpen) === 0)
+                    <tr class="strip">
+                        <td colspan="3" class="text-center py-1">Não há pedidos em aberto no momento</td>
+                    </tr>
+                @endif
                 @foreach ($ordersOpen as $key => $order)
                     <tr @if($key % 2 != 0) class="strip" @endif>
                         <td>{{$order->id}}</td>
