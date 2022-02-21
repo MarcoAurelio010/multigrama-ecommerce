@@ -86,6 +86,20 @@ header {
     right: 20px;
     max-width: 20px;
 }
+.header__account {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+}
+
+.header__account i {
+    margin-right: 5px;
+    font-size: 25px;
+}
+
+.header__account a {
+    font-weight: 400;
+}
 
 .header__bag {
     position: relative;
@@ -2105,4 +2119,14 @@ input::-webkit-inner-spin-button {
     height: inherit;
     background: url('../img/kfezinho/acompanhamentos_img.jpg') no-repeat center;
     background-size: cover;
+}
+
+/* ================EXCHANGE================ */
+.exchange__section {
+    background-image: url(../img/default-assets/troca-e-devoucao_img.jpg);
+}
+
+/* ================ABOUT================ */
+.about__section {
+    background-image: url(../img/default-assets/quem-somos-banner_img.jpg);
 }

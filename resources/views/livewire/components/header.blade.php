@@ -12,12 +12,19 @@
             @endforeach
         </ul>
     </nav>
+
     <form action="{{route('site.product.list')}}" method="GET">
         <div class="header__input__wrapper">
             <input class="header__input" type="text" name="search" value="{{request()->search ?? ""}}" placeholder="Buscar Produtos">
             <img class="header__input__icon" src="{{asset('img/default-assets/menu_lupa_icn.svg')}}" alt="Ícone de lupa, para buscar por um produto">
         </div>
     </form>
+
+    <div class="header__account">
+        {{-- QUANDO O USUARIO LOGAR, TROCAR O CAMPO "ENTRAR" POR "MINHA CONTA" --}}
+        <i class="las la-user-circle"></i>
+        <a href="{{route('login')}}">Entrar</a>
+    </div>
 
     <a class="header__bag">
         <img src="{{asset('img/default-assets/menu_sacola_icn.svg')}}" alt="Ícone de sacola, indicando a quantidade de itens a serem comprados">
