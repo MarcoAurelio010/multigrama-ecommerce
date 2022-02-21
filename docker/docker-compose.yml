@@ -64,6 +64,14 @@ services:
           - app-network
       depends_on:
           - mysql
+  mailhog:
+      image: mailhog/mailhog:latest
+      container_name: clixshop-mailhog
+      ports:
+        - "8003:1025"
+        - "8100:8025"
+      networks:
+        - app-network
 networks:
   app-network:
     driver: bridge

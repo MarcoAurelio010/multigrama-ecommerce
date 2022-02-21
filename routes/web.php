@@ -20,6 +20,7 @@ use App\Http\Livewire\MyAccount\ClientOrders;
 use App\Http\Livewire\Site\Blog;
 use App\Http\Livewire\Site\Home;
 use App\Http\Livewire\Site\Post;
+use App\Http\Livewire\Site\Contact;
 use App\Http\Livewire\Site\Product;
 use App\Http\Livewire\Site\Products;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,7 @@ Route::as('site.')->group(function () {
     Route::get('/products/{id}', Product::class)->name('product.show');
     Route::get('/products', Products::class)->name('product.list');
     Route::get('/posts', Blog::class)->name('post.list');
+    Route::get('/contact', Contact::class)->name('contact');
     Route::get('/product/category/{categoryId?}', \App\Http\Livewire\Site\Products::class)->name('porcategoria');
 });
 
@@ -111,6 +113,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/frete', [SitePedidosController::class, 'consultShipping'])->name('correios');
 });
 
-// Route::get('/teste', function () {
-//     return view('site.contact');
-// });
+Route::get('/teste', function () {
+    return view('admin.categories');
+});
