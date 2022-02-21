@@ -54,6 +54,11 @@
             </div>
 
             <div class="product__grid row">
+                @if(count($products) === 0)
+                    <div class="col-md-12">
+                        <p class="text-center pt-2">Não encontramos nenhum produto.</p>
+                    </div>
+                @endif
                 @foreach ($products as $product)
                     <div class="col-lg-4 col-md-6">
                         <livewire:components.products.home.product-item :product="$product" :key="'show_product_'.$product['id']" />
