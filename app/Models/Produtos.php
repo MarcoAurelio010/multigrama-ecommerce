@@ -5,11 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read Collection<Categoria> $categorias
  * @property-read Collection<ProdutosCombinados> $combinados
+ * @property-read Collection<ProdutosRelacionados> $relacionados
  * @property-read Collection<Imagens> $imagens
  */
 class Produtos extends Model
@@ -86,6 +88,9 @@ class Produtos extends Model
         return $this->belongsToMany(Atributos::class, 'produtos_atributos', 'id_produto', 'id_atributo');
     }
 
+    /**
+     * @return HasMany
+     */
     public function relacionados()
     {
         return $this->hasMany(ProdutosRelacionados::class, 'id_produto')->with('produto');

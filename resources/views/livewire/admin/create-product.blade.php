@@ -93,7 +93,7 @@
                                     type="text" />
                             </div>
                             <strong class="text-uppercase product-value__price">
-                                10x R$ 29,90 sem juros
+                                10x {{ formatPrice(parseNumber($produto->preco) / 10) }} sem juros
                             </strong>
                         </label>
 
@@ -272,24 +272,15 @@
                 <div class="related-products mt-5 mb-5">
                     <p class="block-title">Produtos Relacionados</p>
                     <div class="row mt-2">
-                        <div class="col-md-3">
-                            <figure class="product">
-                                <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}" alt="">
-                                <figcaption>
-                                    <p class="mb-3">Descrição Produto</p>
-                                    <p>R$ 279,90</p>
-                                    <p><strong>10x R$ 27,90</strong> sem juros</p>
-                                </figcaption>
-                            </figure>
+                        @foreach($relacionados as $relacionado)
+                        <div class="mb-2 col-md-3 position-relative" wire:key="produto_relacionado_{{ $relacionado->id }}_{{ $loop->index }}">
+                            <button wire:click="removeRelacionado({{ $relacionado->id }})" type="button" class="btn__modal-close position-absolute" data-dismiss="modal" aria-label="Close">
+                                <img src="{{asset('img/default-assets/times-solid.svg')}}" alt="Fechar menu">
+                            </button>
+                            <livewire:components.products.home.product-item key="produto_relacionado_{{ $relacionado->id }}_{{ $loop->index }}_component" :product="$relacionado->produto" :withoutLink="true" :withoutBag="true" />
                         </div>
-                        <div class="col-md-3">
-                            <a href="" class="add-related-product" data-toggle="modal"
-                                data-target="#searchProductModal">+</a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="" class="add-related-product" data-toggle="modal"
-                                data-target="#searchProductModal">+</a>
-                        </div>
+                        @endforeach
+
                         <div class="col-md-3">
                             <a href="" class="add-related-product" data-toggle="modal"
                                 data-target="#searchProductModal">+</a>
@@ -297,13 +288,13 @@
                     </div>
                 </div>
 
-                <div class="modal fade" id="searchProductModal" tabindex="-1" aria-labelledby="searchProductModalLabel"
+                <div wire:ignore.self class="modal fade" id="searchProductModal" tabindex="-1" aria-labelledby="searchProductModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
                         <div class="modal-content my-5">
                             <div class="modal-header">
                                 <div class="modal-input-wrapper">
-                                    <input type="text" class="form-control"
+                                    <input wire:model="search" type="text" class="form-control"
                                         placeholder="Digite o nome ou SKU do produto">
                                     <a href=""><i class="las la-search"></i></a>
                                 </div>
@@ -314,154 +305,11 @@
                             <div class="modal-body">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
+                                        @foreach($produtos as $produtoRelacionar)
+                                        <div class="col-md-3 mb-4" wire:click="addRelacionado({{ $produtoRelacionar->id }})" wire:key="produto_lista_{{ $produtoRelacionar->id }}_{{ $loop->index }}">
+                                            <livewire:components.products.home.product-item  key="produto_{{ $produtoRelacionar->id }}_lista_{{ $loop->index }}_component" :product="$produtoRelacionar" :withoutLink="true" :withoutBag="true" />
                                         </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
-                                        <div class="col-md-3 mb-4">
-                                            <a href="#">
-                                                <figure class="product">
-                                                    <img src="{{ asset('img/demo-project/lancamentos_tenis_img.jpg') }}"
-                                                        alt="">
-                                                    <figcaption>
-                                                        <p class="mb-3">Nome Produto</p>
-                                                        <p><strong>SKU: </strong>loremipsum99</p>
-                                                    </figcaption>
-                                                </figure>
-                                            </a>
-                                        </div>
+                                        @endforeach
                                     </div>
                                 </div>
                             </div>
@@ -496,6 +344,10 @@
             $("#especificacoes-produto")
             .on('summernote.blur', function(e) {
                 @this.emit('refreshProdutoEspecificacao', e.target.value);
+            });
+
+            window.addEventListener('relacionado-updated', event => {
+                $('#searchProductModal').toggleClass('show');
             });
 
             window.addEventListener('image-updated', event => {

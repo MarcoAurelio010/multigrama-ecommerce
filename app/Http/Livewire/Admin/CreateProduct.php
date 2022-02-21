@@ -10,6 +10,7 @@ use App\Services\AtributoValueService;
 use App\Services\CategoriaService;
 use App\Services\ProdutoCombinadoService;
 use App\Services\ProdutoService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Livewire\Component;
@@ -19,6 +20,11 @@ use Livewire\WithFileUploads;
 class CreateProduct extends Component
 {
     use WithFileUploads;
+
+    /**
+     * @var string
+     */
+    public $search = '';
 
     /** @var Produtos|null */
     public $produto = null;
@@ -39,6 +45,11 @@ class CreateProduct extends Component
      * @var array
      */
     public $imagens = [];
+
+    /**
+     * @var Collection
+     */
+    public $relacionados = [];
 
     /**
      * @var array
@@ -147,6 +158,7 @@ class CreateProduct extends Component
 
         $this->imagens = $this->produto->imagens->toArray();
 
+        $this->loadRelacionados();
         $this->dispatchBrowserEvent('product-loaded');
     }
 
@@ -304,6 +316,13 @@ class CreateProduct extends Component
 
     public function render()
     {
+        $queryBuilder = null;
+        if (filled($this->search)) {
+            $queryBuilder = Produtos::query()
+                ->orWhere('sku', 'like' , '%' . $this->search  . '%')
+                ->orWhere('nome', 'like' , '%' . $this->search  . '%');
+        }
+        $produtos = $this->produtoService->withRelation('categorias', false, $queryBuilder);
         $categorias = $this->categoriaService->whereWithoutSubCategories(null, false);
         $tamanhos = $this->atributoValueService->byTamanhos();
         $cores = $this->atributoValueService->byCores();
@@ -312,7 +331,29 @@ class CreateProduct extends Component
             'categorias' => $categorias,
             'tamanhos' => $tamanhos,
             'cores' => $cores,
+            'produtos' => $produtos,
         ])->layout('layouts.admin', ['hide_menu' => true]);
+    }
+
+    public function addRelacionado($produtoRelacionadoId)
+    {
+        $this->produto->relacionados()->create([
+            'id_produto' => $this->produto->id,
+            'id_produto_relacionado' => $produtoRelacionadoId,
+        ]);
+        $this->loadRelacionados();
+    }
+
+    public function removeRelacionado($produtoRelacionadoId)
+    {
+        $this->produto->relacionados()
+            ->where('id', $produtoRelacionadoId)
+            ->delete();
+        $this->loadRelacionados();
+    }
+
+    public function loadRelacionados() {
+        $this->relacionados = $this->produto->relacionados()->get();
     }
 
     public function refreshProdutoEspecificacao($content)

@@ -49,8 +49,14 @@ class Product extends Component
         }
         $this->product = $product;
         $this->relatedProducts = $product->relacionados;
-        $this->attributes = $product->combinados->map->atributos->flatten()->map->atributoValor->flatten()->groupBy('id_atributo')->map->unique();
-        $this->updateProductCombined();
+        if ($this->product->tem_atributos) {
+            $this->attributes = $product->combinados->map->atributos->flatten()->map->atributoValor->flatten()->groupBy('id_atributo')->map->unique();
+            $prodCombined = null;
+        } else {
+            $this->attributes = [];
+            $prodCombined = $product->combinados->first();
+        }
+        $this->updateProductCombined($prodCombined);
         // $this->getAttributesProductCombined();
     }
 
@@ -103,6 +109,7 @@ class Product extends Component
             if (!empty($this->productCombined) && $productCombined->id !== $this->productCombined->id) {
                 $this->quantity = 1;
             }
+            $this->attrNotSelected = false;
             $this->productCombined = $productCombined;
             $this->images = $productCombined->imagens;
         }

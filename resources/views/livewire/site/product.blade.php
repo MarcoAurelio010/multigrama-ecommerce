@@ -101,7 +101,7 @@
                         @if (!$attrNotSelected && !$prodCombNotFound && $productCombined->qtd_estoque > 0)
                             <p class="stock__status positive">Restam apenas <strong>{{ $productCombined->qtd_estoque }} no
                                     estoque</strong></p>
-                        @elseif(!$attrNotSelected)
+                        @elseif(!$attrNotSelected || (isset($productCombined) && $productCombined->qtd_estoque <= 0))
                             <p class="stock__status negative">Produto fora de estoque</p>
                         @endif
                         <div class="product__quantity">

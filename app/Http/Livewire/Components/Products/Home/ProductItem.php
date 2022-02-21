@@ -7,6 +7,16 @@ use Livewire\Component;
 
 class ProductItem extends Component
 {
+    /**
+     * @var bool
+     */
+    public $withoutLink = false;
+
+    /**
+     * @var bool
+     */
+    public $withoutBag = false;
+
     /** @var Produtos */
     public Produtos $product;
 
