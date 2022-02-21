@@ -127,7 +127,7 @@
     /* ================ASIDE MENU BAG MENU================ */
     .menu-bag {
         width: 100vw;
-        margin-top: 25px;
+        top: 113px;
         min-height: calc(100vh - 118px);
     }
 
