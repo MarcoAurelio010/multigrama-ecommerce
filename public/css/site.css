@@ -498,7 +498,7 @@ header {
 .product__img {
     width: 100%;
     height: 320px;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .product__link:hover .product__img {
