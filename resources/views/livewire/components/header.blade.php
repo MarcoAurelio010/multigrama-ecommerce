@@ -1,5 +1,5 @@
 <div class="header">
-    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_img.png')}}" alt="Kfezinho, icon"></a>
+    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_colorido_2.svg')}}" alt="Kfezinho, icon"></a>
 
     <nav id="nav">
         <button aria-label="Abrir Menu" id="btn-mobile" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
@@ -22,7 +22,8 @@
 
     <div class="header__account">
         {{-- QUANDO O USUARIO LOGAR, TROCAR O CAMPO "ENTRAR" POR "MINHA CONTA" --}}
-        <i class="las la-user-circle"></i>
+        {{-- <i class="las la-user-circle"></i> --}}
+        <img src="{{asset('img/default-assets/profile_placeholder.jpg')}}" width="35" height="35" alt="">
         <a href="{{route('login')}}">Entrar</a>
     </div>
 

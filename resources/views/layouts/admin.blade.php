@@ -38,9 +38,9 @@
     <nav class="admin__navbar">
         <ul class="admin__navbar__list">
             <div>
-                <li class="admin__navbar__item d-flex align-items-center">
-                    <img src="{{asset('img/demo-project/sneakers.svg')}}" width="16" height="16" alt="Logo"> 
-                    Sneakers
+                <li class="admin__navbar__item d-flex align-items-center li__admin__logo">
+                    <img src="{{asset('img/kfezinho/logo_colorido_2.svg')}}" class="admin__logo" alt="Logo"> 
+                    Kfezinho
                 </li>
                 <li class="admin__navbar__item @if(Request::is('admin')) active @endif" id="home_lateral_menu">
                     <a href="{{route('admin.dashboard')}}">

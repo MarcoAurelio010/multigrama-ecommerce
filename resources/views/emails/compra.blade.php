@@ -143,7 +143,7 @@
                     <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" style="margin-top: 40px !important;" class="email-container">
                         <tr>
                             <td style="padding: 10px 20px;" colspan="2">
-								<img src="{{asset('img/demo-project/Sneakers_logo_icn.svg')}}" style="object-fit: cover;">
+								<img src="{{asset('img/kfezinho/logo_colorido.svg')}}" style="object-fit: cover;">
                             </td>
                         </tr>
 
@@ -168,7 +168,7 @@
 			            </tr>
                         <tr>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
-                                <strong>SNEAKERS COMERCIOS DE VESTUARIOS</strong><br>
+                                <strong>Kfezinho</strong><br>
                                 Data da compra: <strong>27/10/2021 - 21:10</strong><br>
                                 Cód.Pedido: <strong>21707</strong><br>
                                 Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
@@ -187,7 +187,7 @@
                         </tr>
                         <tr>
                             <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: bold;" colspan="4">
-                                Email: <a href="mailto:vendas@sneakers.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@sneakers.com.br</a><br>
+                                Email: <a href="mailto:contato@kfezinho.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@sneakers.com.br</a><br>
                                 Telefone: Central de Atendimento ao Cliente:
                             </td>
                         </tr>
@@ -274,7 +274,7 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
                             Quaisquer dúvidas, contate-nos pelo email<br>
-                            <a href="mailto:contato@sneakers.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@sneakers.com.br</a>, pelo telefone/whatsapp:<br>
+                            <a href="mailto:contato@kfezinho.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a>, pelo telefone/whatsapp:<br>
                             (12) 91234-4321. Horário de Atendimento: Segunda a sábado das<br>
                             10h às 22h e Domingo e Feriados das 13h às 20h.<br>
                         </td>
@@ -284,7 +284,7 @@
                         <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
                             <td colspan="6" style="text-align: center; font-size: 14px; font-weight: 300; font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 15px;">
-                                    Agradecemos a preferência! <strong>Equipe Sneakers</strong>
+                                    Agradecemos a preferência! <strong>Equipe Kfezinho</strong>
                                 </p>
                             </td>
                         </tr>

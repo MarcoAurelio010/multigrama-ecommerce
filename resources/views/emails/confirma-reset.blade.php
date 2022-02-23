@@ -143,7 +143,7 @@
                     <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" style="margin-top: 40px !important;" class="email-container">
                         <tr>
                             <td style="padding: 10px 20px;" colspan="2">
-								<img src="{{asset('img/demo-project/Sneakers_logo_icn.svg')}}" style="object-fit: cover;">
+								<img src="{{asset('img/kfezinho/logo_colorido.svg')}}" style="object-fit: cover;">
                             </td>
                         </tr>
                     </table>
@@ -173,7 +173,7 @@
                         <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
                             <td colspan="6" style="text-align: center; font-size: 14px; font-weight: 300; font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 15px;">
-                                    <strong>Equipe Sneakers</strong>
+                                    <strong>Equipe Kfezinho</strong>
                                 </p>
                             </td>
                         </tr>

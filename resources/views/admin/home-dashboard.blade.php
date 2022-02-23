@@ -93,7 +93,8 @@
 
       var options = {
         title: 'vendas no período',
-        vAxis: {minValue: 0}
+        vAxis: {minValue: 0},
+        colors: ['B08B4C'],
       };
 
       var chart = new google.visualization.AreaChart(document.getElementById('dashboardChart'));
