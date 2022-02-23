@@ -244,6 +244,52 @@ function removeProductModal() {
     });
 }
 
+function previewLoadImage() {
+    const chooseFile = document.querySelectorAll(".choose-file");
+    const imgPreview = document.querySelectorAll(".img-preview");
+    const imgAlreadyPreview = document.querySelectorAll(".img-already-preview");
+    const imgThumbAlreadyPreview = document.querySelectorAll(".img-thumb-already-preview");
+    const imgPreviewThumb = document.querySelectorAll(".choose-file-label");
+    const productCarousel = document.querySelector(".add-product");
+    const removeImg = imgPreviewThumb ? imgPreviewThumb.parentNode : null;
+    const removeImgThumb = imgThumbAlreadyPreview ? imgThumbAlreadyPreview.parentNode : null;
+
+    chooseFile.forEach((file, index) => {
+        file.addEventListener("change", () => {
+            getImgData(file, index);
+        });
+    });
+
+    function getImgData(file, index) {
+        const files = file.files[0];
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function () {
+                if (removeImg) {
+                    removeImg.removeChild(imgAlreadyPreview)
+                }
+                if (removeImgThumb) {
+                    removeImgThumb.removeChild(imgThumbAlreadyPreview)
+                }
+                imgPreview[index].style.display = "block";
+                imgPreview[index].innerHTML =
+                    '<img src="' + this.result + '" />';
+                imgPreview[index].style.border = "none";
+                if (imgPreviewThumb[index]) {
+                    imgPreviewThumb[index].style.display = "block";
+                    imgPreviewThumb[index].innerHTML =
+                        '<img src="' + this.result + '" />';
+                }
+                chooseFile[index].parentNode.style.border = "none";
+
+                if (productCarousel)
+                    productCarousel.classList.add("image-uploaded");
+            });
+        }
+    }
+}
+
 document.addEventListener("updateCarousel", () => {
     productCarousel();
 });
@@ -262,3 +308,4 @@ bannerCarousel();
 categoryCarousel();
 productCarousel();
 removeProductModal();
+previewLoadImage();

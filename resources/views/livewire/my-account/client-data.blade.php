@@ -22,7 +22,11 @@
 
         <div class="orders-container">
             <div class="client-avatar">
-                <img src="@if(isset($client['imagem']) && filled($client['imagem'])){{asset('img/uploads/profile/'.$client['imagem'])}}@else{{asset('img/uploads/profile/profile_placeholder.jpg')}}@endif" alt="Foto do Cliente">
+                {{-- <img src="@if(isset($client['imagem']) && filled($client['imagem'])){{asset('img/uploads/profile/'.$client['imagem'])}}@else{{asset('img/uploads/profile/profile_placeholder.jpg')}}@endif" alt="Foto do Cliente"> --}}
+                <div class="drag-image">
+                    <div class="img-preview"></div>
+                    <input type='file' name="imagem" class="choose-file drag-image-input" />
+                </div>
             </div>
             {{-- INÍCIO FORMULÁRIO DE DADOS PESSOAIS DO CLIENTE --}}
             <div class="client-data">

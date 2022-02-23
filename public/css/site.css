@@ -1580,6 +1580,24 @@ input::-webkit-inner-spin-button {
     margin: 15px 0 5px 0;
 }
 
+.client-avatar .drag-image {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1px solid #000;
+    position: relative;
+}
+
+.client-avatar .drag-image input {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
 .client-data input {
     width: 100%;
     border-radius: 0;
@@ -1587,6 +1605,7 @@ input::-webkit-inner-spin-button {
 
 .client-avatar img {
     border-radius: 50%;
+    object-fit: cover;
     width: 128px;
     height: 128px;
 }
