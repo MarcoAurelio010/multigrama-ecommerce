@@ -27,7 +27,7 @@ class CreateProdutos extends Migration
             $table->string('peso')->nullable();
             $table->unsignedBigInteger('id_categoria')->nullable();
             $table->unsignedBigInteger('id_sub_categoria')->nullable();
-            $table->integer('tem_atributos')->nullable();
+            $table->integer('tem_atributos')->default(0)->nullable();
             $table->timestamps();
         });
     }

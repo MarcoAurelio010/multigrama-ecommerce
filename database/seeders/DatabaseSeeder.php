@@ -14,8 +14,6 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-            AtributosSeeder::class,
-            AtributosValuesSeeder::class,
             BannersSeeder::class,
             CategoriaSeeder::class,
             EnderecosSeeder::class,
@@ -23,14 +21,12 @@ class DatabaseSeeder extends Seeder
             PedidosSeeder::class,
             PagamentoSeeder::class,
             PostsSeeder::class,
-            ProdutosAtributosSeeder::class,
             ProdutosCategoriasSeeder::class,
             ProdutosCombinadosSeeder::class,
             ProdutosPedidosSeeder::class,
             ProdutosSeeder::class,
             UsersSeeder::class,
             ProdutosRelacionadosSeeder::class,
-            ProdutoCombinadoValorSeeder::class,
         ]);
     }
 }
