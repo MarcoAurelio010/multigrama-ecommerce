@@ -10,9 +10,16 @@
                                 <h1 class="admin__header__title">{{ $produto->id ? 'Editar' : 'Criar' }} Produto</h1>
                             </a>
                         </div>
-                        <button type="button" title="Salvar" wire:click="save">
-                            <img src="{{ asset('img/default-assets/disket_banner_icn.svg') }}" alt="Disquete" />
-                        </button>
+                        <div class="d-flex aling-items-center" for="productStatus">
+                            <label class="switch mr-5">
+                                <input name="productStatus" type="checkbox" checked>
+                                <span class="slider round"></span>
+                                Produto ativo
+                            </label>
+                            <button type="button" title="Salvar" wire:click="save">
+                                <img src="{{ asset('img/default-assets/disket_banner_icn.svg') }}" alt="Disquete" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -180,8 +187,12 @@
                 </div>
 
                 @if($produto->id)
+                <label class="switch product-variant-switcher mt-5 mb-4">
+                    <input name="productStatus" type="checkbox">
+                    <span class="slider round"></span>
+                    Variáveis do produto
+                </label>
                 <div class="product-variant">
-                    <p class="block-title mt-5 mb-2">Variantes do produto</p>
                     <table class="w-100">
                         <tr class="product-variant__header">
                             <th class="text-center">Cor</th>
@@ -191,7 +202,7 @@
                             <th class="text-center">SKU</th>
                             <th class="text-center">Estoque</th>
                             <th class="text-center"></th>
-                        </tr>
+                        </tr>   
                         @foreach($produtosCombinados as $produtoCombinado)
                             @php
                                 $indexProdutoCombinado = $loop->index;
@@ -273,7 +284,7 @@
                     <p class="block-title">Produtos Relacionados</p>
                     <div class="row mt-2">
                         @foreach($relacionados as $relacionado)
-                        <div class="mb-2 col-md-3 position-relative" wire:key="produto_relacionado_{{ $relacionado->id }}_{{ $loop->index }}">
+                        <div class="mb-4 col-md-3 position-relative" wire:key="produto_relacionado_{{ $relacionado->id }}_{{ $loop->index }}">
                             <button wire:click="removeRelacionado({{ $relacionado->id }})" type="button" class="btn__modal-close position-absolute" data-dismiss="modal" aria-label="Close">
                                 <img src="{{asset('img/default-assets/times-solid.svg')}}" alt="Fechar menu">
                             </button>
@@ -371,7 +382,6 @@
 
                 var createProductThumb = new Swiper(`.swiper-thumb${id}`, {
                     loop: false,
-                    spaceBetween: 10,
                     slidesPerView: 4,
                     breakpoints: {
                         1280: {

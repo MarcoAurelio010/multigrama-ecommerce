@@ -5,7 +5,7 @@
                 <div class="footer-navigation__section">
                     <p class="footer-title">Dúvidas</p>
                     <ul class="footer-list">
-                        <li><a href="{{route('site.contact')}}">Contato</a></li>
+                        <li><a href="{{ route('site.contact') }}">Contato</a></li>
                         <li><a href="#">Troca e Devolução</a></li>
                     </ul>
                 </div>
@@ -21,15 +21,16 @@
                     <p class="footer-title">Minha Conta</p>
                     <ul class="footer-list">
                         @if (Auth::check())
-                        <form action="{{route('logout')}}" id='form-logout' method="POST">
-                            @csrf
-                            {{-- Botão precisa ser removido, apenas para uso temporário --}}
-                            <li><a href="javascript:{}" onclick="document.getElementById('form-logout').submit();">Sair</a></li>
-                        </form>
-                            <li><a href="{{route('profile.data')}}">Minha Conta</a></li>
-                            <li><a href="{{route('profile.orders')}}">Meus Pedidos</a></li>
+                            <form action="{{ route('logout') }}" id='form-logout' method="POST">
+                                @csrf
+                                {{-- Botão precisa ser removido, apenas para uso temporário --}}
+                                <li><a href="javascript:{}"
+                                        onclick="document.getElementById('form-logout').submit();">Sair</a></li>
+                            </form>
+                            <li><a href="{{ route('profile.data') }}">Minha Conta</a></li>
+                            <li><a href="{{ route('profile.orders') }}">Meus Pedidos</a></li>
                         @else
-                            <li><a href="{{route('login')}}">Entrar</a></li>
+                            <li><a href="{{ route('login') }}">Entrar</a></li>
                         @endif
                     </ul>
                 </div>
@@ -38,20 +39,23 @@
                 <div>
                     <p class="footer-title">Loja Segura</p>
                     <ul class="footer-list__security">
-                        <li><a href="#"><img src="{{asset('img/default-assets/rodape_comodo_icn.svg')}}" alt=""></a></li>
-                        <li><a href="#"><img src="{{asset('img/default-assets/rodape_correios_icn.svg')}}" alt=""></a></li>
-                        <li><a href="#"><img src="{{asset('img/default-assets/rodape_google_icn.svg')}}" alt=""></a></li>
+                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_comodo_icn.svg') }}" alt=""></a>
+                        </li>
+                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_correios_icn.svg') }}" alt=""></a>
+                        </li>
+                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_google_icn.svg') }}" alt=""></a>
+                        </li>
                     </ul>
                 </div>
                 <div class="footer-images__colums">
                     <p class="footer-title">Formas de Pagamento</p>
                     <ul class="footer-list__payment">
-                        <li><img src="{{asset('img/default-assets/rodape_visa_icn.svg')}}" alt=""></li>
-                        <li><img src="{{asset('img/default-assets/rodape_master_icn.svg')}}" alt=""></li>
-                        <li><img src="{{asset('img/default-assets/rodape_americanexpress_icn.svg')}}" alt=""></li>
-                        <li><img src="{{asset('img/default-assets/rodape_dinners_icn.svg')}}" alt=""></li>
-                        <li><img src="{{asset('img/default-assets/rodape_pagseguro_icn.svg')}}" alt=""></li>
-                        <li><img src="{{asset('img/default-assets/rodape_boleto_icn.svg')}}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_visa_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_master_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_americanexpress_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_dinners_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_pagseguro_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_boleto_icn.svg') }}" alt=""></li>
                     </ul>
                 </div>
             </div>
@@ -60,7 +64,7 @@
             <div>
                 <p class="footer-title">SAC</p>
                 <p class="footer-list"><a href="https://api.whatsapp.com/send?phone=5519997492152" target="_blank">(19) 99749-2152</a> - <a href="mailto:contato@kfezinho.com.br">contato@kfezinho.com.br</a></p>
-            <p class="footer-list">Horário de Atendimento: Segunda à Sabado das 08:00 às 19:00.</p>
+                <p class="footer-list">Horário de Atendimento: Segunda à Sabado das 08:00 às 19:00.</p>
                 <p class="footer-title">KFEZINHO</p>
                 <p class="footer-list">Razão Social/Nome: Kfezinho Comercio Virtual De Bebidas Ltda.</p>
                 <p class="footer-list">CNPJ: 44.031.405/0001-30</p>
@@ -71,6 +75,8 @@
     </div>
     <div class="footer-copyright-line">
         <p class="copyright-line__text">© Copyright {{date("Y")}} <strong>KFEZINHO</strong> - Todos os Direitos Reservados</p>
-        <a class="copyright-line__text" href="https://www.clixs.com.br/" target="_blank">Powered Byㅤ<img class="copyright-line__image" src="{{asset('img/default-assets/rodape_clix_icn.svg')}}" alt="Logo da Clixs, desenvolvedora da loja"></a>
+        <a class="copyright-line__text" href="https://www.clixs.com.br/" target="_blank">Powered Byㅤ<img
+                class="copyright-line__image" src="{{ asset('img/default-assets/rodape_clix_icn.svg') }}"
+                alt="Logo da Clixs, desenvolvedora da loja"></a>
     </div>
 </div>

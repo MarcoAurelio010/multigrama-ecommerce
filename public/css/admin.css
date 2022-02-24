@@ -341,7 +341,7 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
 .note-popover .popover-content {
     background: transparent;
     border: none;
-    margin-top: -43px !important;
+    margin-top: -42px !important;
     display: flex;
     justify-content: flex-end;
 }
@@ -904,6 +904,77 @@ input~.note-editor .note-statusbar {
     padding: 10px 0;
 }
 
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: flex;
+    color: #fff;
+    align-items: center;
+  }
+  
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255,0,0,.6);
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #fff;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #009555;
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+    width: 50px;
+    height: 23px;
+    position: relative;
+    margin-right: 8px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+
+.add-product .swiper-slide {
+    margin-right: 10PX;
+}
+
 .add-product small {
     width: 100%;
     margin: 10px 0;
@@ -1118,6 +1189,10 @@ input~.note-editor .note-statusbar {
     background: #009555;
     color: #fff;
     text-align: right;
+}
+
+.product-variant-switcher {
+    color: #000;
 }
 
 .related-products .product,
@@ -1898,6 +1973,7 @@ input~.note-editor .note-statusbar {
     position: absolute;
     top: 10px;
     right: 10px;
+    cursor: pointer;
 }
 
 .del-image img {

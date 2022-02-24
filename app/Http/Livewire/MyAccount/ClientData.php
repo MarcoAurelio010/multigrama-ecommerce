@@ -8,15 +8,22 @@ use App\Services\EnderecoService;
 use App\Services\UserService;
 use Livewire\Component;
 use Auth;
-use Exception;
+use Livewire\WithFileUploads;
+use Livewire\TemporaryUploadedFile;
+use Illuminate\Support\Facades\File;
 
 class ClientData extends Component
 {
+    use WithFileUploads;
+
     public Enderecos $enderecoCobranca;
 
     public Enderecos $enderecoEntrega;
 
     public User $client;
+
+    /** @var TemporaryUploadedFile|null */
+    public $photo = null;
 
     protected $messages = [
         // Delivery address messages
@@ -77,7 +84,22 @@ class ClientData extends Component
         $this->validate();
         $this->enderecoCobranca = $addressService->save($this->enderecoCobranca);
         $this->enderecoEntrega = $addressService->save($this->enderecoEntrega);
+        if ($this->photo) {
+            $path = $this->client::DIR_UPLOADS_IMAGES;
+            $filename = md5(time()) . '.' . $this->photo->guessExtension();
+            $tempPath = $this->photo->store('temp');
+            File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+            if (filled($this->client->imagem)) {
+                $path = $this->client::DIR_UPLOADS_IMAGES . '/' . $this->client->imagem;
+                if (file_exists($path)) {
+                    unlink($path);
+                }
+            }
+            $this->client->imagem = $filename;
+            $this->emit('updatedImagemProfile');
+        }
         $this->client = $userService->save($this->client);
+        $this->photo = null;
         session()->flash('success', 'Salvo com sucesso.');
     }
 
@@ -107,7 +129,7 @@ class ClientData extends Component
             'enderecoEntrega.bairro' => 'required',
             'enderecoEntrega.cidade' => 'required',
             'enderecoEntrega.estado' => 'required',
-            'enderecoEntrega.complemento' => 'sometimes|required',
+            'enderecoEntrega.complemento' => 'sometimes',
         ];
     }
 }

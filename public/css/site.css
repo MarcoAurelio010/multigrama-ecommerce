@@ -107,6 +107,17 @@ header {
     font-weight: 400;
 }
 
+.header__account .dropdown-menu {
+    transform: translate3d(-10px, 38px, 0) !important;
+    padding: 0;
+}
+
+.header__account .dropdown-item {
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+
 .header__bag {
     position: relative;
 }
@@ -1584,7 +1595,6 @@ input::-webkit-inner-spin-button {
     width: 128px;
     height: 128px;
     border-radius: 50%;
-    border: 1px solid #000;
     position: relative;
 }
 

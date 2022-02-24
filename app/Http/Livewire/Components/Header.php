@@ -16,6 +16,7 @@ class Header extends Component
 
     protected $listeners = [
         'updateItemsCart',
+        'updatedImagemProfile' => '$refresh',
     ];
 
     public function render(CategoriaService $categoryService)

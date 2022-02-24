@@ -141,7 +141,9 @@ function insertVariableRow() {
 
     if(btnAddVariable) {
         btnAddVariable.addEventListener('click', () => {
-            addVariableRow.classList.remove('d-none');
+            if(addVariableRow) {
+                addVariableRow.classList.remove('d-none');
+            }
         });
     }
 }

@@ -87,22 +87,20 @@ class MenuList extends Component
     {
         $products = [];
         $total = 0;
-        $items = 0;
+        $items = [];
         if (session()->has(['products'])) {
             $products = session()->get('products');
         }
         $this->products = $products;
         if (count($products) > 0) {
-            [$total, $items] = collect($products)->reduce(function ($acc, $product) {
-                return [
-                    $acc[0] + $product['value'] * $product['quantity'],
-                    $acc[1] + $product['quantity'],
-                ];
-            }, [0, 0]);
+            collect($products)->map(function ($product) use (&$total, &$items){
+                $total += $product['value'] * $product['quantity'];
+                $items[] = in_array($product['product_combined']['id'], $items) ? null : $product['product_combined']['id'];
+            });
         }
         $this->value_total = $total;
         session()->put("value_total_products", $total);
-        session()->put('items_cart', $items);
+        session()->put('items_cart', count($items));
         $this->emit('updateItemsCart');
         $this->emit('updateCartItems');
     }

@@ -9,9 +9,9 @@ class Pagamentos extends Model
 {
     use HasFactory;
 
-    const STATUS_PENDING = 1;
-    const STATUS_PAID = 2;
-    const STATUS_CANCELED = 3;
+    const STATUS_PENDING = [1, 2, 5];
+    const STATUS_PAID = [3, 4];
+    const STATUS_CANCELED = [6, 7, 8, 9];
     const METHOD_BANK_SLIP = 'bank-slip';
     const METHOD_CREDIT_CARD = 'credit-card';
 
@@ -32,6 +32,21 @@ class Pagamentos extends Model
         'parcelas',
         'bandeira',
     ];
+
+    public function statusDescricao() {
+        switch($this->status) {
+            case 1: return 'Aguardando pagamento';
+            case 2: return 'Em análise';
+            case 3: return 'Paga';
+            case 4: return 'Disponível';
+            case 5: return 'Em disputa';
+            case 6: return 'Devolvida';
+            case 7: return 'Cancelada';
+            case 8: return 'Debitado';
+            case 9: return 'Retenção temporária';
+            default: return 'Desconhecido';
+        }
+    }
 
     public function pedido()
     {
