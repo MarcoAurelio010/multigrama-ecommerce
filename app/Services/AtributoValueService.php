@@ -77,4 +77,24 @@ class AtributoValueService extends AbstractService
             ->where('id_atributo', Atributos::TYPE_COLOR)
             ->get();
     }
+
+    /**
+     * @param Model|int $model
+     */
+    public function delete($value)
+    {
+        if (is_int($value)) {
+            $value = $this->find($value);
+        }
+        if (blank($value)) {
+            return null;
+        }
+        if (filled($value->imagem)) {
+            $path = $value::DIR_UPLOADS_IMAGES . '/' . $value->imagem;
+            if (file_exists($path)) {
+                unlink($path);
+            }
+        }
+        return parent::delete($value);
+    }
 }

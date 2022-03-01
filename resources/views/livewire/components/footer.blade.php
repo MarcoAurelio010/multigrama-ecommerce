@@ -6,15 +6,15 @@
                     <p class="footer-title">Dúvidas</p>
                     <ul class="footer-list">
                         <li><a href="{{ route('site.contact') }}">Contato</a></li>
-                        <li><a href="#">Troca e Devolução</a></li>
+                        <li><a href="{{ route('site.exchange') }}">Troca e Devolução</a></li>
                     </ul>
                 </div>
                 <div class="footer-navigation__section">
                     <p class="footer-title">Institucional</p>
                     <ul class="footer-list">
-                        <li><a href="#">Quem Somos</a></li>
-                        <li><a href="#">Termos e Condições</a></li>
-                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="{{ route('site.about') }}">Quem Somos</a></li>
+                        <li><a href="{{ route('site.terms') }}">Termos e Condições</a></li>
+                        <li><a href="{{ route('site.privacy') }}">Política de Privacidade</a></li>
                     </ul>
                 </div>
                 <div class="footer-navigation__section">
@@ -23,7 +23,6 @@
                         @if (Auth::check())
                             <form action="{{ route('logout') }}" id='form-logout' method="POST">
                                 @csrf
-                                {{-- Botão precisa ser removido, apenas para uso temporário --}}
                                 <li><a href="javascript:{}"
                                         onclick="document.getElementById('form-logout').submit();">Sair</a></li>
                             </form>
@@ -39,23 +38,23 @@
                 <div>
                     <p class="footer-title">Loja Segura</p>
                     <ul class="footer-list__security">
-                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_comodo_icn.svg') }}" alt=""></a>
+                        <li><a href="https://www.ssls.com/" target="_blank"><img src="{{ asset('img/default-assets/rodape_comodo_icn.svg') }}" alt="Comodo certificado SSL"></a>
                         </li>
-                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_correios_icn.svg') }}" alt=""></a>
+                        <li><a href="https://www.correios.com.br/" target="_blank"><img src="{{ asset('img/default-assets/rodape_correios_icn.svg') }}" alt="Correios"></a>
                         </li>
-                        <li><a href="#"><img src="{{ asset('img/default-assets/rodape_google_icn.svg') }}" alt=""></a>
+                        <li><a href="https://safebrowsing.google.com/" target="_blank"><img src="{{ asset('img/default-assets/rodape_google_icn.svg') }}" alt="Google Safe Browsing"></a>
                         </li>
                     </ul>
                 </div>
                 <div class="footer-images__colums">
                     <p class="footer-title">Formas de Pagamento</p>
                     <ul class="footer-list__payment">
-                        <li><img src="{{ asset('img/default-assets/rodape_visa_icn.svg') }}" alt=""></li>
-                        <li><img src="{{ asset('img/default-assets/rodape_master_icn.svg') }}" alt=""></li>
-                        <li><img src="{{ asset('img/default-assets/rodape_americanexpress_icn.svg') }}" alt=""></li>
-                        <li><img src="{{ asset('img/default-assets/rodape_dinners_icn.svg') }}" alt=""></li>
-                        <li><img src="{{ asset('img/default-assets/rodape_pagseguro_icn.svg') }}" alt=""></li>
-                        <li><img src="{{ asset('img/default-assets/rodape_boleto_icn.svg') }}" alt=""></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_visa_icn.svg') }}" alt="Cartão Visa"></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_master_icn.svg') }}" alt="Cartão Mastercard"></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_americanexpress_icn.svg') }}" alt="American Express"></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_dinners_icn.svg') }}" alt="Dinners Club"></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_pagseguro_icn.svg') }}" alt="Pagseguro"></li>
+                        <li><img src="{{ asset('img/default-assets/rodape_boleto_icn.svg') }}" alt="Boleto"></li>
                     </ul>
                 </div>
             </div>

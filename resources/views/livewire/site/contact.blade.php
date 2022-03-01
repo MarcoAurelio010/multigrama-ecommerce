@@ -5,45 +5,42 @@
                 <div class="col-lg-4 contact-text">
                     <h1>Fale conosco, ficaremos felizes em te responder</h1>
                     <p>Preencha o formulário e entraremos em contato com você.</p>
-                    <a href="#" class="contact-social-media"><i class="lab la-whatsapp mr-2"></i> (00) 94968-7182</a>
+                    <a href="tel:(00) 94968-7182" target="_blank" class="contact-social-media"><i class="lab la-whatsapp mr-2"></i> (00) 94968-7182</a>
                     <div class="d-flex mb-5">
-                        <a href="" class="contact-social-media alt"><i class="lab la-instagram"></i></a>
-                        <a href="" class="contact-social-media alt"><i class="lab la-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="contact-social-media alt"><i class="lab la-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="contact-social-media alt"><i class="lab la-facebook-f"></i></a>
                     </div>
                 </div>
                 <form class="col-lg-8" wire:submit.prevent="send">
                     <div class="row">
                         <div class="col-md-6 py-2 py-lg-0">
                             <label for="nome">Nome Completo*</label>
-                            <input type="text" name="nome" id="nome" class="form-control" placeholder="Nome Completo" required wire:model.lazy='name'>
+                            <input type="text" name="nome" id="nome" class="form-control" value="{{!empty(auth()->user()->nome) ? auth()->user()->nome : ''}}" placeholder="Nome Completo" required wire:model.lazy='name'>
                         </div>
                         <div class="col-md-6 py-2 py-lg-0">
                             <label for="email">E-mail*</label>
-                            <input type="text" name="email" id="email" class="form-control" placeholder="E-mail" required wire:model.lazy='email'>
+                            <input type="text" name="email" id="email" class="form-control" value="{{!empty(auth()->user()->email) ? auth()->user()->email : ''}}" placeholder="E-mail" required wire:model.lazy='email'>
                         </div>
                     </div>
                     <div class="row py-1 py-lg-4">
                         <div class="col-md-6 py-2 py-lg-0">
                             <label for="telefone">Telefone ou Celular*</label>
-                            <input type="text" name="telefone" id="telefone" class="form-control phone_with_ddd" placeholder="Telefone ou Celular" required wire:model.lazy='phone'>
-                        </div>
-                        <div class="col-md-6 py-2 py-lg-0">
-                            <label for="segmento">Segmento de atuação*</label>
-                            <input type="text" name="segmento" id="segmento" class="form-control" placeholder="Segmento de atuação" required wire:model.lazy='segment'>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 py-2 py-lg-0">
-                            <label for="motivo">O que você precisa?</label>
-                            <select name="motivo" id="motivo" class="form-control" wire:model='needs'>
-                                <option value="" selected disabled>Escolher</option>
-                            </select>
+                            <input type="text" name="telefone" id="telefone" class="form-control phone_with_ddd" value="{{!empty(auth()->user()->telefone) ? auth()->user()->telefone : ''}}" placeholder="Telefone ou Celular" required wire:model.lazy='phone'>
                         </div>
                         <div class="col-md-6 py-2 py-lg-0">
                             <label for="contato">Qual é a melhor forma de contato?</label>
                             <select name="contato" id="contato" class="form-control" wire:model='contact'>
                                 <option value="" selected disabled>Escolher</option>
+                                <option value="E-Mail">E-Mail</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Telefone">Telefone</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 py-2 py-lg-0">
+                            <label for="message">O que você precisa?</label>
+                            <textarea name="message" id="message" class="form-control" placeholder="Digite sua mensagem aqui" wire:model.lazy='message'></textarea>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between mt-4">

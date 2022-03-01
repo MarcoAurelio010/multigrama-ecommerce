@@ -28,7 +28,7 @@ class Product extends Component
     public $attributes = [];
 
     /** @var array */
-    public $attrSelected;
+    public $attrSelected = array();
 
     /** @var int */
     public $quantity = 1;
@@ -95,6 +95,7 @@ class Product extends Component
             $this->attrSelected[$attrValue['atributo']['id']] = $attrValue['id'];
         }
         ksort($this->attrSelected);
+        $this->emit('updateSelectedAttribute', $this->attrSelected);
         $this->checkAttrSelected();
         $this->searchProductCombined(app()->make(ProdutoCombinadoService::class));
     }
@@ -111,7 +112,12 @@ class Product extends Component
             }
             $this->attrNotSelected = false;
             $this->productCombined = $productCombined;
-            $this->images = $productCombined->imagens;
+            if($this->product->tem_atributos === 0){
+                $this->imagesProduct = $this->product->imagens;
+                $this->images = $this->imagesProduct;
+            } else {
+                $this->images = $productCombined->imagens;
+            }
         }
     }
 

@@ -53,7 +53,7 @@ class ProdutosCombinados extends Model
     }
 
     public function produto(){
-        return $this->belongsTo(Produtos::class, 'id_produto');
+        return $this->belongsTo(Produtos::class, 'id_produto')->with('imagens');
     }
 
     public function atributos()

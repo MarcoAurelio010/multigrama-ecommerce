@@ -50,14 +50,6 @@
                         <input type="email" class="form-control mt-2" id="email" name="email" value="{{$user->email}}">
                     </div>
                     <div class="form-group">
-                        <label class="admin-profile__label" for="cel">CELULAR</label>
-                        <input type="text" class="form-control mt-2 phone_with_ddd" id="cel" name="telefone" value="{{$user->telefone}}">
-                    </div>
-                    <div class="form-group">
-                        <label class="admin-profile__label" for="cpf">CPF</label>
-                        <input type="text" class="form-control mt-2 cpf" id="cpf" name="cpf" value="{{$user->cpf}}">
-                    </div>
-                    <div class="form-group">
                         <label class="admin-profile__label" for="senha">NOVA SENHA</label>
                         <input type="password" class="form-control mt-2" id="new_password" name="new_password" value="">
                     </div>

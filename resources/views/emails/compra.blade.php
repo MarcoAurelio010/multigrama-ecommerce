@@ -151,7 +151,7 @@
 		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 			            <tr>
 			                <td style="padding: 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 20px; font-weight: bold;" colspan="4">
-			                    Olá, Márcio Henrique Paulino<br>
+			                    Olá, {{$order->cliente->nome}}<br>
 			                </td>
 			            </tr>
                         <tr>
@@ -169,8 +169,8 @@
                         <tr>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
                                 <strong>Kfezinho</strong><br>
-                                Data da compra: <strong>27/10/2021 - 21:10</strong><br>
-                                Cód.Pedido: <strong>21707</strong><br>
+                                Data da compra: <strong>{{Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i')}}</strong><br>
+                                Cód.Pedido: <strong>{{$order->id}}</strong><br>
                                 Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
 			                </td>
 			            </tr>
@@ -178,10 +178,13 @@
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
 			                    <span><i class="las la-map-marker" style="font-size: 20px;"></i></span>
                                 <span style="margin-left: 5px;"><strong>Dados da Entrega:</strong></span><br>
-                                <strong>Nome:</strong> Marcio Henrique Paulino<br>
-                                <strong>Endereço:</strong> Rua Engenheiro Carrão, nº 333 - Bairro: Centro<br>
-                                <strong>Cidade:</strong> Bragança Paulista<br>
-                                <strong>Cep: 12900-000 </strong><br>
+                                <strong>Nome:</strong> {{$order->cliente->nome}}<br>
+								@php
+									$endEntrega = $order->cliente->enderecoEntrega();
+								@endphp
+                                <strong>Endereço:</strong> {{$endEntrega->endereco??'-'}}, nº {{$endEntrega->numero??'-'}} - Bairro: {{$endEntrega->bairro??'-'}}<br>
+                                <strong>Cidade:</strong> {{$endEntrega->cidade??'-'}}<br>
+                                <strong>Cep: </strong>{{$endEntrega->cep??'-'}}<br>
                                 
                             </td>
                         </tr>
@@ -219,22 +222,22 @@
                             </td>
 
 			            </tr>
+						@foreach($order->pedido_produtos as $pedidoProduto)
                         <tr style="background-color: #E3E3E3; padding: 0 20px;"> 
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;" colspan="2">
-                                <img src="{{asset('img/demo-project/instagram_tenis2_img.jpg')}}" style="width: 50px; height: 50px; object-fit: cover;">
+                                <img src="{{$pedidoProduto->produto_combinado->imagens->first() ? asset('/img/uploads/products/'.$pedidoProduto->produto_combinado->imagens->first()->source): asset('/img/demo-project/instagram_tenis2_img.jpg')}}" style="width: 50px; height: 50px; object-fit: cover;">
 			                </td>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;" colspan="2">
-                                <span style=" margin-left: 5px;"><strong>Café Copenhagen</strong> - Intenso</span><br>
-                                <span style=" margin-left: 5px;">Grãos Torrados</span><br>
-                                <span style=" margin-left: 5px;">100% Arábica</span>
+                                <span style=" margin-left: 5px;"><strong>{{$pedidoProduto->produto_combinado->nome ?? '-'}}</strong> - {{strlen($pedidoProduto->produto_combinado->detalhes) > 50 ? substr($pedidoProduto->produto_combinado->detalhes, 0, 50).'...' : $pedidoProduto->produto_combinado->detalhes}}</span><br>
                             </td>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
-                                1
+                                {{$pedidoProduto->quantidade}}
                             </td>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
-                                R$ 91,90
+                                R${{number_format($pedidoProduto->quantidade * $pedidoProduto->produto_combinado->preco,2)}}
                             </td>
 			            </tr>
+						@endforeach
                     </table>
 
                     <!-- Linha Branca -->

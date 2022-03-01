@@ -127,14 +127,16 @@
                     <div class="product__share">
                         <p>Compartilhar:</p>
                         <div class="share__list">
-                            <a href="" class="share__item"><img src="{{ asset('img/default-assets/produto_face_icn.svg') }}"
-                                    alt="Facebook"></a>
-                            <a href="" class="share__item"><img
-                                    src="{{ asset('img/default-assets/produto_insta_icn.svg') }}" alt="Instagram"></a>
-                            <a href="" class="share__item"><img
-                                    src="{{ asset('img/default-assets/produto_whats_icn.svg') }}" alt="Whatsapp"></a>
-                            <a href="" class="share__item"><img
-                                    src="{{ asset('img/default-assets/produto_twitter_icn.svg') }}" alt="Twitter"></a>
+                            <a href="{{'http://www.facebook.com/share.php?u=' . request()->fullUrl()}}" class="share__item">
+                                <img src="{{ asset('img/default-assets/produto_face_icn.svg') }}" alt="Facebook">
+                            </a>
+                            <a href="{{'https://web.whatsapp.com:/send?text=' . request()->fullUrl()}}" target="_blank" class="share__item">
+                                <img src="{{ asset('img/default-assets/produto_whats_icn.svg') }}" alt="Whatsapp">
+                            </a>
+                            <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" target="_blank" class="share__item" data-show-count="false">
+                                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+                                <img src="{{ asset('img/default-assets/produto_twitter_icn.svg') }}" alt="Twitter">
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -66,6 +66,12 @@
                         Produtos
                     </a>
                 </li>
+                <li class="admin__navbar__item @if(Request::is('admin/attributes*')) active @endif" id="attributes_lateral_menu">
+                    <a href="{{route('admin.attributes.edit', 1)}}">
+                        <img src="{{asset('img/default-assets/cabecalho_idaevolta_icn.svg')}}" width="16" height="16" alt="Setas formando quadrado"> 
+                        Variáveis
+                    </a>
+                </li>
                 <li class="admin__navbar__item @if(Request::is('admin/categories*')) active @endif" id="categories_lateral_menu">
                     <a href="{{route('admin.categories.index')}}">
                         <img src="{{asset('img/default-assets/menu_categorias_icn.svg')}}" width="16" height="16" alt="Objetos separados">

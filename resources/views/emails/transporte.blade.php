@@ -156,7 +156,7 @@
 		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 			            <tr>
 			                <td style="padding: 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 20px; font-weight: bold;" colspan="4">
-			                    Olá, Márcio Henrique<br>
+			                    Olá, {{$order->cliente->nome}}<br>
 			                </td>
 			            </tr>
 						<tr>
@@ -166,11 +166,23 @@
 			            </tr>
                     </table>
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+						@foreach($order->pedido_produtos as $pedidoProduto)
+							<tr style="background-color: #E3E3E3; padding: 0 20px;">
+								<td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 20px; font-weight: normal;" colspan="2">
+									@php
+										$produto = $pedidoProduto->produto_combinado->nome;
+										$descricao = strlen($pedidoProduto->produto_combinado->detalhes) > 20 ? 
+										substr($pedidoProduto->produto_combinado->detalhes, 0, 20).'...' :
+										$pedidoProduto->produto_combinado->detalhes;
+									@endphp
+								<span><strong>{{$produto}}</strong> - {{$descricao}}</span><br>
+								</td>
+							</tr>
+						@endforeach
 						<tr style="background-color: #E3E3E3; padding: 0 20px;">
                             <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 20px; font-weight: normal;" colspan="2">
-                               <span><strong>Café Copenhagen</strong> - Intenso</span><br>
-                               <span style="font-size: 14px;">#0041490</span><br>
-                               <span style="font-size: 12px;">15/10/2021 - 14:03h</span><br>
+                               <span style="font-size: 14px;">#{{$order->id}}</span><br>
+                               <span style="font-size: 12px;">{{Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i:s')}}</span><br>
 			                </td>
 			            </tr>
                     </table>
@@ -178,9 +190,9 @@
                         <tr>
                             <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
                                 <strong>Veja abaixo detalhes do envio:</strong><br>
-                                <strong>Data de Envio:</strong> 29/10/2021<br>  
-                                <strong>Forma de Envio:</strong> Sedex<br>  
-                                <strong>Códio de rastreio:</strong> OQ8096659645BR<br>       
+                                <strong>Data de Envio:</strong> {{Carbon\Carbon::parse($order->enviado_em)->format('d/m/Y')}}<br>  
+                                <strong>Forma de Envio:</strong> {{ucfirst($order->opcao_frete)}}<br>  
+                                <strong>Códio de rastreio:</strong> --<br>       
                             </td>
                         </tr>
                     </table>

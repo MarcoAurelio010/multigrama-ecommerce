@@ -418,11 +418,17 @@
     }
 
     .products__filter {
-        display: block;
+        display: flex;
+        align-items: center;
         font-size: var(--fs-text);
         font-weight: 700;
         margin-bottom: 20px;
         text-transform: uppercase;
+    }
+
+    .products__filter i {
+        font-size: 24px;
+        margin-right: 5px;
     }
 
     .products-aside__wrapper {
@@ -473,7 +479,6 @@
     }
 
     .header__account {
-        width: 300;
         justify-self: right;
     }
 

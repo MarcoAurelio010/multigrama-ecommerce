@@ -85,10 +85,12 @@ class UserService extends AbstractService
             return null;
         }
         if (isset($data['imagem']) && $data['imagem'] !== null && filled($user->imagem)) {
-            /** @var User $user */
-            $path = $user::DIR_UPLOADS_IMAGES . '/' . $user->imagem;
-            if (file_exists($path)) {
-                unlink($path);
+            if($user->imagem !== $data['imagem']){
+                /** @var User $user */
+                $path = $user::DIR_UPLOADS_IMAGES . '/' . $user->imagem;
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
         return parent::update($user, $data);

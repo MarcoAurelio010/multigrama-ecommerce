@@ -72,10 +72,12 @@ class BannerService extends AbstractService
             return null;
         }
         if (isset($data['imagem']) && $data['imagem'] !== null && filled($banner->imagem)) {
-            /** @var Banner $banner */
-            $path = $banner::DIR_UPLOADS_IMAGES . '/' . $banner->imagem;
-            if (file_exists($path)) {
-                unlink($path);
+            if($banner->imagem !== $data['imagem']){
+                /** @var Banner $banner */
+                $path = $banner::DIR_UPLOADS_IMAGES . '/' . $banner->imagem;
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
         return parent::update($banner, $data);

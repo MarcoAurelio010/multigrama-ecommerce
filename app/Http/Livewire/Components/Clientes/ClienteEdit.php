@@ -65,7 +65,7 @@ class ClienteEdit extends Component
 
         if (!$cliente) {
             session()->flash('message', 'Cliente não encontrado.');
-            return redirect()->to('/admin/clientes');
+            return redirect()->route('admin.clients.index');
         }
 
         $this->cliente = $cliente;
@@ -81,7 +81,7 @@ class ClienteEdit extends Component
             $filename = $this->cliente->id . '.' . $this->photo->guessExtension();
             $this->photo->storeAs('public/' . $path, $filename);
 
-            $this->cliente->image = 'storage/' . $path . '/' . $filename;
+            $this->cliente->imagem = 'storage/' . $path . '/' . $filename;
         }
 
         $this->cliente->nascimento = parseDate($this->nascimento);
@@ -98,6 +98,6 @@ class ClienteEdit extends Component
 
     public function render()
     {
-        return view('livewire.components.clients.edit')->layout('layouts.admin');
+        return view('livewire.components.clients.edit')->layout('layouts.admin', ['hide_menu' => true]);
     }
 }

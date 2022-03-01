@@ -29,7 +29,7 @@
                                 <p>{{$banner->sub_texto}}</p>
                             </h1>
                             @if($banner->botao)
-                                <a class="btn btn__banner" href="{{$banner->link_botao}}">{{$banner->texto_botao}}</a>
+                                <a class="btn btn__banner">{{$banner->texto_botao}}</a>
                             @endif
                         </div>
                     </div>

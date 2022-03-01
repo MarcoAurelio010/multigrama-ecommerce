@@ -3,7 +3,7 @@
 
     Email: {{$email}}<br>
     Telefone: {{$phone}}<br>
-    Segmento de atuação: {{$segment}}<br> 
-    Precisa de: {{$needs}}<br> 
-    Forma de contato: {{$contact}}<br> 
+    Forma de contato: {{$contact}}<br><br>
+    
+    Mensagem: {{$message}}<br>
 </div>

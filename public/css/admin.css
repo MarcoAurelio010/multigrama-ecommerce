@@ -1590,8 +1590,7 @@ input~.note-editor .note-statusbar {
     position: relative !important;
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    border: 1px dashed #000;
+    border-radius: 50%;    
 }
 
 .client-profile-image input {
@@ -1894,7 +1893,7 @@ input~.note-editor .note-statusbar {
 }
 
 .variables-tab-item.active {
-    border-bottom: 10px solid #B08B4C;
+    border-bottom: 5px solid #B08B4C;
 }
 
 .table-color-selected {
@@ -1903,6 +1902,9 @@ input~.note-editor .note-statusbar {
     width: 34px;
     border-radius: 50%;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .table-color-selected img {

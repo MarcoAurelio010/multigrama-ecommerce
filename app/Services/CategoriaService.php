@@ -167,19 +167,23 @@ class CategoriaService extends AbstractService
         }
         if (isset($data['imagem']) && $data['imagem'] !== null) {
             if (filled($category->imagem)) {
-                /** @var Categoria $category */
-                $path = $category::DIR_UPLOADS_IMAGES . '/' . $category->imagem;
-                if (file_exists($path)) {
-                    unlink($path);
+                if($category->imagem !== $data['imagem']){
+                    /** @var Categoria $category */
+                    $path = $category::DIR_UPLOADS_IMAGES . '/' . $category->imagem;
+                    if (file_exists($path)) {
+                        unlink($path);
+                    }
                 }
             }
         }
         if (isset($data['imagem_thumb']) && $data['imagem_thumb'] !== null) {
             if (filled($category->imagem_thumb)) {
-                /** @var Categoria $category */
-                $path = $category::DIR_UPLOADS_IMAGES . '/' . $category->imagem_thumb;
-                if (file_exists($path)) {
-                    unlink($path);
+                if($category->imagem_thumb !== $data['imagem_thumb']){
+                    /** @var Categoria $category */
+                    $path = $category::DIR_UPLOADS_IMAGES . '/' . $category->imagem_thumb;
+                    if (file_exists($path)) {
+                        unlink($path);
+                    }
                 }
             }
         }

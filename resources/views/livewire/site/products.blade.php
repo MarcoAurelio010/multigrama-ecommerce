@@ -11,9 +11,8 @@
             <img src="{{asset('img/default-assets/categoria_setavoltar_icn.svg')}}" alt="Seta apontando para a esquerda">
         </a>
     </div>
-    <a href="#" class="products__filter">Filtrar</a>
-
     <div class="container">
+        <a href="#" class="products__filter ml-3"><i class="las la-sort"></i> Filtrar por</a>
         <div class="products__wrapper container">
             <div class="products-aside__wrapper">
                 <div class="products-aside__close"></div>
@@ -21,29 +20,20 @@
                     <h2 class="products__order">ordenar:</h2>
                     <div class="order__first-part">
                         <div class="order__input">
-                            <input type="radio" id="price" name="action" value="price" wire:model="ordering">
-                            <label class="input__price" for="price">
-                                Preço
-                                <div class="input__data">
-                                    <div class="input__min__max">
-                                        <div>R$
-                                            <span>99</span>
-                                        </div>
-                                        <div>R$
-                                            <span>999</span>
-                                        </div>
-                                    </div>
-                                    <input name="price" type="range" id="inputRange">
-                                </div>
-                            </label>
+                            <input type="radio" id="precoCrescente" name="action" value="precoCrescente" wire:model="ordering">
+                            <label for="precoCrescente">Preço Crescente</label>
                         </div>
                         <div class="order__input">
-                            <input type="radio" id="relevance" name="action" value="relevance" wire:model="ordering">
-                            <label for="relevance">Relevância</label><br><br>
+                            <input type="radio" id="precoDecrescente" name="action" value="precoDecrescente" wire:model="ordering">
+                            <label for="precoDecrescente">Preço Decrescente</label>
                         </div>
                         <div class="order__input">
                             <input type="radio" id="alphabetical" name="action" value="nome" wire:model="ordering">
-                            <label for="alphabetical">A - Z</label><br><br>
+                            <label for="alphabetical">A - Z</label>
+                        </div>
+                        <div class="order__input">
+                            <input type="radio" id="relevancia" name="action" value="relevancia" wire:model="ordering">
+                            <label for="relevancia">Relevância</label>
                         </div>
                         <hr>
                     </div>

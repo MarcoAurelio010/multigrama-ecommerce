@@ -21,6 +21,10 @@ use App\Http\Livewire\Site\Blog;
 use App\Http\Livewire\Site\Home;
 use App\Http\Livewire\Site\Post;
 use App\Http\Livewire\Site\Contact;
+use App\Http\Livewire\Site\About;
+use App\Http\Livewire\Site\Exchange;
+use App\Http\Livewire\Site\Terms;
+use App\Http\Livewire\Site\Privacy;
 use App\Http\Livewire\Site\Product;
 use App\Http\Livewire\Site\Products;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +48,10 @@ Route::as('site.')->group(function () {
     Route::get('/products', Products::class)->name('product.list');
     Route::get('/posts', Blog::class)->name('post.list');
     Route::get('/contact', Contact::class)->name('contact');
+    Route::get('/about', About::class)->name('about');
+    Route::get('/exchange', Exchange::class)->name('exchange');
+    Route::get('/terms', Terms::class)->name('terms');
+    Route::get('/privacy', Privacy::class)->name('privacy');
     Route::get('/product/category/{categoryId?}', \App\Http\Livewire\Site\Products::class)->name('porcategoria');
 });
 

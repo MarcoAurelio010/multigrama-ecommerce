@@ -49,8 +49,13 @@
                     <div class="order-in-shipping-products">
                         @foreach ($order->pedido_produtos as $productOrder)
                             <div class="in-shipping-individual-product">
-                                <img src="@if (isset($productOrder->produto_combinado->imagens[0]) && isset($productOrder->produto_combinado->imagens[0]->source) && !blank($productOrder->produto_combinado->imagens[0]->source)) {{ asset('img/uploads/products/' . $productOrder->produto_combinado->imagens[0]->source) }} @else {{ asset('img/uploads/products/produto_placeholder.jpg') }} @endif"
-                                    alt="">
+                                @if(isset($productOrder->produto_combinado->imagens[0]) && isset($productOrder->produto_combinado->imagens[0]->source) && !blank($productOrder->produto_combinado->imagens[0]->source))
+                                    <img src="{{ asset('img/uploads/products/' . $productOrder->produto_combinado->imagens[0]->source) }}" alt="Imagem em miniatura do produto">
+                                @elseif(isset($productOrder->produto->imagens[0]) && isset($productOrder->produto->imagens[0]->source) && !blank($productOrder->produto->imagens[0]->source))
+                                    <img src="{{ asset('img/uploads/products/' . $productOrder->produto->imagens[0]->source) }}" alt="Imagem em miniatura do produto">
+                                @else
+                                    <img src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}" alt="Imagem em miniatura do produto">
+                                @endif
                                 <div>
                                     <h2>{{ $productOrder->produto_combinado->nome }}</h2>
                                     <p>#{{ $productOrder->produto_combinado->sku }}</p>

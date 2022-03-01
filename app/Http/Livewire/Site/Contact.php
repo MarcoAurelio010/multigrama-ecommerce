@@ -11,18 +11,22 @@ class Contact extends Component
     public string $name = '';
     public string $email = '';
     public string $phone = '';
-    public string $segment = '';
-    public string $needs = '';
     public string $contact = '';
+    public string $message = '';
 
     public array $rules = [
         'name' => 'required',
         'email' => 'required',
         'phone' => 'required',
-        'segment' => 'required|min:1',
-        'needs' => 'sometimes',
         'contact' => 'sometimes',
+        'message' => 'sometimes',
     ];
+
+    public function mount(){
+        $this->name = !empty(auth()->user()->nome) ? auth()->user()->nome : '';
+        $this->email = !empty(auth()->user()->email) ? auth()->user()->email : '';
+        $this->phone = !empty(auth()->user()->telefone) ? auth()->user()->telefone : '';
+    }
 
     public function render()
     {
@@ -42,9 +46,8 @@ class Contact extends Component
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'segment' => $this->segment,
-            'needs' => $this->needs,
             'contact' => $this->contact,
+            'message' => $this->message,
         ];
 
         dispatch(
@@ -65,8 +68,7 @@ class Contact extends Component
         $this->name = '';
         $this->email = '';
         $this->phone = '';
-        $this->segment = '';
-        $this->needs = '';
         $this->contact = '';
+        $this->message = '';
     }
 }

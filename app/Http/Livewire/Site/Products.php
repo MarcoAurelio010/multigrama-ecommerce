@@ -60,19 +60,6 @@ class Products extends Component
     public function applyFiltersAndOrdering(ProdutoService $prodService)
     {
         $queryBuilder = $prodService->query();
-        if ($this->ordering) {
-            if ($this->ordering === Produtos::SORT_BY_AZ) {
-                $queryBuilder = $prodService->orderBy(Produtos::SORT_BY_AZ, 'asc', true, $queryBuilder);
-            }
-            if ($this->ordering === Produtos::SORT_BY_RELEVANCE) {
-                $queryBuilder = $prodService->orderBy(Produtos::SORT_BY_RELEVANCE, 'desc', true, $queryBuilder);
-            }
-            if ($this->ordering === Produtos::SORT_BY_PRICE) {
-                if (filled($this->priceFilter)) {
-                    $queryBuilder = $prodService->priceFilter($queryBuilder, $this->priceFilter);
-                }
-            }
-        }
         if (isset($this->category) && filled($this->category)) {
             $queryBuilder = $prodService->whereCategory($this->category->id, $queryBuilder);
         }
@@ -82,7 +69,28 @@ class Products extends Component
         if (filled($this->search)) {
             $queryBuilder = $prodService->search('nome', $this->search, true, $queryBuilder);
         }
+        if ($this->ordering) {
+            if ($this->ordering === Produtos::SORT_BY_AZ) {
+                $queryBuilder = $prodService->orderBy(Produtos::SORT_BY_AZ, 'asc', true, $queryBuilder);
+            }
+            if ($this->ordering === Produtos::SORT_BY_RELEVANCE) {
+                $queryBuilder = $prodService->orderBy(Produtos::SORT_BY_RELEVANCE, 'desc', true, $queryBuilder);
+            }
+            if ($this->ordering === 'precoCrescente') {
+                $queryBuilder = $prodService->orderBy('preco', 'asc', true, $queryBuilder);
+            }
+            if ($this->ordering === 'precoDecrescente') {
+                $queryBuilder = $prodService->orderBy('preco', 'desc', true, $queryBuilder);
+            }
+            //metodo abaixo para utilizar quando estivermos com o range com 'bolinhas' implementado
+            if ($this->ordering === Produtos::SORT_BY_PRICE) {
+                if (filled($this->priceFilter)) {
+                    $queryBuilder = $prodService->priceFilter($queryBuilder, $this->priceFilter);
+                }
+            }
+        }
         $queryBuilder = $prodService->withImagesProduct($queryBuilder, true);
+        $this->emit('updateSelectedAttribute', $this->filters);
         return $queryBuilder->paginate(config('app.products_list_per_page'));
     }
 

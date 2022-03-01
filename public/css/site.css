@@ -94,7 +94,7 @@ header {
 
 .header__account i {
     margin-right: 5px;
-    font-size: 35px;
+    font-size: 25px;
 }
 
 .header__account img {
@@ -105,6 +105,7 @@ header {
 
 .header__account a {
     font-weight: 400;
+    font-size: 15px;
 }
 
 .header__account .dropdown-menu {
@@ -866,10 +867,6 @@ header {
     margin-bottom: 30px;
 }
 
-.order__input:first-child {
-    margin-bottom: 10px;
-}
-
 .order__input label {
     margin-bottom: 0;
     width: 100%;
@@ -892,105 +889,6 @@ header {
     outline: none;
 }
 
-input[type="range"] {
-    height: 26px;
-    -webkit-appearance: none;
-    margin: 10px 0;
-    width: 100%;
-}
-
-input[type="range"]:focus {
-    outline: none;
-}
-
-input[type="range"]::-webkit-slider-runnable-track {
-    width: 100%;
-    height: 1px;
-    cursor: pointer;
-    box-shadow: 0px 0px 0px #000000;
-    background: #707070;
-    border-radius: 5px;
-    border: 0px solid #000000;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-    box-shadow: 0px 0px 0px #000000;
-    border: 0px solid #000000;
-    height: 15px;
-    width: 15px;
-    border-radius: 50px;
-    background: #000000;
-    cursor: pointer;
-    -webkit-appearance: none;
-    margin-top: -9.5px;
-}
-
-input[type="range"]:focus::-webkit-slider-runnable-track {
-    background: #707070;
-}
-
-input[type="range"]::-moz-range-track {
-    width: 100%;
-    height: 1px;
-    cursor: pointer;
-    box-shadow: 0px 0px 0px #000000;
-    background: #707070;
-    border-radius: 5px;
-    border: 0px solid #000000;
-}
-
-input[type="range"]::-moz-range-thumb {
-    box-shadow: 0px 0px 0px #000000;
-    border: 0px solid #000000;
-    height: 15px;
-    width: 15px;
-    border-radius: 50px;
-    background: #000000;
-    cursor: pointer;
-}
-
-input[type="range"]::-ms-track {
-    width: 100%;
-    height: 1px;
-    cursor: pointer;
-    background: transparent;
-    border-color: transparent;
-    color: transparent;
-}
-
-input[type="range"]::-ms-fill-lower {
-    background: #707070;
-    border: 0px solid #000000;
-    border-radius: 10px;
-    box-shadow: 0px 0px 0px #000000;
-}
-
-input[type="range"]::-ms-fill-upper {
-    background: #707070;
-    border: 0px solid #000000;
-    border-radius: 10px;
-    box-shadow: 0px 0px 0px #000000;
-}
-
-input[type="range"]::-ms-thumb {
-    margin-top: 1px;
-    box-shadow: 0px 0px 0px #000000;
-    border: 0px solid #000000;
-    height: 15px;
-    width: 15px;
-    border-radius: 50px;
-    background: #000000;
-    cursor: pointer;
-}
-
-input[type="range"]:focus::-ms-fill-lower {
-    background: #707070;
-}
-
-input[type="range"]:focus::-ms-fill-upper {
-    background: #707070;
-}
-
 .order__input input:hover {
     cursor: pointer;
 }
@@ -998,21 +896,6 @@ input[type="range"]:focus::-ms-fill-upper {
 .input__price {
     display: flex;
     align-items: center;
-}
-
-#inputRange {
-    margin: 0;
-}
-
-.input__data {
-    width: 100%;
-    margin: 0 0 15px 10px;
-}
-
-.input__min__max {
-    display: flex;
-    justify-content: space-between;
-    font-size: var(--fs-text--small);
 }
 
 .product__attribute__name {
@@ -1155,6 +1038,7 @@ input[type="range"]:focus::-ms-fill-upper {
 
 .attribute__list {
     display: flex;
+    flex-wrap: wrap;
 }
 
 .attribute__item {
@@ -1162,6 +1046,10 @@ input[type="range"]:focus::-ms-fill-upper {
     border: 4px solid #fff;
     box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
     border-radius: 50%;
+}
+
+.attribute__item:hover {
+    outline: 2px solid #adb5bd;
 }
 
 .attribute__item>span {
@@ -1180,7 +1068,7 @@ input[type="range"]:focus::-ms-fill-upper {
 }
 
 .attribute__item.active {
-    box-shadow: 0px 0px 0px 2px #000;
+    outline: 2px solid #adb5bd;
 }
 
 .attribute__color {
@@ -2089,4 +1977,14 @@ input::-webkit-inner-spin-button {
 /* ================ABOUT================ */
 .about__section {
     background-image: url(../img/default-assets/quem-somos-banner_img.jpg);
+}
+
+/* ================TERMS================ */
+.terms__section  {
+    background-image: url(../img/default-assets/termos-condicoes.png);
+}
+
+/* ================PRIVACY================ */
+.privacy__section  {
+    background-image: url(../img/default-assets/politica-privacidade.png);
 }

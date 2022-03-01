@@ -38,7 +38,7 @@
                 </div>
                 <div class="information-header-item">
                     <img src="{{asset('img/default-assets/icone2.svg')}}" alt="Telefone">
-                    <a href="tel:{{$order->cliente->telefone}}">{{$order->cliente->telefone}}</a>
+                    <a href="tel:{{$order->cliente->telefone}}" target="_blank">{{$order->cliente->telefone}}</a>
                 </div>
             </div>
             <a href="{{route('admin.clients.edit',['id' => $order->cliente->id])}}"><img src="{{asset('img/default-assets/icone2.svg')}}" alt="Link Externo"></a>

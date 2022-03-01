@@ -7,6 +7,15 @@ use Livewire\Component;
 class AttrItem extends Component
 {
     public $attributeValues;
+    public $ativo = false;
+
+    protected $listeners = [
+        'updateSelectedAttribute',
+    ];
+
+    public function updateSelectedAttribute($attributes){
+        $this->ativo = in_array($this->attributeValue['id'], $attributes);
+    }
 
     public function render()
     {

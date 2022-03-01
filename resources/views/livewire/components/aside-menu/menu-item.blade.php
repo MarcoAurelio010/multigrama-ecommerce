@@ -1,7 +1,13 @@
 <div>
     <li class="menu-bag__item">
         <div class="menu-bag__item__product">
-            <img class="menu-bag__image" src="@if (isset($product['product_combined']['imagens'][0]) && isset($product['product_combined']['imagens'][0]['source']) && !blank($product['product_combined']['imagens'][0]['source'])) {{asset('img/uploads/products/'.$product['product_combined']['imagens'][0]['source'])}} @else {{asset('img/uploads/products/produto_placeholder.jpg')}}@endif" alt="Imagem em miniatura do produto">
+            @if(isset($product['product_combined']['imagens'][0]) && isset($product['product_combined']['imagens'][0]['source']) && !blank($product['product_combined']['imagens'][0]['source']))
+                <img class="menu-bag__image" src="{{ asset('img/uploads/products/' . $product['product_combined']['imagens'][0]['source']) }}" alt="Imagem em miniatura do produto">
+            @elseif(isset($product['product_combined']['produto']['imagens'][0]) && isset($product['product_combined']['produto']['imagens'][0]['source']) && !blank($product['product_combined']['produto']['imagens'][0]['source']))
+                <img class="menu-bag__image" src="{{ asset('img/uploads/products/' . $product['product_combined']['produto']['imagens'][0]['source']) }}" alt="Imagem em miniatura do produto">
+            @else
+                <img class="menu-bag__image" src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}" alt="Imagem em miniatura do produto">
+            @endif
             <div class="menu-bag__description">
                 <p>{{$product['product_combined']['produto']['nome']}}</p>
                 @foreach ($product['product_combined']['atributos'] as $atributo)

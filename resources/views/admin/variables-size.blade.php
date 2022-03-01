@@ -1,4 +1,4 @@
-@extends('layouts.admin', ['hide_menu' => true])
+@extends('layouts.admin')
 
 @section('content')
 
@@ -6,10 +6,7 @@
     <div class="container-fluid">
         <div class="d-flex justify-content-between align-items-center">
             <div class="admin__header__block">
-                <a href="{{route('admin.products.index')}}" class="btn__admin__return" title="Voltar">
-                    <img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}" alt="Seta apontando para esquerda">
-                    <h1 class="admin__header__title">Variáveis</h1>
-                </a>
+                <h1 class="admin__header__title">Variáveis</h1>
             </div>
         </div>
     </div>
@@ -26,8 +23,8 @@
     
     <table class="variables-table w-100">
         <tr>
-            <th style="width:96px">Tamanho</th>
-            <th style="width:20%">Nome</th>
+            <th style="width:120px">Prévia</th>
+            <th style="width:100%">Tamanho</th>
             <th style="width:23px"></th>
             <th class="width:23px"></th>
         </tr>
@@ -41,7 +38,7 @@
                         <div id="img-preview" class="table-color-selected text-center">{{$value->nome}}</div>
                     </td>
                     <td style="width:20%">
-                        <input class="form-control" type="text"  name="nome" value="{{$value->nome}}" required>
+                        <input class="form-control variable_size" style="width: 80px" type="text" name="nome" value="{{$value->nome}}" required>
                     </td>
                     <td>
                         <button type="submit" class="variables-table-delete" title="Salvar">
@@ -53,7 +50,7 @@
                     <form action="{{route('admin.attribute-values.destroy',['attribute_value' => $value->id])}}" method="POST">
                         @csrf
                         @method("DELETE")
-                        <button type="submit" class="variables-table-delete">
+                        <button type="submit" class="variables-table-delete" title="Excluir">
                             <i class="las la-trash-alt"></i>
                         </button>
                     </form>
@@ -69,7 +66,7 @@
                     <div id="img-preview" class="table-color-selected"></div>
                 </td>
                 <td style="width:20%">
-                    <input class="form-control" name="nome" type="text">
+                    <input class="form-control variable_size" style="width: 80px" name="nome" type="text">
                 </td>
                 <td>
                     <button type="submit" class="variables-table-delete" title="Salvar">

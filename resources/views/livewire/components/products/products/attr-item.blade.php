@@ -1,5 +1,5 @@
 <div>
-    <select class="attribute__item">
+    <select class="attribute__item {{$ativo ? 'active' : ''}}">
         <option value="" selected disabled>Selecione</option>
         @foreach ($attributeValues as $attributeValue)
             <option value="{{$attributeValue['id']}}"

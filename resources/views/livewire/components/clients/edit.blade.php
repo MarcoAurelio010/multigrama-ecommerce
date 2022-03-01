@@ -3,7 +3,7 @@
         <div class="container-fluid">
             <div class="d-flex justify-content-between align-items-center">
                 <div class="admin__header__block">
-                    <a href="/admin/clientes" class="btn__admin__return" title="Voltar">
+                    <a href="{{route('admin.clients.index')}}" class="btn__admin__return" title="Voltar">
                         <img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}" alt="Seta apontando para esquerda">
                         <h1 class="admin__header__title">
                             Clientes
@@ -21,19 +21,11 @@
         <div class="profile-informations mt-5 mb-5">
             <div class="profile-input-grid">
                 <div class="d-flex align-items-center input-2-columns">
-                    @if ($cliente->image)
-                        <style>
-                            .client-profile-image {
-                                background-image: url('{{ asset($cliente->image) }}');
-                            }
-                        </style>
+                    @if ($cliente->imagem)
+                        <img src="{{ asset('img/uploads/profile/' . $cliente->imagem) }}" class="client-profile-image" alt="Foto de perfil do cliente">
+                    @else
+                        <img src="{{ asset('img/uploads/profile/profile_placeholder.jpg') }}" class="client-profile-image" alt="Ícone de foto de perfil">
                     @endif
-                    <div id="img-preview" class="image-upload-wrap client-profile-image">
-                        <input type="file" name="client" id="imageUpload" class="file-upload-input" wire:model="photo" onchange="readBannerImage(this);">
-                        <div class="profile-image-switcher">
-                            <img src="{{asset('img/default-assets/menu_emailsb_icn.svg')}}" alt="Câmera">
-                        </div>
-                    </div>
                     <div class="d-flex align-items-center">
                         <img class="ml-3 mr-2" src="{{asset('img/default-assets/menu_clientesb_icn.svg')}}" alt="Cliente">
                         <label class="profile-client-label" for="client">{{ $cliente->nome }}</label>

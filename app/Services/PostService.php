@@ -115,10 +115,12 @@ class PostService extends AbstractService
             return null;
         }
         if (isset($data['imagem']) && $data['imagem'] !== null && filled($post->imagem)) {
-            /** @var Post $post */
-            $path = $post::DIR_UPLOADS_IMAGES . '/' . $post->imagem;
-            if (file_exists($path)) {
-                unlink($path);
+            if($post->imagem !== $data['imagem']){
+                /** @var Post $post */
+                $path = $post::DIR_UPLOADS_IMAGES . '/' . $post->imagem;
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
         return parent::update($post, $data);
