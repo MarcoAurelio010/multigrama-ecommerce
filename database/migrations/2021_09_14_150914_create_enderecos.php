@@ -17,7 +17,7 @@ class CreateEnderecos extends Migration
             $table->id();
             $table->unsignedBigInteger('id_cliente')->nullable();
             $table->string('identificacao')->nullable();
-            $table->integer('default')->nullable();
+            $table->integer('default')->default(0)->nullable();
             $table->string('tipo')->nullable();
             $table->string('cep')->nullable();
             $table->string('endereco')->nullable();

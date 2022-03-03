@@ -52,21 +52,21 @@ class RegisterController extends Controller
         return Validator::make(
             $data,
             [
-                'nome' => ['required', 'max:255'],
+                'nome' => ['required', 'max:180'],
                 'email' => ['required', 'email', 'unique:users'],
                 'password' => ['required', 'min:8'],
                 'password_confirm' => ['required', 'same:password'],
             ],
             [
-                'nome.required' => 'Insira um nome válido.',
-                'nome.max' => 'Insira um nome de no máximo 255 caracteres.',
-                'email.required' => 'Insira um email válido.',
+                'nome.required' => 'Nome é obrigatório.',
+                'nome.max' => 'Insira um nome de no máximo 180 caracteres.',
+                'email.required' => 'E-Mail é obrigatório.',
                 'email.email' => 'Insira um email válido.',
                 'email.unique' => 'Este email já está em uso.',
-                'password.required' => 'Insira uma senha válida.',
+                'password.required' => 'Senha é obrigatória.',
                 'password.min' => 'A senha deve ter pelo menos 8 caracteres.',
-                'password_confirm.required' => 'O campo para confirmar senha não é válido.',
-                'password_confirm.same' => 'A confirmação da senha não corresponde.',
+                'password_confirm.required' => 'Confirmar a senha é obrigatório.',
+                'password_confirm.same' => 'Senhas não conferem.',
             ]
         );
     }

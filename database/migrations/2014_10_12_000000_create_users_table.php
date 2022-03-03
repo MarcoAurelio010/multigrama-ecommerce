@@ -15,7 +15,7 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('tipo')->nullable();
+            $table->unsignedBigInteger('tipo')->default(1)->nullable();
             $table->string('nome')->nullable();
             $table->string('email')->nullable();
             $table->timestamp('email_verified_at')->nullable();

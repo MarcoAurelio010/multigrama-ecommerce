@@ -1,47 +1,31 @@
 @extends('layouts.app')
-
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">Redefinir senha</div>
-
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">Email</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    Enviar link de redefinição de senha
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+    <section class="login-background">
+        <div class="login-container">
+            <div class="signup-options">
+                <div class="options-left">
+                    <a href="{{route('login')}}"><img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}"></a>
+                    <p>Esqueci minha senha</p>
                 </div>
             </div>
+            <form method="POST" action="{{ route('password.email') }}">
+                @csrf
+                <div class="login-inputs">
+                    <div class="login-email-wrapper">
+                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" value="{{ old('email') }}" placeholder="Email" type="email" required>
+                        <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
+                    </div>
+                    @error('email')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="login-button-div">
+                    <button class="btn btn__primary login-button" type="submit">Enviar link</button>
+                    <p>Ainda não possui uma conta?</p>
+                    <a href="{{route('register')}}">Cadastre-se</a>
+                </div>
+            </form>
         </div>
-    </div>
-</div>
+    </section>
+    <hr class="separator">
 @endsection

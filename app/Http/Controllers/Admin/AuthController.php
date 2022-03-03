@@ -18,17 +18,17 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = [
-            'email' => $request->email,
-            'password' => $request->password,
-        ];
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
         if (Auth::attempt($credentials)) {
             if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.dashboard');
             }
             return redirect()->route('site.index');
         }
-        return redirect()->back()->withInput()->withErrors(['Dados informados estão incorretos.']);
+        return redirect()->back()->withInput()->withErrors(['email' => 'Dados de acesso não encontrados.']);
     }
 
     public function logout()

@@ -4,7 +4,7 @@
         <div class="login-container">
             <div class="signup-options">
                 <div class="options-left">
-                    <a href="#"><img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}"></a>
+                    <a href="{{route('site.index')}}"><img src="{{asset('img/default-assets/banner_setaesq_icn.svg')}}"></a>
                     <p>Acesso por E-mail</p>
                 </div>
             </div>
@@ -12,23 +12,23 @@
                 @csrf
                 <div class="login-inputs">
                     <div class="login-email-wrapper">
-                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" placeholder="Email" type="email">
+                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" value="{{ old('email') }}" placeholder="Email" type="email" required>
                         <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
                     </div>
+                    @error('email')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
                     <div class="login-email-wrapper">
-                        <input class="password login-email form-control" id="customerLoginPassword" inputmode="numeric" name="password" placeholder="Senha" type="password">
+                        <input class="password login-email form-control" id="customerLoginPassword" name="password" placeholder="Senha" type="password">
                         <img class="password-1st-ico" src="{{asset('img/default-assets/senha_icn.svg')}}">
                         <a href="#" class="show-password">
                             <img src="{{asset('img/default-assets/banner_olho_icn.svg')}}">
                         </a>
                     </div>
+                    @error('password')
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
                     <div class="login-remember-lostpassword">
-                        {{-- <div>
-                            <input class="login-remember-ckb" id="ckb1" type="checkbox" name="remember-me">
-                            <a class="login-remember-text" for="ckb1">
-                                Lembrar-me
-                            </a>
-                        </div> --}}
                         <a href="{{route('password.request')}}">Esqueci minha senha</a>
                     </div>
                 </div>

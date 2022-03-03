@@ -26,30 +26,11 @@ class ClientData extends Component
     public $photo = null;
 
     protected $messages = [
-        // Delivery address messages
-        'enderecoEntrega.cep.required' => 'Insira um CEP válido',
-        'enderecoEntrega.endereco.required' => 'Insira uma rua válida.',
-        'enderecoEntrega.numero.email' => 'Insira um número válido.',
-        'enderecoEntrega.bairro.unique' => 'Insira um bairro válido.',
-        'enderecoEntrega.cidade.required' => 'Insira uma cidade válida',
-        'enderecoEntrega.estado.required' => 'Insira um estado válido',
-
-        // Billing address messages
-        'enderecoCobranca.cep.required' => 'Insira um CEP válido',
-        'enderecoCobranca.endereco.required' => 'Insira uma rua válida.',
-        'enderecoCobranca.numero.email' => 'Insira um número válido.',
-        'enderecoCobranca.bairro.unique' => 'Insira um bairro válido.',
-        'enderecoCobranca.cidade.required' => 'Insira uma cidade válida',
-        'enderecoCobranca.estado.required' => 'Insira um estado válido',
-
         // Client messages
         'client.nome.required' => 'Insira um nome válido',
         'client.email.required' => 'Insira um email válido.',
         'client.email.email' => 'Insira um email válido.',
         'client.email.unique' => 'Endereço de email já está em uso.',
-        'client.nascimento.required' => 'Insira uma data de nascimento válida',
-        'client.cpf.required' => 'Insira um CPF válido',
-        'client.telefone.required' => 'Insira um telefone válido',
     ];
 
     public function mount(EnderecoService $addressService)
@@ -58,7 +39,7 @@ class ClientData extends Component
         $address = $addressService->where('id_cliente', '=', $this->client->id);
         if (count($address) > 0) {
             if (count($address) > 2) {
-                dd($address, "ERRO");
+                //dd($address, "ERRO");
             }
             $address->map(function ($item, $key) {
                 if ($item->tipo === Enderecos::BILLING_ADDRESS) {
@@ -70,7 +51,11 @@ class ClientData extends Component
             });
         } else {
             $this->enderecoCobranca = $addressService->new();
+            $this->enderecoCobranca->id_cliente = $this->client->id;
+            $this->enderecoCobranca->tipo = Enderecos::BILLING_ADDRESS;
             $this->enderecoEntrega = $addressService->new();
+            $this->enderecoEntrega->id_cliente = $this->client->id;
+            $this->enderecoEntrega->tipo = Enderecos::DELIVERY_ADDRESS;
         }
     }
     
@@ -109,27 +94,68 @@ class ClientData extends Component
             // Client rules
             'client.nome' => 'required',
             'client.email' => 'required|email|unique:users,email,' . $this->client->id,
-            'client.nascimento' => 'required',
-            'client.cpf' => 'required',
-            'client.telefone' => 'required',
+            'client.nascimento' => '',
+            'client.cpf' => 'sometimes',
+            'client.telefone' => 'sometimes',
 
             // Billing address rules
-            'enderecoCobranca.cep' => 'required',
-            'enderecoCobranca.endereco' => 'required',
-            'enderecoCobranca.numero' => 'required',
-            'enderecoCobranca.bairro' => 'required',
-            'enderecoCobranca.cidade' => 'required',
-            'enderecoCobranca.estado' => 'required',
+            'enderecoCobranca.id_cliente' => 'sometimes',
+            'enderecoCobranca.tipo' => 'sometimes',
+            'enderecoCobranca.cep' => 'sometimes',
+            'enderecoCobranca.endereco' => 'sometimes',
+            'enderecoCobranca.numero' => 'sometimes',
+            'enderecoCobranca.bairro' => 'sometimes',
+            'enderecoCobranca.cidade' => 'sometimes',
+            'enderecoCobranca.estado' => 'sometimes',
             'enderecoCobranca.complemento' => 'sometimes',
 
             // Delivery address rules
-            'enderecoEntrega.cep' => 'required',
-            'enderecoEntrega.endereco' => 'required',
-            'enderecoEntrega.numero' => 'required',
-            'enderecoEntrega.bairro' => 'required',
-            'enderecoEntrega.cidade' => 'required',
-            'enderecoEntrega.estado' => 'required',
+            'enderecoEntrega.id_cliente' => 'sometimes',
+            'enderecoEntrega.tipo' => 'sometimes',
+            'enderecoEntrega.cep' => 'sometimes',
+            'enderecoEntrega.endereco' => 'sometimes',
+            'enderecoEntrega.numero' => 'sometimes',
+            'enderecoEntrega.bairro' => 'sometimes',
+            'enderecoEntrega.cidade' => 'sometimes',
+            'enderecoEntrega.estado' => 'sometimes',
             'enderecoEntrega.complemento' => 'sometimes',
         ];
+    }
+
+    public function verificaCep($value, $tipo){
+        $cep = str_replace("-", "", $value);
+        if(strlen($cep) != 8){
+            return false;
+        }
+        $url="https://viacep.com.br/ws/" . $cep . "/json/";
+        $curl = curl_init();
+
+        curl_setopt($curl, CURLOPT_HEADER, 0);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_URL, $url);
+
+        $retorno = curl_exec($curl);
+        $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+
+        $json = json_decode($retorno);
+
+        if($http_status != 200 || isset($json->erro)){
+            return false;
+        }
+
+        if($tipo == 1){
+            $this->enderecoCobranca->endereco = !empty($json->logradouro) ? $json->logradouro : null;
+            $this->enderecoCobranca->bairro = !empty($json->bairro) ? $json->bairro : null;
+            $this->enderecoCobranca->cidade = !empty($json->localidade) ? $json->localidade : null;
+            $this->enderecoCobranca->estado = !empty($json->uf) ? $json->uf : null;
+            $this->enderecoCobranca->complemento = !empty($json->complemento) ? $json->complemento : null;
+        } else {
+            $this->enderecoEntrega->endereco = !empty($json->logradouro) ? $json->logradouro : null;
+            $this->enderecoEntrega->bairro = !empty($json->bairro) ? $json->bairro : null;
+            $this->enderecoEntrega->cidade = !empty($json->localidade) ? $json->localidade : null;
+            $this->enderecoEntrega->estado = !empty($json->uf) ? $json->uf : null;
+            $this->enderecoEntrega->complemento = !empty($json->complemento) ? $json->complemento : null;
+        }
     }
 }

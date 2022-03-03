@@ -21,7 +21,9 @@
                 </div>
             </div>
         </div>
-
+        @php
+            $estados = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
+        @endphp
         <div class="orders-container">
             <div class="client-avatar">
                 <div class="drag-image">
@@ -51,19 +53,19 @@
                     <div class="client-dual-field">
                         <div style="width:100%">
                             <label for="client-phone">Telefone</label>
-                            <input class="client-phone form-control" type="tel" id="client-phone" name="client-phone"
-                                placeholder="(11) 98765-4321" wire:model="client.telefone" required>
+                            <input class="phone_with_ddd form-control" type="text" id="client-phone" name="client-phone"
+                                placeholder="Telefone..." wire:model="client.telefone">
                         </div>
                         <div style="width:100%">
                             <label for="client-birthday">Data Nascimento</label>
                             <input class="form-control" type="date" id="client-birthday" name="client-birthday"
-                                wire:model="client.nascimento" required>
+                                wire:model="client.nascimento">
                         </div>
                     </div>
                     <div>
                         <label for="client-document">Cpf</label>
-                        <input class="form-control" type="number" id="client-document" name="client-document"
-                            wire:model="client.cpf" required>
+                        <input class="form-control" type="text" id="client-document" name="client-document"
+                            wire:model="client.cpf">
                     </div>
                 </div>
                 <div class="client-data-2nd-line">
@@ -71,20 +73,19 @@
                         <label for="client-billing-zipcode">Endereço de Cobrança</label>
                         <div class="client-dual-field">
                             <div>
-                                <input class="form-control" type="number" id="client-billing-zipcode"
-                                    name="client-billing-zipcode" placeholder="CEP" pattern="[0-9-]*"
-                                    onkeypress="return txtBoxFormat(this, '99999-999', event);" maxlength="9"
-                                    wire:model="enderecoCobranca.cep" required>
+                                <input class="cep form-control" type="text" id="client-billing-zipcode"
+                                    name="client-billing-zipcode" placeholder="CEP" wire:keyup="verificaCep($event.target.value, 1)"
+                                    wire:model="enderecoCobranca.cep">
                             </div>
                             <div class="client-dual-field-controller">
                                 <input class="form-control" type="text" id="client-billing-street"
                                     name="client-billing-street" placeholder="Rua"
-                                    wire:model="enderecoCobranca.endereco" required>
+                                    wire:model="enderecoCobranca.endereco">
                             </div>
                             <div class="client-dual-field-controller">
                                 <input class="form-control" type="text" id="client-billing-street"
                                     name="client-billing-number" placeholder="Número"
-                                    wire:model="enderecoCobranca.numero" required>
+                                    wire:model="enderecoCobranca.numero">
                             </div>
                         </div>
                     </div>
@@ -96,40 +97,39 @@
                         </div>
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-billing-district"
-                                name="client-billing-district" placeholder="Bairro" wire:model="enderecoCobranca.bairro"
-                                required>
+                                name="client-billing-district" placeholder="Bairro" wire:model="enderecoCobranca.bairro">
                         </div>
                     </div>
                     <div class="client-dual-field">
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-billing-city"
-                                name="client-billing-city" placeholder="Cidade" wire:model="enderecoCobranca.cidade"
-                                required>
+                                name="client-billing-city" placeholder="Cidade" wire:model="enderecoCobranca.cidade">
                         </div>
                         <div class="client-address-margin">
-                            <input class="form-control" type="text" id="client-billing-state"
-                                name="client-billing-state" placeholder="Estado" wire:model="enderecoCobranca.estado"
-                                required>
+                            <select name="estado" id="estado" class="form-control" wire:model="enderecoCobranca.estado">
+                                @foreach($estados as $est)
+                                    <option value="{{$est}}">{{$est}}</option>
+                                @endforeach
+                            </select>
                         </div>
-
                     </div>
                     <div>
                         <label for="client-delivery-street" style="margin-top:40px">Endereço de Entrega</label>
                         <div class="client-dual-field">
                             <div>
-                                <input class="form-control" type="number" id="client-delivery-zipcode"
-                                    name="client-delivery-zipcode" placeholder="CEP" wire:model="enderecoEntrega.cep"
-                                    required>
+                                <input class="cep form-control" type="text" id="client-delivery-zipcode"
+                                    name="client-delivery-zipcode" placeholder="CEP" wire:keyup="verificaCep($event.target.value, 2)"
+                                    wire:model="enderecoEntrega.cep">
                             </div>
                             <div class="client-dual-field-controller">
                                 <input class="form-control" type="text" id="client-delivery-street"
                                     name="client-delivery-street" placeholder="Rua"
-                                    wire:model="enderecoEntrega.endereco" required>
+                                    wire:model="enderecoEntrega.endereco">
                             </div>
                             <div class="client-dual-field-controller">
                                 <input class="form-control" type="text" id="client-delivery-street"
                                     name="client-delivery-number" placeholder="Número"
-                                    wire:model="enderecoEntrega.numero" required>
+                                    wire:model="enderecoEntrega.numero">
                             </div>
                         </div>
                     </div>
@@ -142,19 +142,21 @@
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-delivery-country"
                                 name="client-delivery-district" placeholder="Bairro" wire:model="enderecoEntrega.bairro"
-                                required>
+                               >
                         </div>
                     </div>
                     <div class="client-dual-field">
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-delivery-city"
                                 name="client-delivery-city" placeholder="Cidade" wire:model="enderecoEntrega.cidade"
-                                required>
+                               >
                         </div>
                         <div class="client-address-margin">
-                            <input class="form-control" type="text" id="client-delivery-state"
-                                name="client-delivery-state" placeholder="Estado" wire:model="enderecoEntrega.estado"
-                                required>
+                            <select name="estado" id="estado" class="form-control" wire:model="enderecoEntrega.estado">
+                                @foreach($estados as $est)
+                                    <option value="{{$est}}">{{$est}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -163,21 +165,6 @@
                 <button class="btn btn__primary" wire:click="save()">Salvar alterações</button>
             </div>
         </div>
-        {{-- MASKS --}}
-        <script>
-            $(document).ready(function($){
-                var SPMaskBehavior = function(val) {
-                        return val.replace(/\D/g, '').length === 11 ? '(00) 00000-0000' : '(00) 0000-00009';
-                    },
-                    spOptions = {
-                        onKeyPress: function(val, e, field, options) {
-                            field.mask(SPMaskBehavior.apply({}, arguments), options);
-                        }
-                    };
-
-                $('.client-phone').mask(SPMaskBehavior, spOptions);
-            });
-        </script>
     </div>
     <hr class="separator mt-0">
 </section>
