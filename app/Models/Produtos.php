@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
+ * @property int $tem_atributos
  * @property-read Collection<Categoria> $categorias
  * @property-read Collection<ProdutosCombinados> $combinados
  * @property-read Collection<ProdutosRelacionados> $relacionados

@@ -157,14 +157,14 @@
                 Produtos <span>relacionados</span>
             </h2>
             <div class="row">
-                @if($relatedProduct->produto->status === $relatedProduct->produto::STATUS_ACTIVE)
-                    @foreach ($relatedProducts as $relatedProduct)
+                @foreach ($relatedProducts as $relatedProduct)
+                    @if($relatedProduct->produto->status === $relatedProduct->produto::STATUS_ACTIVE)
                         <div class="col-lg-3 col-md-6">
                             <livewire:components.products.home.product-item :product="$relatedProduct->produto"
                                 :key="$relatedProduct->produto->id" />
                         </div>
-                    @endforeach
-                @endif
+                    @endif
+                @endforeach
             </div>
         </div>
     </div>

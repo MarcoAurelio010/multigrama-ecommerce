@@ -78,7 +78,6 @@ class ProdutoRepository extends RepositoryAbstract
      */
     public function getQuery(Builder $queryBuilder)
     {
-        $queryBuilder = $this->checkStatus($queryBuilder);
         return $queryBuilder->get();
     }
 

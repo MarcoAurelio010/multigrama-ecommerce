@@ -151,18 +151,23 @@ class ProdutoCombinadoService extends AbstractService
     public function updateAtributos(ProdutosCombinados $model, array $data) {
         // Desnecessário produto_id, pois já existe relacionamento com produto_combinado_id
         // Usando para manter desenho do banco
-        $corTamanhoAtributos = [
-            [
+        $corTamanhoAtributos = [];
+
+        if (isset($data['cor_id'])) {
+            $corTamanhoAtributos[] = [
                 'produto_id' => $model->produto_id,
                 'produto_combinado_id' => $model->id,
                 'atributo_valor_id' => $data['cor_id'],
-            ],
-            [
+            ];
+        }
+
+        if (isset($data['tamanho_id'])) {
+            $corTamanhoAtributos[] = [
                 'produto_id' => $model->produto_id,
                 'produto_combinado_id' => $model->id,
                 'atributo_valor_id' => $data['tamanho_id'],
-            ],
-        ];
+            ];
+        }
 
         $model->atributos()->delete();
         $model->atributos()->createMany($corTamanhoAtributos);

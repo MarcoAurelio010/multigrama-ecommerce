@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Rules\MinMoney;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Validator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,5 +27,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
+
+        Validator::extend('min_money', function ($attribute, $value) {
+            return (new MinMoney)->passes($attribute, $value);
+        });
     }
 }

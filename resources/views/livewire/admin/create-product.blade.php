@@ -12,12 +12,15 @@
                         </div>
                         <div class="d-flex aling-items-center" for="productStatus">
                             <label class="switch mr-5">
-                                <input name="productStatus" type="checkbox" checked>
+                                <input wire:model="produto.status" name="productStatus" type="checkbox">
                                 <span class="slider round"></span>
                                 Produto ativo
                             </label>
                             <button type="button" title="Salvar" wire:click="save">
                                 <img src="{{ asset('img/default-assets/disket_banner_icn.svg') }}" alt="Disquete" />
+                            </button>
+                            <button class="ml-2" type="button" title="Deletar" wire:click="delete">
+                                <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira" />
                             </button>
                         </div>
                     </div>
@@ -26,6 +29,12 @@
 
             <div class="container">
                 <div class="row">
+                    @error('remove') 
+                    <div class="col-md-12">
+                        <span class="error">{{ $message }}</span> 
+                    </div>
+                    @enderror
+                    @error('produtosCombinados') <span class="error">{{ $message }}</span> @enderror
                     <div class="col-md-8 add-product">
                         <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff;"
                             class="swiper swiper-product file-upload-16-9">
@@ -65,7 +74,7 @@
                                         </a>
                                 </div>
                                 @endforeach
-                                <div class="swiper-slide" wire:key="imagem_add" wire:click="setImagemVariables({{ $produto->id }}, 'imagens', null)">
+                                <div class="swiper-slide" wire:key="imagem_add">
                                     <input wire:model="photo" type='file' class="choose-file" name="imagem-produto-1" />
                                     <label for="imagem-produto-1" class="choose-file-label">
                                         <i class="las la-upload"></i>
@@ -81,6 +90,7 @@
                             <p class="block-title">Nome do produto<span>*</span></p>
                             <input wire:model="produto.nome" name="nome-produto" id="nome-produto" type="text" class="form-control my-2" />
                             <small class="text-right"><strong>50</strong> Caracteres</small>
+                            @error('produto.nome') <span class="error">{{ $message }}</span> @enderror
                         </label>
 
                         <label for="descricao-produto" class="d-flex mt-3 flex-column">
@@ -88,6 +98,7 @@
                             <textarea wire:model="produto.detalhes" name="descricao-produto" id="descricao-produto" type="text"
                                 class="form-control my-2"></textarea>
                             <small class="text-right"><strong>200</strong> Caracteres</small>
+                            @error('produto.detalhes') <span class="error">{{ $message }}</span> @enderror
                         </label>
 
                         <label for="valor-produto" class="d-flex mt-3 flex-column">
@@ -99,21 +110,34 @@
                                 <input wire:model="produto.preco" name="valor-produto" id="valor-produto" class="form-control text-center px-1 money"
                                     type="text" />
                             </div>
+                            @error('produto.preco') <span class="error">{{ $message }}</span> @enderror
                             <strong class="text-uppercase product-value__price">
                                 10x {{ formatPrice(parseNumber($produto->preco) / 10) }} sem juros
                             </strong>
                         </label>
+                        
+                        <div class="d-flex flex-column">
+                            <label class="switch product-variant-switcher mt-4">
+                                <input wire:model="produto.tem_atributos" {{ $produto->id ? 'disabled="true"' : '' }} name="productStatus" type="checkbox">
+                                <span class="slider round"></span>
+                                Produto com atributos
+                                @error('produto.tem_atributos') <span class="error">{{ $message }}</span> @enderror
+                            </label>
+                            <small>Um produto com atributos tem variações de tamanho e cor, por exemplo. Se não for o caso, seu produto deve ser cadastrado sem atributos.</small>
+                        </div>
 
-                        <label for="sku-produto" class="d-flex mt-5 flex-column">
+                        <label for="sku-produto" class="d-flex mt-4 flex-column">
                             <p class="block-title">SKU</p>
                             <input wire:model="produto.sku" name="sku-produto" id="sku-produto" type="text" class="form-control my-2"
                                 placeholder="Digite o SKU único para o produto..." />
+                            @error('produto.sku') <span class="error">{{ $message }}</span> @enderror
                         </label>
 
                         <label for="estoque-produto" class="d-flex mt-4 flex-column">
                             <p class="block-title">Estoque</p>
                             <input wire:model="produto.qtd_estoque" name="estoque-produto" id="estoque-produto" class="form-control my-2" type="number"
                                 min="0" style="background-color: {{ $produto->qtd_estoque > 0 ? '#009555' : '#ff0000' }};" />
+                            @error('produto.qtd_estoque') <span class="error">{{ $message }}</span> @enderror
                         </label>
                     </div>
                 </div>
@@ -124,6 +148,7 @@
                             <p class="block-title mb-2">Especificações do produto</p>
                             <textarea name="especificacoes-produto" id="especificacoes-produto"
                                 class="form-control"></textarea>
+                            @error('produto.especificacao') <span class="error">{{ $message }}</span> @enderror
                         </label>
                     </div>
                     <div class="col-md-6">
@@ -139,25 +164,25 @@
                                         <div class="input-group-text">Kg</div>
                                     </div>
                                 </div>
-                                <small><span>min 0,5 e máx 20kg</span></small>
+                                @error('produto.peso') <span class="error">{{ $message }}</span> @enderror
                             </label>
                             <label for="altura-produto" class="col-md-3">
                                 <p>Altura (cm)</p>
                                 <input wire:model="produto.altura" name="altura-produto" id="altura-produto" class="form-control my-1 text-right"
                                     type="text" />
-                                <small><span>min 0,5 e máx 20kg</span></small>
+                                @error('produto.altura') <span class="error">{{ $message }}</span> @enderror
                             </label>
                             <label for="largura-produto" class="col-md-3">
                                 <p>Largura (cm)</p>
                                 <input wire:model="produto.largura" name="largura-produto" id="largura-produto" class="form-control my-1 text-right"
                                     type="text" />
-                                <small><span>min 0,5 e máx 20kg</span></small>
+                                @error('produto.largura') <span class="error">{{ $message }}</span> @enderror
                             </label>
                             <label for="comprimento-produto" class="col-md-3">
                                 <p>Comprimento (cm)</p>
                                 <input wire:model="produto.comprimento" name="comprimento-produto" id="comprimento-produto"
                                     class="form-control my-1 text-right" type="text" />
-                                <small><span>min 0,5 e máx 20kg</span></small>
+                                @error('produto.comprimento') <span class="error">{{ $message }}</span> @enderror
                             </label>
                         </div>
 
@@ -183,16 +208,16 @@
                                 @endforeach
                             </div>
                         </div>
+                        @error('categoriasId') <span class="error">{{ $message }}</span> @enderror
                     </div>
                 </div>
 
-                @if($produto->id)
-                <label class="switch product-variant-switcher mt-5 mb-4">
-                    <input name="productStatus" type="checkbox">
-                    <span class="slider round"></span>
-                    Variáveis do produto
-                </label>
-                <div class="product-variant">
+                @if($produto->tem_atributos)
+                <div class="product-variant mt-5 mb-4">
+                    <p class="block-title mb-2">
+                        Produtos Variáveis
+                    </p>
+                    @error('remove-combinado') <span class="error">{{ $message }}</span> @enderror
                     <table class="w-100">
                         <tr class="product-variant__header">
                             <th class="text-center">Cor</th>
@@ -201,6 +226,7 @@
                             <th class="text-center">Valor do Produto</th>
                             <th class="text-center">SKU</th>
                             <th class="text-center">Estoque</th>
+                            <th class="text-center">Status</th>
                             <th class="text-center"></th>
                         </tr>   
                         @foreach($produtosCombinados as $produtoCombinado)
@@ -239,8 +265,8 @@
                                                 </a>
                                             </div>
                                             @endforeach
-                                            <div class="swiper-slide" wire:key="imagem_add_{{ $indexProdutoCombinado }}" wire:click="setImagemVariables({{ $produtoCombinado['id'] }}, 'imagensProdutos', {{ $loop->index }})">
-                                                <input wire:model="photo" type='file' class="choose-file" name="imagem-produto-1" />
+                                            <div class="swiper-slide" wire:key="imagem_add_{{ $indexProdutoCombinado }}">
+                                                <input wire:model="photos.{{ $loop->index }}" type='file' class="choose-file" name="imagem-produto-1" />
                                                 <label for="imagem-produto-1" class="choose-file-label">
                                                     <i class="las la-upload"></i>
                                                 </label>
@@ -261,6 +287,7 @@
                                         <input wire:model="produtosCombinados.{{ $loop->index }}.preco" name="valor-variante"
                                             class="form-control px-1 text-right money" type="text" />
                                     </div>
+                                    @error('produtosCombinados.' . $loop->index . '.preco') <span class="error">{{ $message }}</span> @enderror
                                 </div>
                             </td>
                             <td>
@@ -268,6 +295,12 @@
                             </td>
                             <td class="estoque">
                                 <input wire:model="produtosCombinados.{{ $loop->index }}.qtd_estoque" class="form-control text-right" type="number" min="0"  style="background-color: {{ $produtoCombinado['qtd_estoque'] > 0 ? '#009555' : '#ff0000' }};" >
+                            </td>
+                            <td>
+                                <label class="switch">
+                                    <input wire:model="produtosCombinados.{{ $loop->index }}.status" type="checkbox">
+                                    <span class="slider round"></span>
+                                </label>
                             </td>
                             <td>
                                 <a wire:click="removeCombinado({{ $loop->index }})">
@@ -279,7 +312,9 @@
                     </table>
                     <button wire:click="addCombinado" type="button" class="variables-btn">Adicionar variação <img class="ml-2" src="{{asset('img/default-assets/add_icn.svg')}}" width="15" alt="Mais"></button>
                 </div>
-
+                @endif
+                
+                @if($produto->id)
                 <div class="related-products mt-5 mb-5">
                     <p class="block-title">Produtos Relacionados</p>
                     <div class="row mt-2">
@@ -316,6 +351,11 @@
                             <div class="modal-body">
                                 <div class="container-fluid">
                                     <div class="row">
+                                        @if(count($produtos) == 0)
+                                        <div class="col-md-12 text-center">
+                                            Não há produtos para relacionar.
+                                        </div>
+                                        @endif
                                         @foreach($produtos as $produtoRelacionar)
                                         <div class="col-md-3 mb-4" wire:click="addRelacionado({{ $produtoRelacionar->id }})" wire:key="produto_lista_{{ $produtoRelacionar->id }}_{{ $loop->index }}">
                                             <livewire:components.products.home.product-item  key="produto_{{ $produtoRelacionar->id }}_lista_{{ $loop->index }}_component" :product="$produtoRelacionar" :withoutLink="true" :withoutBag="true" />
@@ -396,7 +436,7 @@
                     },
                 });
 
-                index && createProductThumb.slideTo(index - 1);
+                id && index && createProductThumb.slideTo(index - 1);
             });
 
             window.addEventListener('product-loaded', event => {

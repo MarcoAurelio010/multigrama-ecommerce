@@ -31,6 +31,7 @@ class ProdutosCombinados extends Model
         'sku',
         'qtd_estoque',
         'combinacao_atributos',
+        'status',
     ];
 
     public static function updateProdutoCombinado(self $produto = null, $data = [])

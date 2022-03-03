@@ -38,11 +38,8 @@
         <th style="width:150px">DATA ADIÇÃO</th>
         <th>NOME</th>
         <th>DESCRIÇÃO</th>
-        <th class="text-center">CATEGORIA
-            <a href="#">
-                <img src="{{asset('img/default-assets/categoria_setabaixoB_Icn.svg')}}" class="ml-1" width="14" alt="Seta apontando para baixo">
-            </a>
-        </th>
+        <th class="text-center">CATEGORIA</th>
+        <th>STATUS</th>
     </tr>
     @if(count($products) === 0)
         <tr>
@@ -55,6 +52,7 @@
             <td>{{$product->nome}}</td>
             <td>{!!shortString($product->detalhes)!!}</td>
             <td class="text-center">@if(!empty($product->categorias->first())){{$product->categorias->first()->nome}}@endif</td>
+            <td>{{ $product->status === \App\Models\Produtos::STATUS_ACTIVE ? __('Ativo') : __('Inativo') }}</td>
         </tr>
     @endforeach
 </table>

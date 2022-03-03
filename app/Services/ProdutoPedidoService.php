@@ -37,4 +37,10 @@ class ProdutoPedidoService extends AbstractService
         }
         return null;
     }
+
+    public function combinadoWasOrdered($combinadoId): bool {
+        return $this->productOrderRepository->query()
+            ->where('produto_combinado_id', $combinadoId)
+            ->count() > 0;
+    }
 }

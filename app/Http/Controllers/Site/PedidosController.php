@@ -135,6 +135,7 @@ class PedidosController extends Controller
             'status' => $dataOrder['status'] ?? 1,
         ];
         $order = $this->pedidoService->create($data);
+
         // TODO: retornar para página de acordo com o fluxo.
         return redirect()->route('')->with(compact('order'));
     }

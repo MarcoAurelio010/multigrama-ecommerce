@@ -9,6 +9,7 @@ use App\Models\ProdutosCombinados;
 use App\Services\AtributoValueService;
 use App\Services\CategoriaService;
 use App\Services\ProdutoCombinadoService;
+use App\Services\ProdutoPedidoService;
 use App\Services\ProdutoService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,9 @@ class CreateProduct extends Component
 
     /** @var TemporaryUploadedFile|null */
     public $photo = null;
+
+    /** @var TemporaryUploadedFile[] */
+    public $photos = [];
 
     /** @var string|null */
     public $imageTarget = null;
@@ -69,6 +73,9 @@ class CreateProduct extends Component
     /** @var ProdutoService */
     protected $produtoService;
 
+    /** @var ProdutoPedidoService */
+    protected $produtoPedidoService;
+
     /** @var CategoriaService */
     protected $categoriaService;
 
@@ -79,18 +86,22 @@ class CreateProduct extends Component
     protected $atributoValueService;
 
     public $rules = [
-        'produto.nome' => 'sometimes',
-        'produto.detalhes' => 'sometimes',
-        'produto.sku' => 'sometimes',
-        'produto.qtd_estoque' => 'sometimes',
-        'produto.especificacao' => 'sometimes',
-        'produto.preco' => 'sometimes',
-        'produto.altura' => 'sometimes',
-        'produto.largura' => 'sometimes',
-        'produto.comprimento' => 'sometimes',
-        'produto.peso' => 'sometimes',
-        'produtosCombinados.*.cor_id' => 'required|integer',
-        'produtosCombinados.*.tamanho_id' => 'required|integer',
+        'produto.nome' => 'required',
+        'produto.tem_atributos' => 'required',
+        'produto.status' => 'required',
+        'produto.detalhes' => 'required',
+        'produto.sku' => 'required',
+        'produto.qtd_estoque' => 'required_if:produto.tem_atributos,0',
+        'produto.especificacao' => 'required',
+        'produto.preco' => 'required|string|min_money',
+        'produto.altura' => 'required|min:0.5|max:20',
+        'produto.largura' => 'required|min:0.5|max:20',
+        'produto.comprimento' => 'required|min:0.5|max:20',
+        'produto.peso' => 'required|min:0.5|max:20',
+        'categoriasId' => 'required|array|min:1',
+        'produtosCombinados.*.cor_id' => 'sometimes|nullable|integer',
+        'produtosCombinados.*.tamanho_id' => 'sometimes|nullable|integer',
+        'produtosCombinados.*.preco' => 'required|string|min_money',
     ];
 
     public function __construct()
@@ -100,6 +111,7 @@ class CreateProduct extends Component
         $this->categoriaService = app()->make(CategoriaService::class);
         $this->produtoCombinadoService = app()->make(ProdutoCombinadoService::class);
         $this->atributoValueService = app()->make(AtributoValueService::class);
+        $this->produtoPedidoService = app()->make(ProdutoPedidoService::class);
     }
 
     /**
@@ -110,6 +122,8 @@ class CreateProduct extends Component
     {
         if ($product === null) {
             $this->produto = new Produtos();
+            $this->produto->status = Produtos::STATUS_ACTIVE;
+            $this->produto->tem_atributos = 0;
             return;
         }
 
@@ -154,6 +168,7 @@ class CreateProduct extends Component
             $produtoCombinado->preco = formatPrice($produtoCombinado->preco, false);
             $produtoCombinado->cor_id = optional($produtoCombinado->getAtributoByTipo(Atributos::TYPE_COLOR))->id;
             $produtoCombinado->tamanho_id = optional($produtoCombinado->getAtributoByTipo(Atributos::TYPE_SIZE))->id;
+            $this->photos[] = null;
         })->toArray();
 
         $this->imagens = $this->produto->imagens->toArray();
@@ -165,22 +180,62 @@ class CreateProduct extends Component
     public function addCombinado()
     {
         $this->produtosCombinados[] = [
+            'status' => Produtos::STATUS_ACTIVE,
             'id_produto' => $this->produto->id,
-            'sku' => '',
-            'preco' => 0,
+            'nome' => $this->produto->nome,
+            'detalhes' => $this->produto->detalhes,
+            'sku' => $this->produto->sku . '-' . (count($this->produtosCombinados) + 1),
+            'preco' => $this->produto->preco,
             'qtd_estoque' => 0,
         ];
     }
 
-    public function removeCombinado(int $index)
+    public function removeCombinado(int $index): bool
     {
+        if ($produtoCombinadoId = data_get($this->produtosCombinados[$index], 'id', null)) {
+            if ($this->produtoPedidoService->combinadoWasOrdered($produtoCombinadoId)) {
+                $this->getErrorBag()
+                    ->add('remove-combinado', 'Não é possível excluir produto combinado, pois já foi atrelado a um pedido.');
+                return false;
+            };
+        }
+
         array_splice($this->produtosCombinados, $index, 1);
+        return true;
+    }
+
+    public function delete()
+    {
+        return DB::transaction(function () {
+            $results = collect();
+            foreach ($this->produtosCombinados as $index => $_) {
+                $results->add(['result' => $this->removeCombinado($index)]);
+            }
+
+            if ($results->some('result', '=', false)) {
+                $this->getErrorBag()
+                    ->add('remove', 'Não é possível excluir produto, pois já foi atrelado a um pedido.');
+                DB::rollBack();
+                return;
+            }
+
+            $this->syncCombinados();
+            $this->produtoService->delete($this->produto);
+            session()->flash('message', 'Produto removido com sucesso.');
+            return redirect()->route('admin.products.index');
+        });
     }
 
     public function save()
     {
         $updating = $this->produto->id;
         $this->validate();
+
+        if ($this->produto->tem_atributos && count($this->produtosCombinados) === 0) {
+            $this->getErrorBag()
+                ->add('produtosCombinados', 'Não é possível adicionar um produto com atributos sem incluir pelo menos uma variação.');
+            return false;
+        }
 
         DB::transaction(function () use ($updating) {
             $this->produto->preco = parseNumber($this->produto->preco);
@@ -194,40 +249,33 @@ class CreateProduct extends Component
             } else {
                 $this->produto = $this->produtoService->create(
                     array_merge(
-                    [
-                        'status' => Produtos::STATUS_ACTIVE,
-                    ],
-                    $this->produto->toArray(),
+                        [
+                            'status' => Produtos::STATUS_ACTIVE,
+                        ],
+                        $this->produto->toArray(),
                     )
                 );
             }
 
+            if (!$this->produto->tem_atributos) {
+                $this->produtosCombinados = [
+                    [
+                        'id' => isset($this->produtosCombinados[0]) ? $this->produtosCombinados[0]['id'] : null,
+                        'status' => Produtos::STATUS_ACTIVE,
+                        'id_produto' => $this->produto->id,
+                        'preco' => $this->produto->preco,
+                        'nome' => $this->produto->nome,
+                        'detalhes' => $this->produto->detalhes,
+                        'sku' => $this->produto->sku,
+                        'qtd_estoque' => $this->produto->qtd_estoque,
+                        'combinacao_atributos' => null,
+                    ]
+                ];
+            }
+
             $this->produto->categorias()->sync($this->categoriasId);
 
-            $produtosCombinadosIds = [];
-
-            foreach ($this->produtosCombinados as $produtoCombinado) {
-                $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
-
-                if (!isset($produtoCombinado['id'])) {
-                    $model = $this->produtoCombinadoService->create($produtoCombinado);
-                    $this->produtoCombinadoService->updateAtributos($model, $produtoCombinado);
-                    $produtosCombinadosIds[] = $model->id;
-                    return;
-                }
-
-                /** @var ProdutosCombinados */
-                $produtoCombinadoModel = $this->produtoCombinadoService->find($produtoCombinado['id']);
-                $this->produtoCombinadoService->update($produtoCombinadoModel, $produtoCombinado);
-                $this->produtoCombinadoService->updateAtributos($produtoCombinadoModel, $produtoCombinado);
-                $produtosCombinadosIds[] = $produtoCombinado['id'];
-
-            }
-
-            $deleteCombinadoIds = $this->produto->combinados->pluck('id')->diff($produtosCombinadosIds);
-            foreach ($deleteCombinadoIds as $combinadoId) {
-                $this->produtoCombinadoService->delete($combinadoId);
-            }
+            $this->syncCombinados();
         });
 
         if (!$updating) {
@@ -235,6 +283,34 @@ class CreateProduct extends Component
         }
 
         $this->loadProduto($this->produto->id);
+    }
+
+    public function syncCombinados()
+    {
+        $produtosCombinadosIds = [];
+
+        foreach ($this->produtosCombinados as $produtoCombinado) {
+            $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
+            $produtoCombinado['id_produto'] = $this->produto->id;
+
+            if (!isset($produtoCombinado['id'])) {
+                $model = $this->produtoCombinadoService->create($produtoCombinado);
+                $this->produtoCombinadoService->updateAtributos($model, $produtoCombinado);
+                $produtosCombinadosIds[] = $model->id;
+                continue;
+            }
+
+            /** @var ProdutosCombinados */
+            $produtoCombinadoModel = $this->produtoCombinadoService->find($produtoCombinado['id']);
+            $this->produtoCombinadoService->update($produtoCombinadoModel, $produtoCombinado);
+            $this->produtoCombinadoService->updateAtributos($produtoCombinadoModel, $produtoCombinado);
+            $produtosCombinadosIds[] = $produtoCombinado['id'];
+        }
+
+        $deleteCombinadoIds = $this->produto->combinados->pluck('id')->diff($produtosCombinadosIds);
+        foreach ($deleteCombinadoIds as $combinadoId) {
+            $this->produtoCombinadoService->delete($combinadoId);
+        }
     }
 
     public function setImagemVariables(int $produtoId, string $imageTarget, ?int $imageIndex)
@@ -246,11 +322,25 @@ class CreateProduct extends Component
 
     public function updatedPhoto()
     {
+        $this->setImagemVariables($this->produto->id, 'imagens', null);
+        $this->uploadImage();
+    }
+
+    public function updatedPhotos($_, $key)
+    {
+        $idCombinado = $this->produtosCombinados[$key]['id'];
+        $this->setImagemVariables($idCombinado, 'imagensProdutos', $key);
+        $this->uploadImage();
+    }
+
+    public function uploadImage()
+    {
+        $photoReference = $this->imageIndex !== null ? $this->photos[$this->imageIndex] : $this->photo;
         $columnTarget = $this->imageIndex !== null ? 'id_produto_combinado' : 'id_produto';
 
         $path = $this->produto::DIR_UPLOADS_IMAGES;
-        $filename = md5($this->produtoId . time()) . '.' . $this->photo->guessExtension();
-        $tempPath = $this->photo->store('temp');
+        $filename = md5($this->produtoId . time()) . '.' . $photoReference->guessExtension();
+        $tempPath = $photoReference->store('temp');
         File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
 
         $imagem = new Imagens([
@@ -275,7 +365,7 @@ class CreateProduct extends Component
             'imageIndex' => $this->imageIndex,
         ]);
 
-        $this->photo = null;
+        $photoReference = null;
         $this->produtoId = null;
         $this->imageIndex = null;
         $this->imageTarget = null;
@@ -319,10 +409,12 @@ class CreateProduct extends Component
         $queryBuilder = null;
         if (filled($this->search)) {
             $queryBuilder = Produtos::query()
-                ->orWhere('sku', 'like' , '%' . $this->search  . '%')
-                ->orWhere('nome', 'like' , '%' . $this->search  . '%');
+                ->orWhere('sku', 'like', '%' . $this->search  . '%')
+                ->orWhere('nome', 'like', '%' . $this->search  . '%');
         }
-        $produtos = $this->produtoService->withRelation('categorias', false, $queryBuilder);
+        $produtos = $this->produtoService->withRelation('categorias', false, $queryBuilder)->reject(function ($value) {
+            return (in_array($value->id, collect($this->relacionados)->pluck('id_produto_relacionado')->toArray()) || $value->id == $this->produto->id);
+        });
         $categorias = $this->categoriaService->whereWithoutSubCategories(null, false);
         $tamanhos = $this->atributoValueService->byTamanhos();
         $cores = $this->atributoValueService->byCores();
@@ -352,7 +444,8 @@ class CreateProduct extends Component
         $this->loadRelacionados();
     }
 
-    public function loadRelacionados() {
+    public function loadRelacionados()
+    {
         $this->relacionados = $this->produto->relacionados()->get();
     }
 
