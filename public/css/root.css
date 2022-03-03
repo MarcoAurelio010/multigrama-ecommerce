@@ -426,3 +426,7 @@ input[type=number] {
 .page-item .page-link {
     color: #000;
 }
+
+.especifications__text *{
+    all: revert;
+}

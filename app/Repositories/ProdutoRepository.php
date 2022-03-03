@@ -29,7 +29,6 @@ class ProdutoRepository extends RepositoryAbstract
      */
     public function all(): Collection
     {
-        $this->checkStatus();
         return $this->model->get();
     }
 
@@ -70,7 +69,7 @@ class ProdutoRepository extends RepositoryAbstract
      */
     public function query()
     {
-        return $this->model->with('categorias');
+        return $this->model->where('status', '=', $this->model::STATUS_ACTIVE)->with('categorias');
     }
 
     /**

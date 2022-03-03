@@ -32,6 +32,14 @@ class ProdutoService extends AbstractService
     }
 
     /**
+     * @return Collection
+     */
+    public function all(): Collection
+    {
+        return $this->productRepository->all();
+    }
+
+    /**
      * @param string $field
      * @param string $order
      * @return Builder

@@ -34,7 +34,7 @@ class ProdutosController extends Controller
         if (filled($search)) {
             $queryBuilder = $this->productService->search('nome', $search, true);
         }
-        $products = $this->productService->withRelation('categorias', false, $queryBuilder);
+        $products = $this->productService->all();
         return view('admin.products-list')->with(compact('products'));
     }
 
