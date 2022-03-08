@@ -119,6 +119,11 @@ header {
     height: 40px;
 }
 
+.header__account .dropdown-item.active, 
+.header__account .dropdown-item:active {
+    background: #000;
+}
+
 .header__bag {
     position: relative;
 }

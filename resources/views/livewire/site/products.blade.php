@@ -1,6 +1,6 @@
 <div>
     <div class="section__header">
-        <img src="@if(isset($category) && filled($category->imagem)) {{asset($category::DIR_UPLOADS_IMAGES.'/'.$category->imagem)}} @else {{asset('img/uploads/categories/placeholder_banner_category.jpg')}} @endif" alt="" class="products__section">
+        <img src="@if(isset($category) && filled($category->imagem)) {{asset($category::DIR_UPLOADS_IMAGES.'/'.$category->imagem)}} @else {{asset('img/kfezinho/cafes_especiais_img.jpg')}} @endif" alt="" class="products__section">
         <h1 class="section__title">
             @if(isset($category) && filled($category->nome))
                 {{$category->nome}}

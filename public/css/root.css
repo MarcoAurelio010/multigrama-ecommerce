@@ -186,6 +186,7 @@ input[type=number] {
     width: 100%;
     height: inherit;
     background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
 }
 
 .section__title {
