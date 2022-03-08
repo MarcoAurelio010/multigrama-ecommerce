@@ -133,12 +133,14 @@
                             @error('produto.sku') <span class="error">{{ $message }}</span> @enderror
                         </label>
 
-                        <label for="estoque-produto" class="d-flex mt-4 flex-column">
-                            <p class="block-title">Estoque</p>
-                            <input wire:model="produto.qtd_estoque" name="estoque-produto" id="estoque-produto" class="form-control my-2" type="number"
-                                min="0" style="background-color: {{ $produto->qtd_estoque > 0 ? '#009555' : '#ff0000' }};" />
-                            @error('produto.qtd_estoque') <span class="error">{{ $message }}</span> @enderror
-                        </label>
+                        @if(!$produto->tem_atributos)
+                            <label for="estoque-produto" class="d-flex mt-4 flex-column">
+                                <p class="block-title">Estoque</p>
+                                <input wire:model="produto.qtd_estoque" name="estoque-produto" id="estoque-produto" class="form-control my-2" type="number"
+                                    min="0" style="background-color: {{ $produto->qtd_estoque > 0 ? '#009555' : '#ff0000' }};" />
+                                @error('produto.qtd_estoque') <span class="error">{{ $message }}</span> @enderror
+                            </label>
+                        @endif
                     </div>
                 </div>
 
