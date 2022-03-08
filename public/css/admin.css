@@ -1687,15 +1687,31 @@ input~.note-editor .note-statusbar {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0089aa;
+    border: 1px solid #000;
     height: 50px;
     width: 50px;
     border-radius: 50%;
     margin-bottom: 3px;
 }
 
+.order-status-icon.active {
+    background: #B08B4C;
+    border: none;
+}
+
+.order-status-icon.canceled {
+    background: #e3342f;
+    border: none;
+}
+
+.order-status-icon.active img,
+.order-status-icon.canceled img {
+    filter: none;
+}
+
 .order-status-icon img {
     width: 15px;
+    filter: invert(1);
 }
 
 .order-status-text {
@@ -1703,7 +1719,7 @@ input~.note-editor .note-statusbar {
     bottom: -27px;
     left: 50%;
     transform: translate3d(-50%, 0, 0);
-    color: #0089aa;
+    color: #000;
     font-size: 11px;
     line-height: 1.2;
     text-align: center;
@@ -1711,15 +1727,32 @@ input~.note-editor .note-statusbar {
     margin-top: 3px;
 }
 
+.order-status-text.active {
+    color: #B08B4C;
+}
+
+.order-status-text.canceled {
+    color: #e3342f;
+}
+
+.order-information {
+    align-items: inherit;
+    gap: 60px;
+}
+
 .order-status-text time {
     font-weight: 700;
 }
 
 .order-status-separator {
-    width: calc(33% - 150px);
-    /* width: 96px; */
+    display: flex;
+    flex-grow: 1;
     height: 2px;
-    background: #0089aa;
+    background: #000;
+}
+
+.order-status-separator {
+    background: #B08B4C;
 }
 
 .order-status-progress {

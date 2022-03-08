@@ -49,60 +49,146 @@
 <div class="container">
     <div class="orders-grid">
         <div class="orders-content">
-            <div class="orders-status">
-                <div class="position-relative">
-                    <div class="order-status-icon">
-                        <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+        @if($order->status == $order::STATUS_ORDER_MADE)
+                <div class="orders-status order-made">
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pedido realizado</p>
+                            <time>{{formatDateWithoutTime($order->created_at)}}</time>
+                        </div>
                     </div>
-                    <div class="order-status-text">
-                        <p>Pedido realizado</p>
-                        <time>{{formatDateWithoutTime($order->created_at)}}</time>
+
+                    <div class="order-status-separator active"></div>
+
+                    <form action="{{route('admin.orders.update',['order' => $order->id,'status' => 2])}}" method="POST">
+                        @csrf
+                        @method("PUT")
+                        <button class="order-status-progress" type="submit" @if ($order->status !== $order::STATUS_ORDER_MADE ) hidden @endif>
+                            faturar
+                        </button>
+                    </form>
+
+                    <div class="order-status-separator"></div>
+
+                    <div class="position-relative">
+                        <div class="order-status-icon">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text">
+                            <p>Pagamento confirmado</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="order-status-separator"></div>
-                <form action="{{route('admin.orders.update',['order' => $order->id,'status' => 2])}}" method="POST">
-                    @csrf
-                    @method("PUT")
-                    <button class="order-status-progress" type="submit" @if ($order->status !== $order::STATUS_ORDER_MADE ) hidden @endif>
-                        faturar
-                    </button>
-                </form>
+                    <div class="order-status-separator"></div>
+                    <div class="order-status-separator"></div>
 
-                <div class="order-status-separator"></div>
-
-                <div class="position-relative">
-                    <div class="order-status-icon">
-                        <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
-                    </div>
-                    <div class="order-status-text">
-                        <p>Pagamento confirmado</p>
-                        <time>{{formatDateWithoutTime($order->pago_em)}}</time>
-                    </div>
-                </div>
-
-                <div class="order-status-separator"></div>
-                <form action="{{route('admin.orders.update',['order' => $order->id,'status' => 3])}}" method="POST">
-                    @csrf
-                    @method("PUT")
-                    <button class="order-status-progress" type="submit" @if ($order->status !== $order::STATUS_PAID_ORDER ) hidden @endif>
-                        enviar
-                    </button>
-                </form>
-                <div class="order-status-separator"></div>
-
-                <div class="position-relative">
-                    <div class="order-status-icon">
-                        <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
-                    </div>
-                    <div class="order-status-text">
-                        <p>Pedido enviado</p>
-                        <time>{{formatDateWithoutTime($order->enviado_em)}}</time>
+                    <div class="position-relative">
+                        <div class="order-status-icon">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text">
+                            <p>Pedido enviado</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @elseif($order->status == $order::STATUS_PAID_ORDER)
+                <div class="orders-status order-payment">
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pedido realizado</p>
+                            <time>{{formatDateWithoutTime($order->created_at)}}</time>
+                        </div>
+                    </div>
 
-            <div class="order-payment-grid">
+                    <div class="order-status-separator active"></div>
+                    <div class="order-status-separator active"></div>
+
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pagamento confirmado</p>
+                            <time>{{formatDateWithoutTime($order->pago_em)}}</time>
+                        </div>
+                    </div>
+
+                    <div class="order-status-separator"></div>
+
+                    <form action="{{route('admin.orders.update',['order' => $order->id,'status' => 3])}}" method="POST">
+                        @csrf
+                        @method("PUT")
+                        <button class="order-status-progress" type="submit">
+                            enviar
+                        </button>
+                    </form>
+                    <div class="order-status-separator"></div>
+
+                    <div class="position-relative">
+                        <div class="order-status-icon">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text">
+                            <p>Pedido enviado</p>
+                        </div>
+                    </div>
+                </div>
+            @elseif($order->status == $order::STATUS_ORDER_SENT)
+                <div class="orders-status order-received">
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pedido realizado</p>
+                            <time>{{formatDateWithoutTime($order->created_at)}}</time>
+                        </div>
+                    </div>
+
+                    <div class="order-status-separator active"></div>
+
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pagamento confirmado</p>
+                            <time>{{formatDateWithoutTime($order->pago_em)}}</time>
+                        </div>
+                    </div>
+
+                    <div class="order-status-separator active"></div>
+
+                    <div class="position-relative">
+                        <div class="order-status-icon active">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text active">
+                            <p>Pedido enviado</p>
+                            <time>{{formatDateWithoutTime($order->enviado_em)}}</time>
+                        </div>
+                    </div>
+                </div>
+            @else
+                <div class="orders-status order-error">
+                    <div class="position-relative">
+                        <div class="order-status-icon canceled">
+                            <img src="{{asset('img/default-assets/cabecalho_sacolabranca_icn.svg')}}" alt="Sacola">
+                        </div>
+                        <div class="order-status-text canceled">
+                            <p>Pedido Cancelado</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <div class="orders-status order-information">
                 <div class="order-payment-list">
                     <h3>Dados de pagamento</h3>
 

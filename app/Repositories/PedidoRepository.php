@@ -52,7 +52,7 @@ class PedidoRepository extends RepositoryAbstract
      */
     public function getQuery(Builder $queryBuilder)
     {
-        return $queryBuilder->get();
+        return $queryBuilder->orderBy('created_at', 'desc')->get();
     }
 
     /**
