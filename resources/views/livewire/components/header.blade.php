@@ -1,5 +1,9 @@
 <div class="header">
-<a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_colorido_2.svg')}}" alt="Kfezinho, icon"></a>
+    <span class="loading_class" wire:loading.delay>
+        <i class="las la-spinner la-5x la-spin"></i>
+    </span>
+
+    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_colorido_2.svg')}}" alt="Kfezinho, icon"></a>
 
     <nav id="nav">
         <button aria-label="Abrir Menu" id="btn-mobile" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
@@ -37,8 +41,12 @@
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        @if(auth()->user()->isAdmin())
+                        <a class="dropdown-item" href="{{ route('admin.dashboard') }}">Painel Administrativo</a>
+                        @else
                         <a class="dropdown-item" href="{{ route('profile.data') }}">Minha conta</a>
                         <a class="dropdown-item" href="{{ route('profile.orders') }}">Pedidos</a>
+                        @endif
                         <a class="dropdown-item" href="javascript:{}"
                             onclick="document.getElementById('form-logout').submit();">Sair</a>
                     </div>

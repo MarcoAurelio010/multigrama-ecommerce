@@ -1,4 +1,7 @@
 <div>
+    <span class="loading_class" wire:loading.delay>
+        <i class="las la-spinner la-5x la-spin"></i>
+    </span>
         <form action="" class="create-product">
             <header class="admin__header">
                 <div class="container-fluid">

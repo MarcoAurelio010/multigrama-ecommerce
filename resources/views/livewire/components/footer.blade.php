@@ -26,8 +26,12 @@
                                 <li><a href="javascript:{}"
                                         onclick="document.getElementById('form-logout').submit();">Sair</a></li>
                             </form>
+                            @if(auth()->user()->isAdmin())
+                            <li><a href="{{ route('admin.dashboard') }}">Painel Administrativo</a></li>
+                            @else
                             <li><a href="{{ route('profile.data') }}">Minha Conta</a></li>
                             <li><a href="{{ route('profile.orders') }}">Meus Pedidos</a></li>
+                            @endif
                         @else
                             <li><a href="{{ route('login') }}">Entrar</a></li>
                         @endif

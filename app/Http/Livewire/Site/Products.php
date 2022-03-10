@@ -60,11 +60,11 @@ class Products extends Component
     public function applyFiltersAndOrdering(ProdutoService $prodService)
     {
         $queryBuilder = $prodService->query();
-        if (isset($this->category) && filled($this->category)) {
-            $queryBuilder = $prodService->whereCategory($this->category->id, $queryBuilder);
-        }
         if (count($this->filters) > 0) {
             $queryBuilder = $prodService->filters($this->filters);
+        }
+        if (isset($this->category) && filled($this->category)) {
+            $queryBuilder = $prodService->whereCategory($this->category->id, $queryBuilder);
         }
         if (filled($this->search)) {
             $queryBuilder = $prodService->search('nome', $this->search, true, $queryBuilder);

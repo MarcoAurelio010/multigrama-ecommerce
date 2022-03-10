@@ -431,3 +431,18 @@ input[type=number] {
 .especifications__text *{
     all: revert;
 }
+
+.loading_class {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,.5);
+    z-index: 999999;
+    text-align: center;
+    line-height: 100vh;
+}
+.loading_class i{
+    color: #fff;
+}

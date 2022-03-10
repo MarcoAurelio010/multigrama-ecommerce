@@ -1,6 +1,7 @@
-{{-- client-orders --}}
-
 <section>
+    <span class="loading_class" wire:loading.delay>
+        <i class="las la-spinner la-5x la-spin"></i>
+    </span>
     <div class="orders-main-section">
         <div class="orders-options">
             <div class="options-container">

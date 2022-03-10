@@ -29,7 +29,7 @@
                         </div>
                         <div class="col-md-6 py-2 py-lg-0">
                             <label for="contato">Qual é a melhor forma de contato?</label>
-                            <select name="contato" id="contato" class="form-control" wire:model='contact'>
+                            <select name="contato" id="contato" class="form-control" wire:model='contact' required>
                                 <option value="" selected disabled>Escolher</option>
                                 <option value="E-Mail">E-Mail</option>
                                 <option value="WhatsApp">WhatsApp</option>
@@ -40,7 +40,7 @@
                     <div class="row">
                         <div class="col-md-12 py-2 py-lg-0">
                             <label for="message">O que você precisa?</label>
-                            <textarea name="message" id="message" class="form-control" placeholder="Digite sua mensagem aqui" wire:model.lazy='message'></textarea>
+                            <textarea name="message" id="message" class="form-control" placeholder="Digite sua mensagem aqui" wire:model.lazy='message' required></textarea>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between mt-4">

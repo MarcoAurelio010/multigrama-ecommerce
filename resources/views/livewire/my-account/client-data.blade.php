@@ -1,4 +1,7 @@
 <section>
+    <span class="loading_class" wire:loading.delay>
+        <i class="las la-spinner la-5x la-spin"></i>
+    </span>
     <div class="myaccount-main-section">
         <div class="orders-options">
             <div class="options-container">
@@ -25,6 +28,12 @@
             $estados = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
         @endphp
         <div class="orders-container">
+            @if(request()->session()->has('success'))
+                <div class="alert alert-success">{{ request()->session()->get('success') }}</div>
+            @endif
+            @if(request()->session()->has('fail'))
+                <div class="alert alert-danger">{{ request()->session()->get('fail') }}</div>
+            @endif
             <div class="client-avatar">
                 <div class="drag-image">
                     @if ($photo)

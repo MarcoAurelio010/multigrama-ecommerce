@@ -1,4 +1,7 @@
 <div>
+    <span class="loading_class" wire:loading.delay>
+        <i class="las la-spinner la-5x la-spin"></i>
+    </span>
     <div class="container">
         <div class="product__path">
             @foreach ($product->pathCategories() as $key => $category)
@@ -6,7 +9,7 @@
             <span>/</span>
             @endforeach
         </div>
-    
+
         <div class="row">
             <div class="col-lg-8">
                 <div class="product__photos">
