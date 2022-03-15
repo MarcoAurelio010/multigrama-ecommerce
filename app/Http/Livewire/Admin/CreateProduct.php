@@ -292,7 +292,9 @@ class CreateProduct extends Component
         $produtosCombinadosIds = [];
 
         foreach ($this->produtosCombinados as $index => $produtoCombinado) {
-            $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
+            if(is_string($produtoCombinado['preco'])){
+                $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
+            }
             $produtoCombinado['id_produto'] = $this->produto->id;
 
             if (!isset($produtoCombinado['id'])) {
@@ -431,7 +433,7 @@ class CreateProduct extends Component
                 $filename = md5(time() . $imagem->getFileName()) . '.' . $imagem->guessExtension();
                 $tempPath = $imagem->store('temp');
                 File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
-                Imagens::createImagem($filename, null, $combinadoId);
+                Imagens::createImagem($filename, $this->produto->id, $combinadoId);
             }
         }
     }
