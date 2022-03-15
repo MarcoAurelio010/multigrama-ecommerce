@@ -1,5 +1,5 @@
 <div class="header">
-    <span class="loading_class" wire:loading.delay>
+    <span class="loading_class" wire:loading.delay.longest>
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
 

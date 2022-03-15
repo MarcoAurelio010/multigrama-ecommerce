@@ -31,16 +31,16 @@ class CreateProduct extends Component
     public $produto = null;
 
     /** @var TemporaryUploadedFile|null */
-    public $photo = null;
+    public $tempPhoto = null;
+    
+    /** @var TemporaryUploadedFile[] */
+    public $tempPhotos = [];
 
     /** @var TemporaryUploadedFile[] */
-    public $photos = [];
+    public $tempCombinadoImagens = [];
 
-    /** @var string|null */
-    public $imageTarget = null;
-
-    /** @var int|null */
-    public $imageIndex = null;
+    /** @var TemporaryUploadedFile[] */
+    public $combinadosImagens = [];
 
     /** @var int|null */
     public $produtoId = null;
@@ -139,6 +139,8 @@ class CreateProduct extends Component
         } else {
             array_splice($this->categoriasId, $index, 1);
         }
+
+        $this->dispatchBrowserEvent('product-loaded');
     }
 
     /**
@@ -168,7 +170,6 @@ class CreateProduct extends Component
             $produtoCombinado->preco = formatPrice($produtoCombinado->preco, false);
             $produtoCombinado->cor_id = optional($produtoCombinado->getAtributoByTipo(Atributos::TYPE_COLOR))->id;
             $produtoCombinado->tamanho_id = optional($produtoCombinado->getAtributoByTipo(Atributos::TYPE_SIZE))->id;
-            $this->photos[] = null;
         })->toArray();
 
         $this->imagens = $this->produto->imagens->toArray();
@@ -256,6 +257,7 @@ class CreateProduct extends Component
                     )
                 );
             }
+            $this->storeTempPhotos();
 
             if (!$this->produto->tem_atributos) {
                 $this->produtosCombinados = [
@@ -289,7 +291,7 @@ class CreateProduct extends Component
     {
         $produtosCombinadosIds = [];
 
-        foreach ($this->produtosCombinados as $produtoCombinado) {
+        foreach ($this->produtosCombinados as $index => $produtoCombinado) {
             $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
             $produtoCombinado['id_produto'] = $this->produto->id;
 
@@ -297,6 +299,7 @@ class CreateProduct extends Component
                 $model = $this->produtoCombinadoService->create($produtoCombinado);
                 $this->produtoCombinadoService->updateAtributos($model, $produtoCombinado);
                 $produtosCombinadosIds[] = $model->id;
+                $this->storeCombinadoImagens($index, $model->id);
                 continue;
             }
 
@@ -305,103 +308,15 @@ class CreateProduct extends Component
             $this->produtoCombinadoService->update($produtoCombinadoModel, $produtoCombinado);
             $this->produtoCombinadoService->updateAtributos($produtoCombinadoModel, $produtoCombinado);
             $produtosCombinadosIds[] = $produtoCombinado['id'];
+            $this->storeCombinadoImagens($index, $produtoCombinado['id']);
         }
+
+        $this->cleanCombinadoImagens();
 
         $deleteCombinadoIds = $this->produto->combinados->pluck('id')->diff($produtosCombinadosIds);
         foreach ($deleteCombinadoIds as $combinadoId) {
             $this->produtoCombinadoService->delete($combinadoId);
         }
-    }
-
-    public function setImagemVariables(int $produtoId, string $imageTarget, ?int $imageIndex)
-    {
-        $this->produtoId = $produtoId;
-        $this->imageTarget = $imageTarget;
-        $this->imageIndex = $imageIndex;
-    }
-
-    public function updatedPhoto()
-    {
-        $this->setImagemVariables($this->produto->id, 'imagens', null);
-        $this->uploadImage();
-    }
-
-    public function updatedPhotos($_, $key)
-    {
-        $idCombinado = $this->produtosCombinados[$key]['id'];
-        $this->setImagemVariables($idCombinado, 'imagensProdutos', $key);
-        $this->uploadImage();
-    }
-
-    public function uploadImage()
-    {
-        $photoReference = $this->imageIndex !== null ? $this->photos[$this->imageIndex] : $this->photo;
-        $columnTarget = $this->imageIndex !== null ? 'id_produto_combinado' : 'id_produto';
-
-        $path = $this->produto::DIR_UPLOADS_IMAGES;
-        $filename = md5($this->produtoId . time()) . '.' . $photoReference->guessExtension();
-        $tempPath = $photoReference->store('temp');
-        File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
-
-        $imagem = new Imagens([
-            'source' => $filename,
-            $columnTarget => $this->produtoId,
-        ]);
-
-        $imagem->save();
-
-        $index = null;
-        if ($this->imageIndex !== null) {
-            $this->{$this->imageTarget}[$this->imageIndex][] = $imagem->toArray();
-            $index = count($this->{$this->imageTarget}[$this->imageIndex]);
-        } else {
-            $this->{$this->imageTarget}[] = $imagem->toArray();
-            $index = count($this->{$this->imageTarget});
-        }
-
-        $this->dispatchBrowserEvent('image-updated', [
-            'index' => $index,
-            'produtoId' => $this->produtoId,
-            'imageIndex' => $this->imageIndex,
-        ]);
-
-        $photoReference = null;
-        $this->produtoId = null;
-        $this->imageIndex = null;
-        $this->imageTarget = null;
-    }
-
-    public function setImagemVariablesAndDeleteImagem(int $produtoId, string $imageTarget, ?int $imageIndex, $id, $index)
-    {
-        $this->setImagemVariables($produtoId, $imageTarget, $imageIndex);
-        $this->deleteImagem($id, $index);
-    }
-
-    public function deleteImagem($id, $index)
-    {
-        $imagem = Imagens::find($id);
-        $path = $imagem->source;
-
-        if (file_exists($path)) {
-            unlink($path);
-        }
-
-        $imagem->delete();
-
-        $updatedIndex = null;
-        if ($this->imageIndex !== null) {
-            array_splice($this->{$this->imageTarget}[$this->imageIndex], $index, 1);
-            $updatedIndex = count($this->{$this->imageTarget}[$this->imageIndex]);
-        } else {
-            array_splice($this->{$this->imageTarget}, $index, 1);
-            $updatedIndex = count($this->{$this->imageTarget});
-        }
-
-        $this->dispatchBrowserEvent('image-updated', [
-            'index' => $updatedIndex,
-            'produtoId' => $this->produtoId,
-            'imageIndex' => $this->imageIndex,
-        ]);
     }
 
     public function render()
@@ -453,5 +368,131 @@ class CreateProduct extends Component
     {
         $sanitized = str_replace(' style=""', '', $content);
         $this->produto->especificacao = $sanitized;
+        $this->dispatchBrowserEvent('product-loaded');
+    }
+
+    private function storeTempPhotos()
+    {
+        foreach($this->tempPhotos as $photo){
+            $path = $this->produto::DIR_UPLOADS_IMAGES;
+            $filename = md5($photo->getFilename() . time()) . '.' . $photo->guessExtension();
+            $tempPath = $photo->store('temp');
+            File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+            Imagens::createImagem($filename, $this->produto->id);
+        }
+        $this->tempPhotos = [];
+    }
+
+    public function updatedTempPhoto()
+    {
+        $this->tempPhotos[] = $this->tempPhoto;
+        $this->tempPhoto = null;
+        $this->reloadImages('imagens');
+    }
+
+    public function removeTempPhoto(string $filename)
+    {
+        $this->tempPhotos = collect($this->tempPhotos)->filter(
+            function($photo) use ($filename){
+                return $photo->getFileName() !== $filename;
+            }
+        )
+        ->toArray();
+        $this->reloadImages('imagens');
+    }
+
+    public function updatedTempCombinadoImagens($_, int $index)
+    {
+        $this->combinadosImagens[$index][] = $this->tempCombinadoImagens[$index];
+        $this->tempCombinadoImagens = [];
+        $this->reloadImages('combinadosImagens', $index);
+    }
+
+    public function removeTempCombinadoImagens(string $filename, int $index)
+    {
+        $this->combinadosImagens = collect($this->combinadosImagens)->map(function($combinadoImagens) use ($filename){
+            $combinadoImagens = collect($combinadoImagens)->filter(function($imagem) use ($filename){
+                return $imagem->getFileName() !== $filename;
+            })
+            ->values()
+            ->toArray();
+
+            return count($combinadoImagens) > 0 ? $combinadoImagens : [];
+        })
+        ->toArray();
+        $this->reloadImages('combinadosImagens', $index);
+    }
+
+    private function storeCombinadoImagens(int $index, int $combinadoId)
+    {
+        if(array_key_exists($index, $this->combinadosImagens)){
+            foreach($this->combinadosImagens[$index] as $imagem){
+                $path = $this->produto::DIR_UPLOADS_IMAGES;
+                $filename = md5(time() . $imagem->getFileName()) . '.' . $imagem->guessExtension();
+                $tempPath = $imagem->store('temp');
+                File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+                Imagens::createImagem($filename, null, $combinadoId);
+            }
+        }
+    }
+
+    private function cleanCombinadoImagens()
+    {
+        $this->combinadosImagens = [];
+    }
+
+    public function removeImage(string $target, int $imageId)
+    {
+        $imagem = Imagens::where('id', $imageId)->first();
+        $thumbId = null;
+        if ($target === 'imagensProdutos') {
+            $this->{$target} = collect($this->{$target})->map(function ($images, $key) use (&$thumbId, $imageId) {
+                return collect($images)->filter(function ($image) use (&$thumbId, $key, $imageId) {
+                    if ($image['id'] === $imageId) {
+                        $thumbId = $key;
+                        return false;
+                    }
+                    return true;
+                })
+                    ->values()
+                    ->toArray();
+            })
+            ->values()
+            ->toArray();
+        } else {
+            $this->{$target} = collect($this->{$target})
+                ->filter(function ($image) use ($imageId) {
+                    return $image['id'] !== $imageId;
+                })
+                ->values()
+                ->toArray();
+        }
+
+        $path = $imagem->source;
+
+        if (file_exists($path)) {
+            unlink($path);
+        }
+
+        $imagem->delete();
+        $this->reloadImages($target, $thumbId);
+    }
+
+    private function reloadImages(string $target, int $thumbId = null)
+    {
+        $index = $target === 'imagens'
+            ? count($this->imagens) + count($this->tempPhotos)
+            : count($this->imagensProdutos) + count($this->combinadosImagens);
+        
+        $this->dispatchBrowserEvent('product-image-updated', [
+            'target' => $target,
+            'thumbId' => $thumbId,
+            'index' => $index
+        ]);
+    }
+
+    public function updated()
+    {
+        $this->dispatchBrowserEvent('product-loaded');
     }
 }

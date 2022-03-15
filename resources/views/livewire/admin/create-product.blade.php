@@ -1,5 +1,5 @@
 <div>
-    <span class="loading_class" wire:loading.delay>
+    <span class="loading_class" wire:loading.delay.longest>
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
         <form action="" class="create-product">
@@ -42,50 +42,66 @@
                         <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff;"
                             class="swiper swiper-product file-upload-16-9">
                             <div class="swiper-wrapper drag-image">
-                                @foreach($imagens as $imagem)
-                                <div class="swiper-slide" wire:key="imagem_{{ $imagem['id'] }}">
-                                    <div class="img-preview">
-                                        <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="{{ $produto->nome }}" />
+                                @if($produto->id)
+                                    @foreach($imagens as $imagem)
+                                    <div class="swiper-slide" wire:key="imagem_{{ $imagem['id'] }}">
+                                        <div class="img-preview">
+                                            <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="{{ $produto->nome }}" />
+                                        </div>
                                     </div>
-                                </div>
+                                    @endforeach
+                                @endif
+                                @foreach($tempPhotos as $imagem)
+                                    <div class="swiper-slide" wire:key="imagem_{{ $imagem->getFilename() }}">
+                                        <div class="img-preview">
+                                            <img src="{{ $imagem->temporaryUrl() }}" alt="{{ $produto->nome }}" />
+                                        </div>
+                                    </div>
                                 @endforeach
-                                <div class="swiper-slide">
-                                    <div class="img-preview">
-                                        @if($produto->id)
+                                @if(count($imagens) === 0 && count($tempPhotos) === 0)
+                                    <div class="swiper-slide">
+                                        <div class="img-preview">
                                             Arraste ou clique nos campos abaixo para inserir um arquivo
-                                        @else
-                                            Após salvar o produto, faça upload de uma imagem.
-                                        @endif
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
                             </div>
-
                             <div class="swiper-button-next"></div>
                             <div class="swiper-button-prev"></div>
                         </div>
 
-                        @if($produto->id)
                         <small>*Tamanho das imagens: 1000x1000px em .jpg ou .png</small>
 
                         <div thumbsSlider="" class="swiper swiper-thumb">
                             <div class="swiper-wrapper">
-                                @foreach($imagens as $imagem)
-                                <div class="swiper-slide" wire:key="imagem_thumb_{{ $imagem['id'] }}">
+                                @if($produto->id)
+                                    @foreach($imagens as $imagem)
+                                    <div class="swiper-slide" wire:key="imagem_thumb_{{ $imagem['id'] }}">
                                         <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="Miniatura" />
-                                        <a wire:click="setImagemVariablesAndDeleteImagem({{ $produto->id }}, 'imagens', null, {{ $imagem['id'] }}, {{ $loop->index }})" class="del-image">
+                                        <a wire:click="removeImage('imagens', '{{ $imagem['id'] }}')" class="del-image">
                                             <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
                                         </a>
-                                </div>
-                                @endforeach
+                                    </div>
+                                    @endforeach
+                                @endif
+                                @if(count($tempPhotos) > 0)
+                                    @foreach($tempPhotos as $imagem)
+                                    <div class="swiper-slide" wire:key="imagem_{{ $imagem->getFilename() }}">
+                                        <img src="{{ $imagem->temporaryUrl() }}" alt="{{ $produto->nome }}" />
+                                        <a wire:click="removeTempPhoto('{{ $imagem->getFileName() }}')" class="del-image">
+                                            <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
+                                        </a>
+                                    </div>
+                                    @endforeach
+                                @endif
                                 <div class="swiper-slide" wire:key="imagem_add">
-                                    <input wire:model="photo" type='file' class="choose-file" name="imagem-produto-1" />
+                                    <input wire:model="tempPhoto" type='file' class="choose-file" name="imagem-produto-1" />
                                     <label for="imagem-produto-1" class="choose-file-label">
                                         <i class="las la-upload"></i>
                                     </label>
                                 </div>
                             </div>
                         </div>
-                        @endif
                     </div>
 
                     <div class="col-md-4 create-product__inputs">
@@ -259,28 +275,36 @@
                             </td>
                             <td>
                                 <div class="d-flex add-product">
-                                    @isset($produtoCombinado['id'])
                                     <div thumbsSlider="" class="swiper swiper-thumb swiper-thumb{{$indexProdutoCombinado}}">
                                         <div class="swiper-wrapper">
-                                            @foreach($imagensProdutos[$indexProdutoCombinado] as $imagem)
-                                            <div class="swiper-slide" wire:key="imagem_thumb_{{ $imagem['id'] }}">
-                                                <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="Miniatura" />
-                                                <a wire:click="setImagemVariablesAndDeleteImagem({{ $produtoCombinado['id'] }}, 'imagensProdutos', {{ $indexProdutoCombinado }}, {{ $imagem['id'] }}, {{ $loop->index }})" class="del-image">
-                                                    <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
-                                                </a>
-                                            </div>
-                                            @endforeach
-                                            <div class="swiper-slide" wire:key="imagem_add_{{ $indexProdutoCombinado }}">
-                                                <input wire:model="photos.{{ $loop->index }}" type='file' class="choose-file" name="imagem-produto-1" />
+                                            @if($produto->id && array_key_exists($indexProdutoCombinado, $imagensProdutos))
+                                                @foreach($imagensProdutos[$indexProdutoCombinado] as $imagem)
+                                                <div class="swiper-slide" wire:key="imagem_combinado_thumb_{{ $imagem['id'] }}">
+                                                    <img src="{{asset($produto::DIR_UPLOADS_IMAGES . '/' . $imagem['source'])}}" alt="Miniatura" />
+                                                    <a wire:click="removeImage('imagensProdutos', '{{ $imagem['id'] }}')" class="del-image">
+                                                        <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
+                                                    </a>
+                                                </div>
+                                                @endforeach
+                                            @endif
+                                            @if(count($combinadosImagens) > 0 && array_key_exists($indexProdutoCombinado, $combinadosImagens))
+                                                @foreach($combinadosImagens[$indexProdutoCombinado] as $imagem)
+                                                <div class="swiper-slide" wire:key="imagem_temp_combibado_{{ $imagem->getFilename() }}">
+                                                    <img src="{{ $imagem->temporaryUrl() }}" alt="{{ $produto->nome }}" />
+                                                    <a wire:click="removeTempCombinadoImagens('{{ $imagem->getFileName() }}', {{ $indexProdutoCombinado }})" class="del-image">
+                                                        <img src="{{ asset('img/default-assets/lixeira_icn.svg') }}" alt="Lixeira">
+                                                    </a>
+                                                </div>
+                                                @endforeach
+                                            @endif
+                                            <div class="swiper-slide" wire:key="imagem_add_combinado_{{ $indexProdutoCombinado }}">
+                                                <input wire:model="tempCombinadoImagens.{{ $loop->index }}" type='file' class="choose-file" name="imagem-produto-1" />
                                                 <label for="imagem-produto-1" class="choose-file-label">
                                                     <i class="las la-upload"></i>
                                                 </label>
                                             </div>
                                         </div>
                                     </div>
-                                    @else
-                                        <small>Após salvar o produto, faça upload de uma imagem.</small>
-                                    @endif
                                 </div>
                             </td>
                             <td>
@@ -406,26 +430,18 @@
                 $('#searchProductModal').toggleClass('show');
             });
 
-            window.addEventListener('image-updated', event => {
+            window.addEventListener('product-image-updated', event => {
 
-                const id = event.detail.imageIndex === null ? '' : event.detail.imageIndex;
-                const index = event.detail.index > 0 ? event.detail.index : null;
-
-                var createProduct = new Swiper(`.swiper-product`, {
+                const targetProduct = {
                     loop: false,
                     spaceBetween: 10,
                     navigation: {
                         nextEl: ".swiper-button-next",
                         prevEl: ".swiper-button-prev",
                     },
-                    thumbs: {
-                        swiper: createProductThumb,
-                    },
-                });
+                };
 
-                id === null && index && createProduct.slideTo(index - 1);
-
-                var createProductThumb = new Swiper(`.swiper-thumb${id}`, {
+                const targetThumbs = {
                     loop: false,
                     slidesPerView: 4,
                     breakpoints: {
@@ -439,9 +455,14 @@
                             slidesPerView: 4,
                         },
                     },
-                });
+                };
 
-                id && index && createProductThumb.slideTo(index - 1);
+                const thumbId = event.detail.thumbId || '';
+                const index = event.detail.index  > 0 ? event.detail.index : null;
+                const target = event.detail.target === 'imagens' ? '.swiper-product' : `.swiper-thumbs${thumbId}`;
+                const targetOptions = event.detail.target === 'imagens' ? targetProduct : targetThumbs;
+
+                new Swiper(target, targetOptions);
             });
 
             window.addEventListener('product-loaded', event => {
@@ -461,6 +482,15 @@
                             slidesPerView: 4,
                         },
                     },
+                });
+
+                new Swiper(`.swiper-product`, {
+                    loop: false,
+                    spaceBetween: 10,
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev",
+                    }
                 });
             });
         });
