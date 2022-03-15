@@ -82,7 +82,7 @@ class Produtos extends Model
     }
 
     public function imagens(){
-        return $this->hasMany(Imagens::class, 'id_produto');
+        return $this->hasMany(Imagens::class, 'id_produto')->whereNull('id_produto_combinado');
     }
 
     public function atributos(){
