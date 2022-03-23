@@ -66,7 +66,7 @@
         <div class="footer-information">
             <div>
                 <p class="footer-title">SAC</p>
-                <p class="footer-list"><a href="https://api.whatsapp.com/send?phone=5519997492152" target="_blank">(19) 99749-2152</a> - <a href="mailto:contato@kfezinho.com.br">contato@kfezinho.com.br</a></p>
+                <p class="footer-list"><a href="https://api.whatsapp.com/send?phone=5511953084151" target="_blank">(11) 95308-4151</a> - <a href="mailto:contato@kfezinho.com.br">contato@kfezinho.com.br</a></p>
                 <p class="footer-list">Horário de Atendimento: Segunda à Sabado das 08:00 às 19:00.</p>
                 <p class="footer-title">KFEZINHO</p>
                 <p class="footer-list">Razão Social/Nome: Kfezinho Comercio Virtual De Bebidas Ltda.</p>
