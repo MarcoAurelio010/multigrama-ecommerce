@@ -56,6 +56,7 @@ class EnderecoService extends AbstractService
      */
     public function save(Enderecos $address)
     {
+        $address->cep = preg_replace("/[^0-9]/", "", $address->cep);
         return $this->addressRepository->save($address);
     }
 }

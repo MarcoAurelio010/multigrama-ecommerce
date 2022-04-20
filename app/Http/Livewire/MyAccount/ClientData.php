@@ -38,9 +38,6 @@ class ClientData extends Component
         $this->client = Auth::user();
         $address = $addressService->where('id_cliente', '=', $this->client->id);
         if (count($address) > 0) {
-            if (count($address) > 2) {
-                //dd($address, "ERRO");
-            }
             $address->map(function ($item, $key) {
                 if ($item->tipo === Enderecos::BILLING_ADDRESS) {
                     $this->enderecoCobranca = $item;

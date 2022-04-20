@@ -43,4 +43,45 @@ class ProdutoPedidoService extends AbstractService
             ->where('produto_combinado_id', $combinadoId)
             ->count() > 0;
     }
+
+
+    /**
+     * @param string $field
+     * @param string $operator
+     * @param string|int $value
+     * @param bool $returnBuilder
+     * @param Builder $queryBuilder
+     * @return Collection
+     */
+    public function where(string $field, string $operator, $value, bool $returnBuilder = false, $queryBuilder = null)
+    {
+        if (blank($queryBuilder)) {
+            $queryBuilder = $this->productOrderRepository->query();
+        }
+        $queryBuilder->where($field, $operator, $value);
+
+        if ($returnBuilder) {
+            return $queryBuilder;
+        }
+        return $this->productOrderRepository->getQuery($queryBuilder);
+    }
+
+    /**
+     * @param string|array $relations
+     * @param bool $returnBuilder
+     * @param Builder $queryBuilder
+     * @return Builder|Collection
+     */
+    public function with($relations, $returnBuilder = false, $queryBuilder = null)
+    {
+        if (blank($queryBuilder)) {
+            $queryBuilder = $this->productOrderRepository->query();
+        }
+        $queryBuilder->with($relations);
+
+        if ($returnBuilder) {
+            return $queryBuilder;
+        }
+        return $this->productOrderRepository->getQuery($queryBuilder);
+    }
 }

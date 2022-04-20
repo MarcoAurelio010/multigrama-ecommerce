@@ -12,7 +12,7 @@
                 @csrf
                 <div class="login-inputs">
                     <div class="login-email-wrapper">
-                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" value="{{ old('email') }}" placeholder="Email" type="email" required>
+                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" value="{{ old('email') }}" placeholder="Email" autofocus type="email" required>
                         <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
                     </div>
                     @error('email')
@@ -35,7 +35,7 @@
                 <div class="login-button-div">
                     <button class="btn btn__primary login-button" type="submit">Entrar</button>
                     <p>Ainda não possui uma conta?</p>
-                    <a class="" href="{{route('register')}}">Cadastre-se</a>
+                    <a href="@if(isset(request()->checkout)){{route('register',['checkout' => request()->checkout])}} @else {{route('register')}} @endif">Cadastre-se</a>
                 </div>
             </form>
         </div>

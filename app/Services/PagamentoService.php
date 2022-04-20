@@ -18,4 +18,14 @@ class PagamentoService extends AbstractService
         $this->paymentRepository = $paymentRepository;
         parent::__construct($paymentRepository);
     }
+
+    /** 
+     * @param string $field
+     * @param array $values
+     * @return Collection
+     */
+    public function whereIn(string $field,array $values)
+    {
+        return $this->paymentRepository->whereIn($field, $values);
+    }
 }

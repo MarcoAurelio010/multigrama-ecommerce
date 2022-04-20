@@ -96,8 +96,17 @@ class User extends Authenticatable
             $name = filled($user) ? $user->nome : '';
             $this->notify(new ResetPasswordNotification($name, $url));
         } catch (Exception $e) {
-            session()->flash('errors', ['email' => 'Erro, sua senha não pode ser redefinida no momento.']);
-            return redirect()->back();
+            return redirect()->back()->withErrors(['email' => 'Erro, sua senha não pôde ser redefinida no momento.']);
         }
+    }
+
+    /**
+     * This function get first name
+     * @return string $firstName
+     */
+    public function firstName()
+    {
+        $parts = explode(" ", $this->nome);
+        return array_shift($parts);
     }
 }

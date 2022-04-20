@@ -68,7 +68,6 @@
                             </td>
                         @endif
                         <td>
-
                         </td>
                         <td>
                             <button type="submit" class="variables-table-delete" title="Salvar">

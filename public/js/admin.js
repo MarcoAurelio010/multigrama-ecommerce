@@ -41,8 +41,8 @@ function jqueryMasks() {
         if($().mask) {
             $(".cep").mask("00000-000");
             $(".phone_with_ddd").mask(SPMaskBehavior, spOptions);
-            $(".cpf").mask("000.000.000-00");
-            $(".cnpj").mask("00.000.000/0000-00");
+            $(".cpf").mask("000.000.000-00", { reverse: true });
+            $(".cnpj").mask("00.000.000/0000-00", { reverse: true });
             $(".money").mask("000.000.000.000.000,00", { reverse: true });
             $(".money2").mask("#.##0,00", { reverse: true });
             $(".variable_size").mask("AAA");
@@ -166,18 +166,19 @@ function changeColorType() {
     const inputAddHexa = document.getElementById('add_hexa');
     const inputAddTextura = document.getElementById('add_textura');
     const selectColorType = document.getElementById('color_type');
-
-    selectColorType.addEventListener('change', () => {
-        if(inputAddHexa.classList.contains('d-none')){
-            inputAddTextura.classList.add('d-none');
-            inputAddHexa.classList.remove('d-none');
-        } else {
-            inputAddHexa.classList.add('d-none');
-            inputAddTextura.classList.remove('d-none');
-        }
-    });
+    
+    if(selectColorType){
+        selectColorType.addEventListener('change', () => {
+            if(inputAddHexa.classList.contains('d-none')){
+                inputAddTextura.classList.add('d-none');
+                inputAddHexa.classList.remove('d-none');
+            } else {
+                inputAddHexa.classList.add('d-none');
+                inputAddTextura.classList.remove('d-none');
+            }
+        });
+    }
 }
-
 changeBlogView();
 jqueryMasks();
 swiperCarousel();

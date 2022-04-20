@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Rules\CpfValid;
 use App\Rules\MinMoney;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
@@ -30,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
 
         Validator::extend('min_money', function ($attribute, $value) {
             return (new MinMoney)->passes($attribute, $value);
+        });
+        
+        Validator::extend('cpf_valid', function ($attribute, $value) {
+            return (new CpfValid)->passes($attribute, $value);
         });
     }
 }

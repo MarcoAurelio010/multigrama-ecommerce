@@ -12,7 +12,7 @@
                 @csrf
                 <div class="login-inputs">
                     <div class="login-email-wrapper">
-                        <input class="login-email form-control" id="customerLoginEmail" inputmode="email" name="email" value="{{ old('email') }}" placeholder="Email" type="email" required>
+                        <input id="email" type="email" class="login-email form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="Email">
                         <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
                     </div>
                     @error('email')

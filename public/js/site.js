@@ -104,45 +104,6 @@ function jqueryMasks() {
     });
 }
 
-function toggleDeliveryAddress() {
-    const checkboxAddress = document.querySelector("#enderecoDeEntrega");
-    const deliveryAddress = document.querySelector(".delivery-address");
-
-    if (checkboxAddress) {
-        checkboxAddress.addEventListener("change", () => {
-            deliveryAddress.classList.toggle("active");
-        });
-    }
-}
-
-function togglePaymentMethod() {
-    const inputToggleBtn = document.querySelectorAll(".inputToggle");
-    const inputToggleContent = document.querySelectorAll(
-        ".input-toggle-content"
-    );
-    const inputToggleBoleto = document.querySelector(".inputToggleBoleto");
-
-    if (inputToggleBtn) {
-        inputToggleBtn.forEach((event, index) => {
-            event.addEventListener("change", () => {
-                removeToggleContent();
-                inputToggleContent[index].classList.add("active");
-            });
-        });
-    }
-
-    if (inputToggleBoleto) {
-        inputToggleBoleto.addEventListener("change", () => {
-            removeToggleContent();
-        });
-    }
-
-    function removeToggleContent() {
-        inputToggleContent[0].classList.remove("active");
-        inputToggleContent[1].classList.remove("active");
-    }
-}
-
 function toggleOrderInformation() {
     const productOrder = document.querySelectorAll(".order-in-shipping");
     const productOrderToggle = document.querySelectorAll(".toggle-order");
@@ -178,11 +139,9 @@ function togglePasswordVisibility() {
 function benefitsCarousel() {
     var swiper = new Swiper(".benefitsSwiper", {
         slidesPerView: 1,
-        loop: true,
         breakpoints: {
             1140: {
-                slidesPerView: 2,
-                loop: false,
+                slidesPerView: 4,
             },
         },
     });
@@ -205,7 +164,6 @@ function bannerCarousel() {
 function categoryCarousel() {
     var swiper = new Swiper(".categorySwiper", {
         slidesPerView: 1,
-        loop: true,
         spaceBetween: 30,
         breakpoints: {
             640: {
@@ -216,6 +174,12 @@ function categoryCarousel() {
             },
             992: {
                 slidesPerView: 4,
+            },
+            1140: {
+                slidesPerView: 5,
+            },
+            1440: {
+                slidesPerView: 6,
             },
         },
         navigation: {
@@ -307,8 +271,6 @@ asideBagMenu();
 asideFilterMenu();
 productAttribute();
 jqueryMasks();
-toggleDeliveryAddress();
-togglePaymentMethod();
 toggleOrderInformation();
 togglePasswordVisibility();
 benefitsCarousel();

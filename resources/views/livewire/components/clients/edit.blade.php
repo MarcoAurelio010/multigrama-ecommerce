@@ -24,7 +24,7 @@
                     @if ($cliente->imagem)
                         <img src="{{ asset('img/uploads/profile/' . $cliente->imagem) }}" class="client-profile-image" alt="Foto de perfil do cliente">
                     @else
-                        <img src="{{ asset('img/uploads/profile/profile_placeholder.jpg') }}" class="client-profile-image" alt="Ícone de foto de perfil">
+                        <img src="{{ asset('img/uploads/profile/profile_placeholder.jpg') }}" class="client-profile-image" alt="Ícone  de foto de perfil">
                     @endif
                     <div class="d-flex align-items-center">
                         <img class="ml-3 mr-2" src="{{asset('img/default-assets/menu_clientesb_icn.svg')}}" alt="Cliente">

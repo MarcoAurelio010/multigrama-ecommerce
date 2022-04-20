@@ -21,11 +21,19 @@
     <script src="{{ asset('js/mask.min.js') }}" defer></script>
     <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
     <script src="{{ asset('js/site.js') }}" defer></script>
+    {{-- TODO: LEMBRAR DE TROCAR AO USAR EM PRODUÇÃO --}}
+    {{-- Lib pagseguro SANDBOX --}}
+    <script type="text/javascript"
+    src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
+    {{-- Lib pagseguro PRODUÇÃO --}}
+    {{-- <script type="text/javascript"
+        src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script> --}}
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/root.css') }}">
-    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet"
+        href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
     <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site-responsive.css') }}">
@@ -34,16 +42,18 @@
 
 <body>
     <header>
-        @livewire('components.header')
+        @livewire('components.header',['updateCart' => request()->updateCart ? true : false])
     </header>
 
     <aside>
-        @livewire('components.aside-menu.menu-list')
+        @livewire('components.aside-menu.menu-list',['updateCart' => request()->updateCart ? true : false])
     </aside>
 
     <main>
-        @yield ('content') 
-        @if ( isset($slot) ) {{ $slot }} @endif
+        @yield ('content')
+        @if (isset($slot))
+            {{ $slot }}
+        @endif
     </main>
 
     <footer>

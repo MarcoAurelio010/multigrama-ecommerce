@@ -14,4 +14,14 @@ class PagamentoRepository extends RepositoryAbstract
     {
         parent::__construct($payment);
     }
+
+    /** 
+     * @param string $field
+     * @param array $values
+     * @return Collection
+     */
+    public function whereIn(string $field, array $values)
+    {
+        return $this->model->whereIn($field,$values)->get();
+    }
 }
