@@ -10,9 +10,10 @@
             </div>
             <form action="{{route('register')}}" method="POST">
                 @csrf
+                <input type="hidden" name="checkout" value={{isset(request()->checkout) ? request()->checkout : 0}}>
                 <div class="signup-inputs">
                     <div class="signup-email-wrapper">
-                        <input class="signup-email form-control" id="customerSignupNome" inputmode="text" name="nome" value="{{ old('nome') }}" placeholder="Nome completo" type="text" required>
+                        <input class="signup-email form-control" id="customerSignupNome" inputmode="text" name="nome" value="{{ old('nome') }}" placeholder="Nome completo" autofocus type="text" required>
                         <i class="signup-name-ico las la-user"></i>
                     </div>
                     @error('nome')

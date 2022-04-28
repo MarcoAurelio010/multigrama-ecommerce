@@ -40,9 +40,11 @@ class Produtos extends Model
         'especificacao',
         'sku',
         'qtd_estoque',
+        // medidas em cm
         'altura',
         'largura',
         'comprimento',
+        // peso em kg
         'peso',
         'tem_atributos',
         'status',

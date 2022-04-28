@@ -43,7 +43,7 @@
     </tr>
     @if(count($products) === 0)
         <tr>
-            <td colspan="4" class="text-center pt-3">Nenhum produto cadastrado no momento.</td>
+            <td colspan="5" class="text-center pt-3">Nenhum produto cadastrado no momento.</td>
         </tr>
     @endif
     @foreach ($products as $product)

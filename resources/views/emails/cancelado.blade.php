@@ -198,7 +198,7 @@
                         <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;" colspan="4">
                             Quaisquer dúvidas, contate-nos pelo email<br>
                             <a href="mailto:contato@kfezinho.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a>, pelo telefone/whatsapp:<br>
-                            (12) 91234-4321. Horário de Atendimento: Segunda a sábado das<br>
+                            (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
                             10h às 22h e Domingo e Feriados das 13h às 20h.<br>
                         </td>
                     </table>

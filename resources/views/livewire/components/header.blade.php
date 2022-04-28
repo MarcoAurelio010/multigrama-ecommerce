@@ -37,7 +37,7 @@
                         aria-haspopup="true" aria-expanded="false">
                         <img src="@if (filled(Auth::user()->imagem)) {{ asset('img/uploads/profile/' . Auth::user()->imagem) }} @else {{ asset('img/default-assets/profile_placeholder.jpg') }} @endif"
                             width="35" height="35" alt="">
-                        {{ Auth::user()->nome }}
+                        {{ Auth::user()->firstName() }}
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">

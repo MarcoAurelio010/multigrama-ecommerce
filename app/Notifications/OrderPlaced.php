@@ -7,13 +7,14 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Log;
 
 class OrderPlaced extends Notification implements ShouldQueue
 {
     use Queueable;
 
     private Model $order;
-    const SUBJECT = 'SNEAKERS - Agradecemos sua compra';
+    const SUBJECT = 'KFEZINHO - Agradecemos sua compra';
 
 
     /**

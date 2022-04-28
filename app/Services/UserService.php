@@ -49,6 +49,8 @@ class UserService extends AbstractService
      */
     public function save(User $user)
     {
+        $user->cpf = preg_replace("/[^0-9]/", "", $user->cpf);
+        $user->telefone = preg_replace("/[^0-9]/", "", $user->telefone);
         return $this->userRepository->save($user);
     }
 
@@ -85,7 +87,7 @@ class UserService extends AbstractService
             return null;
         }
         if (isset($data['imagem']) && $data['imagem'] !== null && filled($user->imagem)) {
-            if($user->imagem !== $data['imagem']){
+            if ($user->imagem !== $data['imagem']) {
                 /** @var User $user */
                 $path = $user::DIR_UPLOADS_IMAGES . '/' . $user->imagem;
                 if (file_exists($path)) {
@@ -94,5 +96,56 @@ class UserService extends AbstractService
             }
         }
         return parent::update($user, $data);
+    }
+
+    /** 
+     * Validate cpf
+     * @param string $cpf
+     * @return bool
+     */
+    public function validateDocumentId($cpf)
+    {
+
+        // Extrai somente os números
+        $cpf = preg_replace('/[^0-9]/is', '', $cpf);
+
+        // Verifica se foi informado todos os digitos corretamente
+        if (strlen($cpf) != 11) {
+            return false;
+        }
+
+        // Verifica se foi informada uma sequência de digitos repetidos. Ex: 111.111.111-11
+        if (preg_match('/(\d)\1{10}/', $cpf)) {
+            return false;
+        }
+
+        // Faz o calculo para validar o CPF
+        for ($t = 9; $t < 11; $t++) {
+            for ($d = 0, $c = 0; $c < $t; $c++) {
+                $d += $cpf[$c] * (($t + 1) - $c);
+            }
+            $d = ((10 * $d) % 11) % 10;
+            if ($cpf[$c] != $d) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function validateFullName($name)
+    {
+        if(blank($name)){
+            return false;
+        }
+        $fullName = explode(" ", $name);
+        foreach ($fullName as $key => $name) {
+            if (blank($name)) {
+                unset($fullName[$key]);
+            }
+        }
+        if (count($fullName) > 1) {
+            return true;
+        }
+        return false;
     }
 }

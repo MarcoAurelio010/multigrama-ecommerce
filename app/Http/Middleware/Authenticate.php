@@ -15,11 +15,12 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
+        $checkout = array_key_exists('checkout', $request->all()) ? $request->checkout : 0;
         if (! $request->expectsJson()) {
             if (Request::is('admin*')) {
                 return route('form.login.admin');
             }
-            return route('login');
+            return route('login', ['checkout' => $checkout]);
         }
     }
 }

@@ -49,7 +49,7 @@
 <div class="container">
     <div class="orders-grid">
         <div class="orders-content">
-        @if($order->status == $order::STATUS_ORDER_MADE)
+            @if($order->status == $order::STATUS_ORDER_MADE)
                 <div class="orders-status order-made">
                     <div class="position-relative">
                         <div class="order-status-icon active">
@@ -209,7 +209,7 @@
 
                     <div class="d-flex justify-content-between flex-wrap">
                         <p>Parcelas</p>
-                        <strong>{{$order->pagamento->parcelas.'x de ' . formatPrice($order->pagamento->valor/$order->pagamento->parcelas)}} sem juros</strong>
+                        <strong>{{$order->pagamento->parcelas.'x de ' . formatPrice($order->pagamento->valor/$order->pagamento->parcelas)}} {{ textJuros($order->pagamento->juros) }}</strong>
                     </div>
 
                     <div class="d-flex justify-content-between flex-wrap">

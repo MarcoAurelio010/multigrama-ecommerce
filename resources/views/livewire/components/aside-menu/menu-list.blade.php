@@ -30,7 +30,7 @@
                 <div class="menu-bag__price">
                     <strong>Subtotal: R$ {{number_format($value_total,2,",",".")}}</strong>
                 </div>
-                <a class="btn btn__third" href="">Finalizar Compra</a>
+                <button class="btn btn__third" onclick="location.href='@if(Auth::check()){{route('checkout')}} @else {{route('checkout',['checkout' => true])}} @endif'" @if(count($products) === 0) disabled @endif>Finalizar Compra</button>
             </div>
         </div>
     </div>

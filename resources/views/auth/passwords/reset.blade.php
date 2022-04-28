@@ -14,14 +14,14 @@
 
                 <div class="login-inputs">
                     <div class="login-email-wrapper">
-                        <input class="login-email form-control" id="customerLoginEmail" name="email" value="{{ $email ?? old('email') }}" placeholder="Email..." type="email" required autocomplete="email" autofocus>
+                        <input id="email" type="email" class="login-email form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus placeholder="Email">
                         <img class="login-email-ico" src="{{asset('img/default-assets/email_icn.svg')}}">
                     </div>
                     @error('email')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                     <div class="signup-email-wrapper">
-                        <input class="password signup-email form-control" id="customerSignupPassword" name="password" placeholder="Senha" type="password" required>
+                        <input id="password" type="password" class="password signup-email form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" placeholder="Senha">
                         <img class="password-1st-ico" src="{{asset('img/default-assets/senha_icn.svg')}}">
                         <a href="#" class="show-password">
                             <img src="{{asset('img/default-assets/banner_olho_icn.svg')}}">
@@ -31,10 +31,10 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                     <div class="signup-email-wrapper">
-                        <input class="password signup-email form-control" id="customerSignupConfirmPassword" name="password_confirmation" placeholder="Confirmar Senha" type="password" required>
+                        <input id="password-confirm" type="password" class="password signup-email form-control" name="password_confirmation" required autocomplete="new-password" placeholder="Confirmar Senha">
                         <img class="password-1st-ico" src="{{asset('img/default-assets/senha_icn.svg')}}">
                     </div>
-                    @error('password_confirm')
+                    @error('password_confirmation')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                 </div>

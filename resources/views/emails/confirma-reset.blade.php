@@ -165,7 +165,7 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal; padding-bottom: 100px;" colspan="4">
                             Se precisar de ajuda, ligue para a nossa centra de atendimento a<br>
-                            usuários: <strong>(11) 93465-6354</strong>
+                            usuários: <strong>(19) 99966-9950</strong>
                         </td>
                     </table>
 

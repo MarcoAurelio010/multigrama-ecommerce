@@ -23,7 +23,7 @@ class CorreiosService
     public function calculateShipping($data)
     {
         $zip = preg_replace("/[^0-9]/", "", $data['zip']);
-        if (strlen($zip < 7)) {
+        if (strlen($zip) <= 7) {
             throw new Exception("CEP inválido para calculo.", 1);
         }
         $client = new Client();

@@ -15,11 +15,17 @@ class MenuList extends Component
 
     protected $listeners = [
         'addProductToCart',
-        'cleanCart',
         'removeProductToCart',
         'changeQuantityProduct',
         'openModalCart'
     ];
+
+    public function mount($updateCart = false)
+    {
+        if ($updateCart) {
+            $this->updateCart();
+        }
+    }
 
     public function render()
     {
@@ -102,15 +108,6 @@ class MenuList extends Component
         session()->put("value_total_products", $total);
         session()->put('items_cart', count($items));
         $this->emit('updateItemsCart');
-        $this->emit('updateCartItems');
-    }
-
-    public function cleanCart()
-    {
-        if (session()->has(['products'])) {
-            session()->forget('products');
-        }
-        $this->products = [];
     }
 
     public function openModalCart($toggle)
