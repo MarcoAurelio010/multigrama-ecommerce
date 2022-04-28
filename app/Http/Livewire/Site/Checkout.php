@@ -136,6 +136,7 @@ class Checkout extends Component
 
         // User messages
         'user.nome.required' => 'Insira um nome válido.',
+        'user.nome.full_name' => 'Insira nome e sobrenome.',
         'user.nascimento.required' => 'Insira uma data de nascimento válida.',
         'user.cpf.required' => 'Insira um CPF válido.',
         'user.cpf.cpf_valid' => 'Insira um CPF válido.',
@@ -155,6 +156,7 @@ class Checkout extends Component
         'documentIdCard.required' => 'Insíra CPF válido para o cartão de crédito.',
         'documentIdCard.cpf_valid' => 'Insíra CPF válido para o cartão de crédito.',
         'nameCard.required' => 'Insíra nome válido para o cartão de crédito.',
+        'nameCard.full_name' => 'Insíra nome e sobrenome para o cartão de crédito.',
         'numberCard.required' => 'Insíra um número de cartão de crédito válido.',
         'brandCreditCard.required' => 'Insíra um cartão de crédito válido.',
 
@@ -166,7 +168,7 @@ class Checkout extends Component
     {
         return [
             // User rules
-            'user.nome' => 'required',
+            'user.nome' => 'required|full_name',
             'user.nascimento' => 'required',
             'user.cpf' => 'required|cpf_valid',
             'user.telefone' => 'required',
@@ -196,7 +198,10 @@ class Checkout extends Component
             // Credit card rules
             'brandCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'numberCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
-            'nameCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            'nameCard' => [
+                Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+                Rule::when($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD, 'full_name')
+            ],
             'documentIdCard' => [
                 Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
                 Rule::when($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD, 'cpf_valid')
@@ -246,15 +251,6 @@ class Checkout extends Component
         $this->generateShipping();
         $this->calculateValueTotal();
         return view('livewire..site.checkout');
-    }
-
-    /** Valida se o nome no cartão está completo */
-    public function updatedNameCard($value)
-    {
-        if ($this->pagseguroService->validateNameCard($value)) {
-            return $this->resetValidation('nameCard');
-        }
-        return $this->addError('nameCard', 'Insira um nome completo.');
     }
 
     /** Quando atualiza as opções de parcelamento, preenche a variavel */
@@ -495,7 +491,9 @@ class Checkout extends Component
             $deliveryAddress = $this->addressService->save($this->deliveryAddress);
             $billingAddress = $this->addressService->save($this->billingAddress);
 
-            $this->user->tipo = 2;
+            if(blank($this->user->tipo)){
+                $this->user->tipo = 2;
+            }
             $this->userService->save($this->user);
 
             foreach ($this->products as $id => $productSession) {

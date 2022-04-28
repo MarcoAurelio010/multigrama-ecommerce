@@ -5,7 +5,6 @@ namespace App\Observers;
 use App\Models\Pagamentos;
 use App\Notifications\OrderPlaced;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 
 class PagamentosObserver
@@ -39,7 +38,7 @@ class PagamentosObserver
         $changes = $payment->getChanges();
         $createdAt = Carbon::parse($payment->created_at);
         $aTwoMinutesAgo = Carbon::now()->subMinutes(2);
-        if (array_key_exists('id_transacao',$changes) && $createdAt > $aTwoMinutesAgo) {
+        if (array_key_exists('id_transacao', $changes) && $createdAt > $aTwoMinutesAgo) {
             Notification::send($payment->pedido->cliente, new OrderPlaced($payment->pedido));
         }
     }

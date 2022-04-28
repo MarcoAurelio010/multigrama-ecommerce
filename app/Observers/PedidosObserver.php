@@ -36,17 +36,17 @@ class PedidosObserver
      */
     public function updated(Pedidos $pedido)
     {
-        if (!$pedido->isDirty('status')) {
-            return;
-        }
-        if ($pedido->status === Pedidos::STATUS_ORDER_SENT) {
-            Notification::send($pedido->cliente, new OrderSent($pedido));
-        }
-        if ($pedido->status === Pedidos::STATUS_CANCELED) {
-            Notification::send($pedido->cliente, new OrderCancelled($pedido));
-        }
-        if ($pedido->status === Pedidos::STATUS_PAID_ORDER) {
-            Notification::send($pedido->cliente, new OrderPaid($pedido));
+        $changes = $pedido->getChanges();
+        if(array_key_exists('status',$changes)){
+            if ($pedido->status == Pedidos::STATUS_ORDER_SENT) {
+                Notification::send($pedido->cliente, new OrderSent($pedido));
+            }
+            if ($pedido->status == Pedidos::STATUS_CANCELED) {
+                Notification::send($pedido->cliente, new OrderCancelled($pedido));
+            }
+            if ($pedido->status == Pedidos::STATUS_PAID_ORDER) {
+                Notification::send($pedido->cliente, new OrderPaid($pedido));
+            }
         }
     }
 }

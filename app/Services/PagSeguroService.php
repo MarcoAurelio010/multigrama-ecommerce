@@ -122,9 +122,9 @@ class PagSeguroService
             //parcelamento verificar integrações
             if (filled($data['parcelas']) && filled($data['amountInstallments'])) {
                 $DadosArray['installmentQuantity'] = $data['parcelas'];
-                $DadosArray['installmentValue'] = number_format($data['amountInstallments'],2,'.','');
+                $DadosArray['installmentValue'] = number_format($data['amountInstallments'], 2, '.', '');
                 // Necessário se usar o valor max installment no interest ao consultar as parcelas
-                if(isset($data['qtdsemjuros'])){
+                if (isset($data['qtdsemjuros'])) {
                     $DadosArray['noInterestInstallmentQuantity'] = $data['qtdsemjuros'];
                 }
             } else {
@@ -180,7 +180,7 @@ class PagSeguroService
         $DadosArray['shippingAddressState'] = $data['entrega']['estado'];
         $DadosArray['shippingAddressCountry'] = $data['entrega']['pais'];
         $DadosArray['shippingType'] = $data['entrega']['tipo'];
-        $DadosArray['shippingCost'] = number_format($data['entrega']['valor'], 2,'.','');
+        $DadosArray['shippingCost'] = number_format($data['entrega']['valor'], 2, '.', '');
 
         $buildQuery = http_build_query($DadosArray);
 
@@ -272,22 +272,6 @@ class PagSeguroService
         return self::BASE_URL;
     }
 
-    public function validateNameCard($nomeCompleto)
-    {
-        $fullName = explode(" ", $nomeCompleto);
-        foreach ($fullName as $key => $name) {
-            if (blank($name)) {
-                unset($fullName[$key]);
-            }
-        }
-        if (count($fullName) > 1) {
-            return true;
-        }
-        return false;
-    }
-
-
-    //TODO: testar, fazer uma compra e pagar, e depois fazer uma compra e cancelar.
     /**
      * Updating payments.
      * @param array $pagseguroPayments
@@ -295,69 +279,74 @@ class PagSeguroService
      */
     public function updatePayment(array $pagseguroPayments)
     {
-        if (isset($pagseguroPayments['transactions'])) {
-            if ($pagseguroPayments['resultsInThisPage'] == 1) {
-                $paymentsPS = collect([$pagseguroPayments['transactions']['transaction']]);
+        try {
+            if (isset($pagseguroPayments['transactions'])) {
+                if ($pagseguroPayments['resultsInThisPage'] == 1) {
+                    $paymentsPS = collect([$pagseguroPayments['transactions']['transaction']]);
+                } else {
+                    $paymentsPS = collect($pagseguroPayments['transactions']['transaction']);
+                }
             } else {
-                $paymentsPS = collect($pagseguroPayments['transactions']['transaction']);
+                $paymentsPS = collect([$pagseguroPayments]);
             }
-        } else {
-            $paymentsPS = collect([$pagseguroPayments]);
-        }
 
-        if (count($paymentsPS) === 0) {
-            return 'success';
-        }
-
-        $pluckId = $paymentsPS->pluck('reference')->unique()->toArray();
-        $payments = $this->paymentService->whereIn('id', $pluckId);
-        $sortedPaymentPS = $paymentsPS->sortBy('date');
-
-        foreach ($sortedPaymentPS as $paymentPS) {
-            $payment = $payments->firstWhere('id', $paymentPS['reference']);
-            $lastEvent = Carbon::parse($paymentPS['lastEventDate'])->format('Y-m-d H:i:s');
-
-            if (blank($payment)) {
-                Log::error('Pagamento não encontrado para atualização, pagamento pagseguro:', $paymentPS);
-                continue;
+            if (count($paymentsPS) === 0) {
+                return 'success';
             }
-            if ($lastEvent > $payment['data_ultimo_evento'] && $paymentPS['status'] !== $payment['status']) {
-                $data = [
-                    'data_ultimo_evento' => $lastEvent,
-                    'status' => $paymentPS['status'],
-                ];
-                $payment = $this->paymentService->update($payment, $data);
 
-                $order = $this->orderService->find($payment->id_pedido);
-                if (blank($order)) {
-                    Log::error('Erro ao processar pagamento, pedido não encontrado. Reposta consulta: ', $paymentPS);
+            $pluckId = $paymentsPS->pluck('reference')->unique()->toArray();
+            $payments = $this->paymentService->whereIn('id', $pluckId);
+            $sortedPaymentPS = $paymentsPS->sortBy('date');
+
+            foreach ($sortedPaymentPS as $paymentPS) {
+                $payment = $payments->firstWhere('id', $paymentPS['reference']);
+                $lastEvent = Carbon::parse($paymentPS['lastEventDate'])->format('Y-m-d H:i:s');
+
+                if (blank($payment)) {
+                    Log::error('Pagamento não encontrado para atualização, pagamento pagseguro:', $paymentPS);
                     continue;
                 }
+                if ($lastEvent > $payment['data_ultimo_evento'] && $paymentPS['status'] !== $payment['status']) {
+                    $data = [
+                        'data_ultimo_evento' => $lastEvent,
+                        'status' => $paymentPS['status'],
+                    ];
+                    $payment = $this->paymentService->update($payment, $data);
 
-                if (in_array($paymentPS['status'], Pagamentos::STATUS_CANCELED)) {
-                    $queryBuilder = $this->productOrderService->with('produto_combinado', true);
-                    $productOrder = $this->productOrderService->where('id_pedido', '=', $payment->id_pedido, false, $queryBuilder);
-                    $service = $this->productCombinedService;
-                    $productOrder->map(function ($item, $key) use ($service) {
-                        $quantity = $item->quantidade + $item->produto_combinado->qtd_estoque;
-                        $data = ['qtd_estoque' => $quantity];
-                        $productCombined = $item->produto_combinado;
-                        $service->update($productCombined, $data);
-                    });
-                    $data = ['status' => Pedidos::STATUS_CANCELED];
-                    $order = $this->orderService->update($payment->id_pedido, $data);
-                }
-                if (in_array($paymentPS['status'], Pagamentos::STATUS_PAID)) {
-                    if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
+                    $order = $this->orderService->find($payment->id_pedido);
+                    if (blank($order)) {
+                        Log::error('Erro ao processar pagamento, pedido não encontrado. Reposta consulta: ', $paymentPS);
                         continue;
                     }
-                    $data = ['pago_em' => $lastEvent, 'status' => Pedidos::STATUS_PAID_ORDER];
-                    $order = $this->orderService->update($payment->id_pedido, $data);
+
+                    if (in_array($paymentPS['status'], Pagamentos::STATUS_CANCELED)) {
+                        $queryBuilder = $this->productOrderService->with('produto_combinado', true);
+                        $productOrder = $this->productOrderService->where('id_pedido', '=', $payment->id_pedido, false, $queryBuilder);
+                        $service = $this->productCombinedService;
+                        $productOrder->map(function ($item, $key) use ($service) {
+                            $quantity = $item->quantidade + $item->produto_combinado->qtd_estoque;
+                            $data = ['qtd_estoque' => $quantity];
+                            $productCombined = $item->produto_combinado;
+                            $service->update($productCombined, $data);
+                        });
+                        $data = ['status' => Pedidos::STATUS_CANCELED];
+                        $order = $this->orderService->update($payment->id_pedido, $data);
+                    }
+                    if (in_array($paymentPS['status'], Pagamentos::STATUS_PAID)) {
+                        if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
+                            continue;
+                        }
+                        $data = ['pago_em' => $lastEvent, 'status' => Pedidos::STATUS_PAID_ORDER];
+                        $order = $this->orderService->update($payment->id_pedido, $data);
+                    }
                 }
             }
-        }
 
-        return 'success';
+            return 'success';
+        } catch (Exception $e) {
+            Log::error('Erro ao atualizar os pagamentos. Erro: '.$e->getMessage().'. Pagamentos: ',$pagseguroPayments);
+            return 'error';
+        }
     }
 
     /**

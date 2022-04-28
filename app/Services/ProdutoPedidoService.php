@@ -32,7 +32,8 @@ class ProdutoPedidoService extends AbstractService
             ->limit(1);
 
         $productOrder = $this->productOrderRepository->getQuery($queryBuilder)->first();
-        if (filled($productOrder->produto)) {
+        
+        if (filled($productOrder) && filled($productOrder->produto)) {
             return $productOrder->produto;
         }
         return null;

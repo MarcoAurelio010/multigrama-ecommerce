@@ -25,7 +25,7 @@
             <button class="btn btn__buy" type="submit">Entrar</button>
         </form>
         <small>
-            © Copyright 2021 <strong>CLIXS</strong> - Todos os Direitos Reservados
+            © Copyright {{date("Y")}} <strong>CLIXS</strong> - Todos os Direitos Reservados
         </small>
     </div>
 </div>

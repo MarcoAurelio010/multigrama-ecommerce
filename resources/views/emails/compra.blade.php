@@ -212,14 +212,14 @@
                 <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: bold;"
                     colspan="4">
                     Email: <a href="mailto:contato@kfezinho.com.br"
-                        style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@sneakers.com.br</a><br>
+                        style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a><br>
                     Telefone: Central de Atendimento ao Cliente:
                 </td>
             </tr>
             <tr>
                 <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
                     colspan="4">
-                    (11) 95308-4151
+                    (19) 99966-9950
                 </td>
             </tr>
 
@@ -252,16 +252,6 @@
 
             </tr>
             @foreach ($order->pedido_produtos as $pedidoProduto)
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <tr style="background-color: #E3E3E3; padding: 0 20px;">
                 <tr style="background-color: #E3E3E3; padding: 0 20px;">
                     <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                         colspan="1">
@@ -313,16 +303,6 @@
 
             </tr>
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
-            <tr style="background-color: #E3E3E3; padding: 0 20px;">
                 <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                     colspan="2">
                     <span style="margin-left: 5px;"><strong>Forma de pagamento:
@@ -364,7 +344,7 @@
                 <a href="mailto:contato@kfezinho.com.br"
                     style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a>, pelo
                 telefone/whatsapp:<br>
-                (11) 95308-4151. Horário de Atendimento: Segunda a sábado das<br>
+                (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
             </td>
         </table>

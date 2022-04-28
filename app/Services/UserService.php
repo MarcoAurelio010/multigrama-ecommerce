@@ -87,7 +87,7 @@ class UserService extends AbstractService
             return null;
         }
         if (isset($data['imagem']) && $data['imagem'] !== null && filled($user->imagem)) {
-            if($user->imagem !== $data['imagem']){
+            if ($user->imagem !== $data['imagem']) {
                 /** @var User $user */
                 $path = $user::DIR_UPLOADS_IMAGES . '/' . $user->imagem;
                 if (file_exists($path)) {
@@ -130,5 +130,22 @@ class UserService extends AbstractService
             }
         }
         return true;
+    }
+
+    public function validateFullName($name)
+    {
+        if(blank($name)){
+            return false;
+        }
+        $fullName = explode(" ", $name);
+        foreach ($fullName as $key => $name) {
+            if (blank($name)) {
+                unset($fullName[$key]);
+            }
+        }
+        if (count($fullName) > 1) {
+            return true;
+        }
+        return false;
     }
 }
