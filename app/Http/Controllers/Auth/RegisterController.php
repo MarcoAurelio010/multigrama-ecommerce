@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -81,8 +82,25 @@ class RegisterController extends Controller
     {
         return User::create([
             'nome' => $data['nome'],
+            'tipo' => 2,
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+    }
+
+    /**
+     * The user has been registered.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  mixed  $user
+     * @return mixed
+     */
+    protected function registered(Request $request, $user)
+    {
+        $checkout = array_key_exists('checkout', $request->all()) ? $request->checkout : 0;
+        if ($checkout) {
+            return redirect()->route('checkout');
+        }
+        return redirect($this->redirectTo);
     }
 }

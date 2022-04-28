@@ -9,20 +9,20 @@ use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\PedidosController as AdminPedidosController;
 use App\Http\Controllers\Admin\PerfilController;
 use App\Http\Controllers\Admin\PostController;
-use App\Http\Controllers\Site\PedidosController as SitePedidosController;
-use \App\Http\Controllers\Admin\ProdutosController;
-use \App\Http\Controllers\Admin\ProdutoCombinadoController;
+use App\Http\Controllers\Admin\ProdutosController;
 use App\Http\Livewire\Components\Clientes\ClienteEdit;
 use App\Http\Livewire\Components\Clientes\ClienteList;
 use App\Http\Livewire\Admin\CreateProduct;
 use App\Http\Livewire\MyAccount\ClientData;
 use App\Http\Livewire\MyAccount\ClientOrders;
 use App\Http\Livewire\Site\Blog;
+use App\Http\Livewire\Site\Checkout;
 use App\Http\Livewire\Site\Home;
 use App\Http\Livewire\Site\Post;
 use App\Http\Livewire\Site\Contact;
 use App\Http\Livewire\Site\About;
 use App\Http\Livewire\Site\Exchange;
+use App\Http\Livewire\Site\OrderMade;
 use App\Http\Livewire\Site\Terms;
 use App\Http\Livewire\Site\Privacy;
 use App\Http\Livewire\Site\Product;
@@ -66,13 +66,13 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])->name('logout.ad
 //rotas do admin
 Route::middleware(['admin', 'auth'])->group(function () {
     Route::as('admin.')->group(function () {
+        // Rota da dashboard
+        Route::get('/admin', [HomeController::class, 'dashboard'])->name('dashboard');
+
         // Rota dos produtos
         Route::get('/admin/products', [ProdutosController::class, 'index'])->name('products.index');
         Route::get('/admin/products/create', CreateProduct::class)->name('products.create');
         Route::get('/admin/products/{product}/edit', CreateProduct::class)->name('products.edit');
-
-        // Rota da dashboard
-        Route::get('/admin', [HomeController::class, 'dashboard'])->name('dashboard');
 
         // Rotas do perfil do admin
         Route::get('/admin/profile/{user}/edit', [PerfilController::class, 'edit'])->name('profile.edit');
@@ -115,12 +115,9 @@ Route::middleware(['admin', 'auth'])->group(function () {
 });
 
 //rotas de clientes
-Route::middleware(['auth'])->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/profile/address', ClientData::class)->name('profile.data');
     Route::get('/profile/orders', ClientOrders::class)->name('profile.orders');
-    Route::get('/frete', [SitePedidosController::class, 'consultShipping'])->name('correios');
-});
-
-Route::get('/teste', function () {
-    return view('admin.categories');
+    Route::get('/checkout', Checkout::class)->name('checkout');
+    Route::get('/finish-checkout/{id}', OrderMade::class)->name('finish');
 });

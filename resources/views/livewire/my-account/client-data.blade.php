@@ -62,7 +62,7 @@
                     <div class="client-dual-field">
                         <div style="width:100%">
                             <label for="client-phone">Telefone</label>
-                            <input class="phone_with_ddd form-control" type="text" id="client-phone" name="client-phone"
+                            <input class="phone_with_ddd form-control" type="tel" id="client-phone" name="client-phone"
                                 placeholder="Telefone..." wire:model="client.telefone">
                         </div>
                         <div style="width:100%">
@@ -73,7 +73,7 @@
                     </div>
                     <div>
                         <label for="client-document">Cpf</label>
-                        <input class="form-control" type="text" id="client-document" name="client-document"
+                        <input class="form-control cpf" type="text" id="client-document" name="client-document"
                             wire:model="client.cpf">
                     </div>
                 </div>
@@ -150,15 +150,13 @@
                         </div>
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-delivery-country"
-                                name="client-delivery-district" placeholder="Bairro" wire:model="enderecoEntrega.bairro"
-                               >
+                                name="client-delivery-district" placeholder="Bairro" wire:model="enderecoEntrega.bairro">
                         </div>
                     </div>
                     <div class="client-dual-field">
                         <div class="client-address-margin">
                             <input class="form-control" type="text" id="client-delivery-city"
-                                name="client-delivery-city" placeholder="Cidade" wire:model="enderecoEntrega.cidade"
-                               >
+                                name="client-delivery-city" placeholder="Cidade" wire:model="enderecoEntrega.cidade">
                         </div>
                         <div class="client-address-margin">
                             <select name="estado" id="estado" class="form-control" wire:model="enderecoEntrega.estado">

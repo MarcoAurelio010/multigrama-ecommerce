@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\Pedidos;
+use App\Models\Pagamentos;
+use App\Observers\PagamentosObserver;
 use App\Observers\PedidosObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
@@ -30,5 +32,6 @@ class EventServiceProvider extends ServiceProvider
     public function boot()
     {
         Pedidos::observe(PedidosObserver::class); 
+        Pagamentos::observe(PagamentosObserver::class); 
     }
 }

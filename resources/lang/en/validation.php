@@ -93,6 +93,8 @@ return [
         'array' => 'The :attribute must have at least :min items.',
     ],
     'min_money' => 'The :attribute must be greater than 0.',
+    'cpf_valid' => 'The :attribute must be valid.',
+    'full_name' => 'The :attribute must have a first and last name.',
     'multiple_of' => 'The :attribute must be a multiple of :value.',
     'not_in' => 'The selected :attribute is invalid.',
     'not_regex' => 'The :attribute format is invalid.',

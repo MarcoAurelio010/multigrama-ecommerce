@@ -95,7 +95,7 @@
                 <li class="admin__navbar__item navbar__item__admin" id="profile_lateral_menu">
                     <a href="{{route('admin.profile.edit',['user' => \Auth::user()->id])}}">
                         <img src="@if (filled(\Auth::user()) && filled(\Auth::user()->imagem)) {{asset('img/uploads/profile/'.\Auth::user()->imagem)}} @else {{asset('img/uploads/profile/profile_placeholder.jpg')}} @endif" width="40" height="40" alt="Foto do administrador"> 
-                        {{\Auth::user()->nome}}
+                        {{\Auth::user()->firstName()}}
                     </a>
                 </li>
                 <li class="admin__navbar__item">

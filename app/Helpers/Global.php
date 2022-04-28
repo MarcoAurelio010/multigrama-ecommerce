@@ -68,3 +68,15 @@ if (!function_exists('calculateDeliveryForecast')) {
         
     }
 }
+if (!function_exists('textJuros')) {
+    function textJuros(bool $juros): string
+    {
+        return $juros ? 'Com juros' : 'Sem juros';
+    }
+}
+if (!function_exists('determineJuros')) {
+    function determineJuros(int $numParcelas): bool
+    {
+        return $numParcelas > config('pagseguro.min_installments_without_tax');
+    }
+}

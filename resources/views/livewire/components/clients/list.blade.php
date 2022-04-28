@@ -29,6 +29,13 @@
             <th>PEDIDOS</th>
             <th>VALOR TOTAL</th>
         </tr>
+        @if(count($clientes) === 0)
+            <tr>
+                <td colspan="5" class="text-center pt-3">
+                    Não há clientes cadastrados no momento.
+                </td>
+            </tr>
+        @endif
         @foreach($clientes as $cliente)
         <tr wire:click="toClientePage({{$cliente->id}})">
             <td class="pl-4">{{ $cliente->nome }}</td>

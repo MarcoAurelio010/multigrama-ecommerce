@@ -65,7 +65,7 @@ class ClienteEdit extends Component
 
         if (!$cliente) {
             session()->flash('message', 'Cliente não encontrado.');
-            return redirect()->route('admin.clients.index');
+            return redirect()->to('admin.clients.index');
         }
 
         $this->cliente = $cliente;

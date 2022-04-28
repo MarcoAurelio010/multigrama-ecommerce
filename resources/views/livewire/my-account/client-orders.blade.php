@@ -36,7 +36,7 @@
                     <div
                         class="order-in-shipping-title @if ($order['status'] === $order::STATUS_ORDER_MADE || $order['status'] === $order::STATUS_PAID_ORDER) order-awaiting-payment-status @elseif($order['status'] === $order::STATUS_CANCELED) order-canceled-status @elseif($order['status'] === $order::STATUS_ORDER_SENT) order-sent-status @endif">
                         <div>
-                            <strong>{{ config('translate.order.status-client.' . $order->status) }}</strong>
+                            <strong>#{{$order->id}} - {{ config('translate.order.status-client.' . $order->status) }}</strong>
                             @if ($order['status'] === $order::STATUS_ORDER_SENT)
                                 <p>{{ '(Previsão ' . calculateDeliveryForecast($order->previsao_entrega, $order->enviado_em) . ')' }}
                                 </p>
