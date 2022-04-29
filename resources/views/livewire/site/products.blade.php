@@ -43,9 +43,11 @@
                     @foreach ($attributes as $key => $attribute)
                             <livewire:components.products.products.attr-list :attributeValues="$attribute['values']" :key="'list_attr_'.$key" />
                     @endforeach
-                    <div>
-                        <button class="products__clear-filter_btn" wire:click="clearFilters">Limpar filtros</button>
-                    </div>
+                    @if (count($attributes) > 0)
+                        <div>
+                            <button class="products__clear-filter_btn" wire:click="clearFilters">Limpar filtros</button>
+                        </div>
+                    @endif
                 </aside>
             </div>
 
