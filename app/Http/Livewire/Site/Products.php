@@ -21,6 +21,9 @@ class Products extends Component
     /** @var array */
     public $filters = [];
 
+    /** @var array */
+    public $combinadosIds = [];
+
     /** @var int */
     public $subCategoryId;
 
@@ -95,6 +98,12 @@ class Products extends Component
         /** @var Builder */
         $queryBuilderAllProducts = clone $queryBuilder;
         $combinadosIds = $queryBuilderAllProducts->get()->map->combinados->flatten()->pluck('id')->toArray();
+        if (count($this->filters) === 0) {
+            $this->combinadosIds = $combinadosIds;
+        }
+        if(blank($combinadosIds)){
+            $combinadosIds = $this->combinadosIds;
+        }
         $this->attributes = $attrService->allWithValues($combinadosIds);
         return $queryBuilder->paginate(config('app.products_list_per_page'));
     }
@@ -109,5 +118,10 @@ class Products extends Component
         } else {
             $this->filters[$attrValue['id_atributo']] = $attrValue['id'];
         }
+    }
+
+    public function clearFilters()
+    {
+        $this->filters = [];
     }
 }
