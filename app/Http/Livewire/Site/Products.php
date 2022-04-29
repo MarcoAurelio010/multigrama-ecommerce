@@ -9,6 +9,7 @@ use App\Services\CategoriaService;
 use App\Services\ProdutoService;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Database\Eloquent\Builder;
 
 class Products extends Component
 {
@@ -43,21 +44,20 @@ class Products extends Component
         'addAttrValue'
     ];
 
-    public function mount($categoryId = null, AtributoService $attrService, CategoriaService $categoryService)
+    public function mount(CategoriaService $categoryService, $categoryId = null)
     {
         $this->search = request()->search ?? '';
         if (filled($categoryId)) {
             $this->category = $categoryService->find($categoryId);
         }
-        $this->attributes = $attrService->allWithValues();
     }
     public function render()
     {
-        $products = $this->applyFiltersAndOrdering(app()->make(ProdutoService::class));
+        $products = $this->applyFiltersAndOrdering(app()->make(ProdutoService::class), app()->make(AtributoService::class));
         return view('livewire.site.products', ['products' => $products]);
     }
 
-    public function applyFiltersAndOrdering(ProdutoService $prodService)
+    public function applyFiltersAndOrdering(ProdutoService $prodService, AtributoService $attrService)
     {
         $queryBuilder = $prodService->query();
         if (count($this->filters) > 0) {
@@ -91,6 +91,11 @@ class Products extends Component
         }
         $queryBuilder = $prodService->withImagesProduct($queryBuilder, true);
         $this->emit('updateSelectedAttribute', $this->filters);
+
+        /** @var Builder */
+        $queryBuilderAllProducts = clone $queryBuilder;
+        $combinadosIds = $queryBuilderAllProducts->get()->map->combinados->flatten()->pluck('id')->toArray();
+        $this->attributes = $attrService->allWithValues($combinadosIds);
         return $queryBuilder->paginate(config('app.products_list_per_page'));
     }
 
