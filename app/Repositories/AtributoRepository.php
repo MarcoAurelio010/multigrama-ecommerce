@@ -33,12 +33,14 @@ class AtributoRepository extends RepositoryAbstract
         $atributos = $this->model->with(['values' => function ($query) use ($combinadosIds) {
             $query->select('atributos_values.*')
                 ->leftJoin('produtos_combinados_valores as pcv', 'pcv.atributo_valor_id', '=', 'atributos_values.id')
-                ->whereIn('pcv.produto_combinado_id', $combinadosIds)
-                ->groupBy('atributos_values.id');
+                ->whereIn('pcv.produto_combinado_id', $combinadosIds);
         }, 'values.atributo'])
             ->get();
 
-        return $atributos->filter(function ($atributo) {
+        return $atributos->map(function ($atributo) {
+            $atributo->values = $atributo->values->unique('id');
+            return $atributo;
+        })->filter(function ($atributo) {
             return $atributo->values->count() > 0;
         });
     }
