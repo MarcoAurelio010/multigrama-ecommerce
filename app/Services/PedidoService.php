@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Pedidos;
 use App\Repositories\PedidoRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -74,7 +75,7 @@ class PedidoService extends AbstractService
             $queryBuilder = $this->orderRepository->query();
         }
         $queryBuilder->whereBetween('created_at', [$dateFilter[0]->format('Y-m-d H:i:s'), $dateFilter[1]->format('Y-m-d H:i:s')])
-        ->where('status', '=', 3);
+        ->where('status', '=', Pedidos::STATUS_ORDER_SENT);
 
         if ($returnBuilder) {
             return $queryBuilder;

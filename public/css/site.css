@@ -865,6 +865,17 @@ header {
     margin-bottom: 30px;
 }
 
+.products__clear-filter_btn {
+    font-size: var(--fs-text);
+    text-transform: uppercase;
+    color: #fff;
+    background: #000;
+    width: 100%;
+    padding: 8px 0;
+    text-align: center;
+    font-weight: 700;
+}
+
 .order__input {
     display: flex;
     align-items: center;

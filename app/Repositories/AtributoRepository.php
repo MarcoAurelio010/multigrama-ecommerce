@@ -24,9 +24,25 @@ class AtributoRepository extends RepositoryAbstract
     /**
      * @return Collection
      */
-    public function allWithValues(): Collection
+    public function allWithValues($combinadosIds = null): Collection
     {
-        return $this->model->with('values.atributo')->get();
+        if (is_null($combinadosIds)) {
+            return $this->model->with('values.atributo')->get();
+        }
+
+        $atributos = $this->model->with(['values' => function ($query) use ($combinadosIds) {
+            $query->select('atributos_values.*')
+                ->leftJoin('produtos_combinados_valores as pcv', 'pcv.atributo_valor_id', '=', 'atributos_values.id')
+                ->whereIn('pcv.produto_combinado_id', $combinadosIds);
+        }, 'values.atributo'])
+            ->get();
+
+        return $atributos->map(function ($atributo) {
+            $atributo->values = $atributo->values->unique('id');
+            return $atributo;
+        })->filter(function ($atributo) {
+            return $atributo->values->count() > 0;
+        });
     }
 
     /**
@@ -45,5 +61,4 @@ class AtributoRepository extends RepositoryAbstract
     {
         return $queryBuilder->get();
     }
-
 }
