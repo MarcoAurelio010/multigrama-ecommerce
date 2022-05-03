@@ -54,8 +54,8 @@ class AtributoService extends AbstractService
     /**
      * @return Collection
      */
-    public function allWithValues()
+    public function allWithValues($combinadosIds = null)
     {
-        return $this->attributeRepository->allWithValues();
+        return $this->attributeRepository->allWithValues($combinadosIds);
     }
 }
