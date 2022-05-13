@@ -402,7 +402,7 @@
 
     <script>
         document.addEventListener('livewire:load', function () {
-            var initVal = "<?php echo $produto->especificacao ?? ''; ?>"
+            var initVal = '<?php echo $produto->especificacao ?? ""; ?>'
             $("#especificacoes-produto")
             .summernote({
                 placeholder: "Título...",
