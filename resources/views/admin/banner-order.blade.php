@@ -24,10 +24,10 @@
                     <div class="item">   
                         <img src="@if (!blank($banner->imagem)) {{asset('img/uploads/banners/'.$banner->imagem)}} @else {{asset('img/uploads/banners/banner_placeholder.jpg')}} @endif" class="carousel__banner" alt="Imagem do produto">
                         <div class="carousel__wrapper variation{{$variation}}">
-                            <h1 class="carousel__title">
-                                {!!$banner->texto!!}
+                            <div class="carousel__title">
+                                <h1>{!!$banner->texto!!}</h1>
                                 <p>{{$banner->sub_texto}}</p>
-                            </h1>
+                            </div>
                             @if($banner->botao)
                                 <a class="btn btn__banner">{{$banner->texto_botao}}</a>
                             @endif
