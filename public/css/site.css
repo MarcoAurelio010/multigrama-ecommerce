@@ -438,7 +438,12 @@ header {
     margin-bottom: 30px;
 }
 
-.carousel__title p {
+.carousel__title h1,
+.carousel__title h1 * {
+    font-size: var(--fs-banner);
+}
+
+.carousel__title>p {
     font-size: var(--fs-text);
     margin-top: 20px;
 }
