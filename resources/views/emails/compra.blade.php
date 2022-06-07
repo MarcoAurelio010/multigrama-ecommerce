@@ -251,27 +251,35 @@
                 </th>
 
             </tr>
-            @foreach ($order->pedido_produtos as $pedidoProduto)
+            @foreach ($order->pedido_produtos as $product)
                 <tr style="background-color: #E3E3E3; padding: 0 20px;">
                     <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                         colspan="1">
-                        <img src="@if ($pedidoProduto->produto_combinado->imagens->first()) {{ asset('img/uploads/products/' . $pedidoProduto->produto_combinado->imagens->first()->source) }} @else {{ asset('img/uploads/products/produto_placeholder.jpg') }} @endif"
-                            style="width: 80px; height: 80px; object-fit: cover;">
+                        @if (isset($product->produto_combinado->imagens[0]))
+                            <img src="{{ asset('img/uploads/products/' . $product->produto_combinado->imagens[0]->source) }}"
+                                alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
+                        @elseif(isset($product->produto->imagens[0]))
+                            <img src="{{ asset('img/uploads/products/' . $product->produto->imagens[0]->source) }}"
+                            alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
+                        @else
+                            <img src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}"
+                            alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
+                        @endif
                     </td>
                     <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                         colspan="3">
                         <span
-                            style=" margin-left: 5px;"><strong>{{ $pedidoProduto->produto_combinado->nome ?? '-' }}</strong>
+                            style=" margin-left: 5px;"><strong>{{ $product->produto_combinado->nome ?? '-' }}</strong>
                             -
-                            {{ strlen($pedidoProduto->produto_combinado->detalhes) > 50? substr($pedidoProduto->produto_combinado->detalhes, 0, 50) . '...': $pedidoProduto->produto_combinado->detalhes }}</span><br>
+                            {{ strlen($product->produto_combinado->detalhes) > 50? substr($product->produto_combinado->detalhes, 0, 50) . '...': $product->produto_combinado->detalhes }}</span><br>
                     </td>
                     <td
                         style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
-                        {{ $pedidoProduto->quantidade }}
+                        {{ $product->quantidade }}
                     </td>
                     <td
                         style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
-                        R${{ number_format($pedidoProduto->quantidade * $pedidoProduto->produto_combinado->preco, 2) }}
+                        R${{ number_format($product->quantidade * $product->produto_combinado->preco, 2) }}
                     </td>
                 </tr>
             @endforeach
@@ -305,8 +313,7 @@
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
                 <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                     colspan="2">
-                    <span style="margin-left: 5px;"><strong>Forma de pagamento:
-                        </strong>{{ $order->pagamento->metodoPagamento() }}</span>
+                    <span style="margin-left: 5px;"><strong>Forma de pagamento: </strong>{{ $order->pagamento->metodoPagamento() }}</span>
                 </td>
                 <td
                     style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
@@ -317,7 +324,7 @@
                 </td>
                 <td
                     style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
-                    {{ $order->pagamento->parcelas . 'x de ' . formatPrice($order->pagamento->valor / $order->pagamento->parcelas) }}
+                    {{$order->pagamento->parcelas.'x de ' . formatPrice($order->pagamento->valor/$order->pagamento->parcelas)}}
                 </td>
             </tr>
         </table>
@@ -328,7 +335,7 @@
                 <tr>
                     <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
                         colspan="4">
-                        Acesse o link para o pagamento da sua fatura:
+						Acesse o link para o pagamento da sua fatura: 
                         <a href="{{ $order->pagamento->link_pagamento }}" target="_blank" rel="noopener noreferrer">
                             Clique aqui
                         </a><br>

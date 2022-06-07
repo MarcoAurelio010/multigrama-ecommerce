@@ -10,7 +10,7 @@ use Livewire\Component;
 use Auth;
 use Livewire\WithFileUploads;
 use Livewire\TemporaryUploadedFile;
-use Illuminate\Support\Facades\File;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class ClientData extends Component
 {
@@ -70,7 +70,10 @@ class ClientData extends Component
             $path = $this->client::DIR_UPLOADS_IMAGES;
             $filename = md5(time()) . '.' . $this->photo->guessExtension();
             $tempPath = $this->photo->store('temp');
-            File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+            Image::make(storage_path('app/' . $tempPath))->orientate()->resize(200, 200, function ($c) {
+                $c->aspectRatio();
+                $c->upsize();
+            })->save(User::DIR_UPLOADS_IMAGES . '/' . $filename);
             if (filled($this->client->imagem)) {
                 $path = $this->client::DIR_UPLOADS_IMAGES . '/' . $this->client->imagem;
                 if (file_exists($path)) {

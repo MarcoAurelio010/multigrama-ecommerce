@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use Auth;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class UsersController extends Controller
 {
@@ -70,7 +71,10 @@ class UsersController extends Controller
             $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
             $path           = $string;
             $filename       = time() . $path;
-            $request->file('imagem')->move('images/users', $filename);
+            Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                $c->aspectRatio();
+                $c->upsize();
+            })->save(User::DIR_UPLOADS_IMAGES . '/' . $filename);
             $user->imagem = $filename;
         }
         $user->save();

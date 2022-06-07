@@ -67,7 +67,7 @@
                 <input type='file' name="imagem" class="choose-file drag-image-input" />
             </div>
         </div>
-        <small class="d-block text-right mt-2">*Tamanho das imagens: <strong>1920x400</strong> / Formatos de arquivo aceitos: .Jpeg .png</small>
+        <small class="d-block text-right mt-2">*Tamanho das imagens: <strong>1920x300</strong> / Formatos de arquivo aceitos: .Jpeg .png</small>
     </div>
 </form>
 @if(isset($category))

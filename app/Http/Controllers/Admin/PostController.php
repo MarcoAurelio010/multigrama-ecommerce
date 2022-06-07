@@ -7,6 +7,7 @@ use App\Http\Requests\StorePostRequest;
 use App\Models\Post;
 use App\Services\PostService;
 use Exception;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class PostController extends Controller
 {
@@ -68,7 +69,10 @@ class PostController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . $path;
-                $request->file('imagem')->move(Post::DIR_UPLOADS_IMAGES, $filename);
+                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Post::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem'] = $filename;
             } elseif (array_key_exists('post_imagem', $request->all())) {
                 $data['imagem'] = $request->post_imagem;

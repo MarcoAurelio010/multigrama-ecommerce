@@ -34,4 +34,9 @@ class ProdutosPedidos extends Model
     {
         return $this->belongsTo(ProdutosCombinados::class, 'produto_combinado_id');
     }
+    
+    public function pedido()
+    {
+        return $this->belongsTo(Pedidos::class,'id_pedido','id');
+    }
 }

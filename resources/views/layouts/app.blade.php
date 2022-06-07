@@ -21,13 +21,15 @@
     <script src="{{ asset('js/mask.min.js') }}" defer></script>
     <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
     <script src="{{ asset('js/site.js') }}" defer></script>
-    {{-- TODO: LEMBRAR DE TROCAR AO USAR EM PRODUÇÃO --}}
-    {{-- Lib pagseguro SANDBOX --}}
-    <script type="text/javascript"
-    src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
-    {{-- Lib pagseguro PRODUÇÃO --}}
-    {{-- <script type="text/javascript"
-        src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script> --}}
+    @if(env('APP_ENV') !==  'production')
+        {{-- Lib pagseguro SANDBOX --}}
+        <script type="text/javascript"
+            src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
+    @else
+        {{-- Lib pagseguro PRODUÇÃO --}}
+        <script type="text/javascript"
+            src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
+    @endif
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">

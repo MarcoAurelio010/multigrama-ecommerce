@@ -26,7 +26,7 @@
                     </div>
                     <div class="admin-profile__picture__label  text-center d-flex flex-column">
                         <small>
-                            *Tamanho do logo: 500x500
+                            *Tamanho do logo: 200x200
                         </small>
                         <small>
                             Formatos aceitos: .Jpeg .png
