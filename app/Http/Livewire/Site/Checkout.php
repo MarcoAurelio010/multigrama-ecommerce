@@ -4,7 +4,7 @@ namespace App\Http\Livewire\Site;
 
 use App\Models\Enderecos;
 use App\Models\Pagamentos;
-use App\Models\ProdutosCombinados;
+use App\Models\Pedidos;
 use App\Models\User;
 use App\Services\CorreiosService;
 use App\Services\EnderecoService;
@@ -496,12 +496,15 @@ class Checkout extends Component
             }
             $this->userService->save($this->user);
 
+             $data = [];
             foreach ($this->products as $id => $productSession) {
-                $productComb = $this->productCombinedService->find($id);
-                if (blank($productComb) || $productSession['quantity'] > $productComb->qtd_estoque || $productComb->status !== ProdutosCombinados::STATUS_ACTIVE) {
-                    return redirect()->route('site.index', ['updateCart' => true]);
-                }
-                $this->products[$productComb->id]['product_combined'] = $productComb;
+                $data[$id] = $productSession['quantity'];
+            }
+
+            $hasStock = $this->productCombinedService->hasStock($data);
+            if (!$hasStock) {
+                session()->flash('error','Alguns dos produtos selecionados estão esgotados.');
+                return redirect()->route('site.index', ['updateCart' => true]);
             }
 
             // Criando pedido
@@ -514,7 +517,7 @@ class Checkout extends Component
                 'preco_total' => $this->valueTotal,
                 'previsao_entrega' => $this->shippingSelected['deadline'],
                 'id_endereco_entrega' => $deliveryAddress->id,
-                'status' => 1,
+                'status' => Pedidos::STATUS_ORDER_MADE,
                 'endereco_cobranca_id' => $billingAddress->id,
                 'pago_em' => null,
             ];
@@ -587,6 +590,7 @@ class Checkout extends Component
                 $data['entrega']['tipo'] = 2;
             }
 
+
             foreach ($this->products as $product) {
                 $data['itens'][] = [
                     'id' => $product['product_combined']['id'],
@@ -605,17 +609,20 @@ class Checkout extends Component
                 throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));
             }
 
+
+            $allProductsCheckout = $this->productCombinedService->whereIds(array_keys($this->products));
             foreach ($this->products as $product) {
+                $combined = $allProductsCheckout->firstWhere('id','=',$product['product_combined']['id']);
                 //dando baixa no estoque
-                $newQuantity = $product['product_combined']->qtd_estoque - $product['quantity'];
-                $productComb = $this->productCombinedService->update($product['product_combined'], ['qtd_estoque' => $newQuantity]);
+                $newQuantity = $combined['qtd_estoque'] - $product['quantity'];
+                $productComb = $this->productCombinedService->update($combined, ['qtd_estoque' => $newQuantity]);
 
                 // criando históricos de produtos por pedidos
                 $dataProductOrders = [
-                    'id_pedido' => $order->id,
-                    'id_produto' => $productComb->produto->id,
+                    'id_pedido' => $order['id'],
+                    'id_produto' => $productComb['produto']['id'],
                     'quantidade' => $product['quantity'],
-                    'produto_combinado_id' => $productComb->id,
+                    'produto_combinado_id' => $productComb['id'],
                 ];
 
                 $this->productOrderService->create($dataProductOrders);

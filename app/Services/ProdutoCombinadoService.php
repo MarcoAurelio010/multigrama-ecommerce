@@ -148,7 +148,8 @@ class ProdutoCombinadoService extends AbstractService
         return $this->prodCombRepository->with($relations, $returnQuery, $queryBuilder);
     }
 
-    public function updateAtributos(ProdutosCombinados $model, array $data) {
+    public function updateAtributos(ProdutosCombinados $model, array $data)
+    {
         // Desnecessário produto_id, pois já existe relacionamento com produto_combinado_id
         // Usando para manter desenho do banco
         $corTamanhoAtributos = [];
@@ -182,12 +183,51 @@ class ProdutoCombinadoService extends AbstractService
             ->sort(function ($a, $b) {
                 return $a->id_atributo > $b->id_atributo;
             })
-            ->map(function ($atributoValue) use (&$combinacaoAtributos) {     
+            ->map(function ($atributoValue) use (&$combinacaoAtributos) {
                 $combinacaoAtributos[$atributoValue->id_atributo] = $atributoValue->id;
             });
 
         $this->update($model, [
             'combinacao_atributos' => json_encode($combinacaoAtributos)
         ]);
+    }
+
+    /**
+     * @param array $idsAndQuantity
+     * @return boolean
+     */
+    public function hasStock(array $idsAndQuantity)
+    {
+        $ids = array_keys($idsAndQuantity);
+        $query = $this->prodCombRepository->query();
+        $query->whereIn('id', $ids);
+        $query->with('produto');
+        $products = $this->prodCombRepository->getQuery($query);
+
+        if (count($products) < 1) {
+            return false;
+        }
+
+        foreach ($products as $product) {
+            if (
+                $idsAndQuantity[$product->id] > $product->qtd_estoque ||
+                $product->status !== ProdutosCombinados::STATUS_ACTIVE ||
+                $product->produto->status !== ProdutosCombinados::STATUS_ACTIVE
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @param array $ids
+     * @return Collection
+     */
+    public function whereIds(array $ids): Collection
+    {
+        $query = $this->query();
+        $query->whereIn('id',$ids);
+        return $this->getQuery($query);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\Components\AsideMenu;
 
-use Exception;
+use App\Services\ProdutoCombinadoService;
 use Livewire\Component;
 
 class MenuList extends Component
@@ -13,12 +13,21 @@ class MenuList extends Component
 
     public $modalOpen = false;
 
+    /** @param ProdutoCombinadoService */
+    protected $prodCombService;
+
     protected $listeners = [
         'addProductToCart',
         'removeProductToCart',
         'changeQuantityProduct',
         'openModalCart'
     ];
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->prodCombService = app()->make(ProdutoCombinadoService::class);
+    }
 
     public function mount($updateCart = false)
     {
@@ -35,50 +44,45 @@ class MenuList extends Component
 
     public function addProductToCart($product, int $quantity)
     {
-        try {
-            if (session()->has(["products." . $product['id']])) {
-                return $this->changeQuantityProduct($product, $quantity);
-            }
-            if ($quantity > $product['qtd_estoque']) {
-                throw new Exception('Quantidade solicitada indisponível.');
-            }
-            $item = [
-                'value' => $product['preco'],
-                'quantity' => $quantity,
-                'product_combined' => $product,
-            ];
-            session()->put("products." . $product['id'], $item);
-            $this->products = [
-                $product['id'] => $product,
-                'quantity_of_items' => $quantity
-            ];
-            $this->modalOpen = true;
-        } catch (Exception $e) {
-            session()->flash('errors', [$e->getMessage()]);
+        if (session()->has(["products." . $product['id']])) {
+            return $this->changeQuantityProduct($product, $quantity);
         }
+
+        $hasStock = $this->prodCombService->hasStock([$product['id'] => $quantity]);
+        if (!$hasStock) {
+            return session()->flash('error','Requested quantity not available.');
+        }
+        $item = [
+            'value' => $product['preco'],
+            'quantity' => $quantity,
+            'product_combined' => $product,
+        ];
+        session()->put("products." . $product['id'], $item);
+        $this->products = [
+            $product['id'] => $product,
+            'quantity_of_items' => $quantity
+        ];
+        $this->modalOpen = true;
     }
 
     public function changeQuantityProduct($product, int $quantity)
     {
-        try {
-            if (!session()->has(["products." . $product['id'] . ".quantity"])) {
-                $this->addProductToCart($product, $quantity);
-            }
-            $quantityProduct = session()->get("products." . $product['id'] . ".quantity");
-            if ($quantityProduct + $quantity === 0) {
-                return;
-            }
-            if ($quantityProduct + $quantity > $product['qtd_estoque']) {
-                throw new Exception("Quantidade solicitada do produto " . $product['nome'] . " indisponível.");
-            }
-            $newQuantity = $quantityProduct += $quantity;
-            session()->put("products." . $product['id'] . ".quantity", $newQuantity);
-            $this->products[$product['id']]['quantity_of_items'] = $newQuantity;
-            $this->emit('updateQuantityProduct', $product['id'], $newQuantity);
-            $this->modalOpen = true;
-        } catch (Exception $e) {
-            session()->flash('errors', [$e->getMessage()]);
+        if (!session()->has(['products.' . $product['id'] . '.quantity'])) {
+            $this->addProductToCart($product, $quantity);
         }
+        $quantityProduct = session()->get('products.' . $product['id'] . '.quantity');
+        $newQuantity = $quantityProduct += $quantity;
+        if ($newQuantity === 0) {
+            return;
+        }
+        $hasStock = $this->prodCombService->hasStock([$product['id'] => $newQuantity]);
+        if (!$hasStock) {
+            return;
+        }
+        session()->put("products." . $product['id'] . ".quantity", $newQuantity);
+        $this->products[$product['id']]['quantity_of_items'] = $newQuantity;
+        $this->emit('updateQuantityProduct', $product['id'], $newQuantity);
+        $this->modalOpen = true;
     }
 
     public function removeProductToCart(int $productId)

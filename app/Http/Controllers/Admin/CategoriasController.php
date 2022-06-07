@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Models\Categoria;
 use App\Services\CategoriaService;
 use Exception;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class CategoriasController extends Controller
 {
@@ -73,7 +74,10 @@ class CategoriasController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . $path;
-                $request->file('imagem')->move(Categoria::DIR_UPLOADS_IMAGES, $filename);
+                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem'] = $filename;
             }
 
@@ -82,7 +86,7 @@ class CategoriasController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . 'thumb' . $path;
-                $request->file('imagem_thumb')->move(Categoria::DIR_UPLOADS_IMAGES, $filename);
+                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->fit(300)->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem_thumb'] = $filename;
             }
 

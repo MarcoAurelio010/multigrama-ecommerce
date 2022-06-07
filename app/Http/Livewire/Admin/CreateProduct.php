@@ -13,7 +13,7 @@ use App\Services\ProdutoPedidoService;
 use App\Services\ProdutoService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
+use Intervention\Image\ImageManagerStatic as Image;
 use Livewire\Component;
 use Livewire\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
@@ -86,7 +86,7 @@ class CreateProduct extends Component
     protected $atributoValueService;
 
     public $rules = [
-        'produto.nome' => 'required',
+        'produto.nome' => 'required|max:50',
         'produto.tem_atributos' => 'required',
         'produto.status' => 'required',
         'produto.detalhes' => 'required',
@@ -102,6 +102,7 @@ class CreateProduct extends Component
         'produtosCombinados.*.cor_id' => 'sometimes|nullable|integer',
         'produtosCombinados.*.tamanho_id' => 'sometimes|nullable|integer',
         'produtosCombinados.*.preco' => 'required|string|min_money',
+        'produtosCombinados.*.sku' => 'required',
     ];
 
     public function __construct()
@@ -153,8 +154,8 @@ class CreateProduct extends Component
         $produto = $this->produtoService->find($id);
 
         if (!$produto) {
-            session()->flash('message', 'Produto não encontrado.');
-            return redirect()->to('/admin/products');
+            session()->flash('error', 'Produto não encontrado.');
+            return redirect()->route('admin.products.index');
         }
 
         $this->produto = $produto;
@@ -222,7 +223,7 @@ class CreateProduct extends Component
 
             $this->syncCombinados();
             $this->produtoService->delete($this->produto);
-            session()->flash('message', 'Produto removido com sucesso.');
+            session()->flash('success', 'Produto removido com sucesso.');
             return redirect()->route('admin.products.index');
         });
     }
@@ -269,7 +270,7 @@ class CreateProduct extends Component
                         'nome' => $this->produto->nome,
                         'detalhes' => $this->produto->detalhes,
                         'sku' => $this->produto->sku,
-                        'qtd_estoque' => $this->produto->qtd_estoque,
+                        'qtd_estoque' => isset($this->produtosCombinados[0]) ? $this->produtosCombinados[0]['qtd_estoque'] : $this->produto->qtd_estoque,
                         'combinacao_atributos' => null,
                     ]
                 ];
@@ -379,7 +380,11 @@ class CreateProduct extends Component
             $path = $this->produto::DIR_UPLOADS_IMAGES;
             $filename = md5($photo->getFilename() . time()) . '.' . $photo->guessExtension();
             $tempPath = $photo->store('temp');
-            File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+
+            Image::make(storage_path('app/' . $tempPath))->orientate()->resize(800, 600, function ($c) {
+                $c->aspectRatio();
+                $c->upsize();
+            })->save(public_path($path . '/' . $filename));
             Imagens::createImagem($filename, $this->produto->id);
         }
         $this->tempPhotos = [];
@@ -432,7 +437,11 @@ class CreateProduct extends Component
                 $path = $this->produto::DIR_UPLOADS_IMAGES;
                 $filename = md5(time() . $imagem->getFileName()) . '.' . $imagem->guessExtension();
                 $tempPath = $imagem->store('temp');
-                File::move(storage_path('app/' . $tempPath), public_path($path . '/' . $filename));
+
+                Image::make(storage_path('app/' . $tempPath))->orientate()->resize(800, 600, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(public_path($path . '/' . $filename));
                 Imagens::createImagem($filename, $this->produto->id, $combinadoId);
             }
         }
