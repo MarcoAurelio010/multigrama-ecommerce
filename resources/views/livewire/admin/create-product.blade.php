@@ -155,8 +155,18 @@
                         @if(!$produto->tem_atributos)
                             <label for="estoque-produto" class="d-flex mt-4 flex-column">
                                 <p class="block-title">Estoque</p>
-                                <input wire:model="produto.qtd_estoque" name="estoque-produto" id="estoque-produto" class="form-control my-2" type="number"
-                                    min="0" style="background-color: {{ $produto->qtd_estoque > 0 ? '#009555' : '#ff0000' }};" />
+                                @if (isset($produtosCombinados[0]))
+                                    <input wire:model="produtosCombinados.0.qtd_estoque" name="estoque-produto"
+                                        id="estoque-produto"
+                                        class="form-control my-2 @error('produto.qtd_estoque') is-invalid @enderror"
+                                        type="number" min="0"
+                                        style="background-color: {{ $produtosCombinados[0]['qtd_estoque'] > 0 ? '#009555' : '#ff0000' }};" />
+                                @else
+                                    <input wire:model="produto.qtd_estoque" name="estoque-produto" id="estoque-produto"
+                                        class="form-control my-2 @error('produto.qtd_estoque') is-invalid @enderror"
+                                        type="number" min="0"
+                                        style="background-color: {{ $produto->qtd_estoque > 0 ? '#009555' : '#ff0000' }};" />
+                                @endif
                                 @error('produto.qtd_estoque') <span class="error">{{ $message }}</span> @enderror
                             </label>
                         @endif

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Models\Banner;
 use App\Services\BannerService;
 use Exception;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class BannersController extends Controller
 {
@@ -120,7 +121,10 @@ class BannersController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path           = $string;
                 $filename       = time() . $path;
-                $request->file('imagem')->move(Banner::DIR_UPLOADS_IMAGES, $filename);
+                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Banner::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem'] = $filename;
             } elseif (array_key_exists('banner_imagem', $request->all())) {
                 $data['imagem'] = $request->banner_imagem;
