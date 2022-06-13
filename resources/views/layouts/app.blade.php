@@ -21,7 +21,7 @@
     <script src="{{ asset('js/mask.min.js') }}" defer></script>
     <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
     <script src="{{ asset('js/site.js') }}" defer></script>
-    @if(env('APP_ENV') !==  'production')
+    @if(env('PAGSEGURO_SANDBOX'))
         {{-- Lib pagseguro SANDBOX --}}
         <script type="text/javascript"
             src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>

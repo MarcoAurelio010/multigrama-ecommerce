@@ -98,6 +98,13 @@
                         {{\Auth::user()->firstName()}}
                     </a>
                 </li>
+                <li class="admin__navbar__item" id="store_lateral_menu">
+                    <a href="{{ route('site.index') }}">
+                        <img src="{{ asset('img/default-assets/seta_esq.svg') }}" width="16"
+                            alt="">
+                        Back to store
+                    </a>
+                </li>
                 <li class="admin__navbar__item">
                     <a href="#"  data-toggle="modal" data-target="#confirmExit">
                         <img src="{{asset('img/default-assets/sair_icn.svg')}}" width="16" height="16" alt="Seta apontando para a direita"> 
