@@ -75,7 +75,7 @@ class PagSeguroService
                 return $data['id'];
             }
         }
-        Log::error('Erro ao buscar o session id com a pagseguro, erro: ', $retorno);
+        Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno");
 
         return 'erro';
     }
