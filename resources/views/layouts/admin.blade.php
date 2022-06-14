@@ -102,7 +102,7 @@
                     <a href="{{ route('site.index') }}">
                         <img src="{{ asset('img/default-assets/seta_esq.svg') }}" width="16"
                             alt="">
-                        Back to store
+                            Voltar para Loja
                     </a>
                 </li>
                 <li class="admin__navbar__item">
