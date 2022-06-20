@@ -671,7 +671,7 @@ header {
 }
 
 .post__wrapper h1 {
-    margin: 80px 0 50px 0;
+    margin-bottom: 50px;
     font-size: var(--fs-title);
     font-weight: 700;
     text-transform: uppercase;
