@@ -203,6 +203,14 @@ input[type=number] {
     top: 40px;
     left: 40px;
     padding: 5px 10px;
+    z-index: 1;
+}
+.section__arrow__new{
+    width: fit-content;
+   position: absolute;
+   top: 0px;
+   left: 0px;
+   padding: 5px 10px;
 }
 
 .btn--whatsapp {
