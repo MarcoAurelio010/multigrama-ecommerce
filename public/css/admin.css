@@ -693,7 +693,7 @@ input~.note-editor .note-statusbar {
 
 .dashboard__orders {
     grid-column: 4;
-    grid-row: 1 / 4;
+    grid-row: 2 / 4;
     border: 1px solid #bbb;
     height: calc(100vh - 90px);
     overflow-y: scroll;
@@ -736,6 +736,9 @@ input~.note-editor .note-statusbar {
     grid-column: 1 / 4;
     grid-row: 3;
     width: 100%;
+    padding-left: 0px; 
+    padding-right: 200px;
+    border: 1px solid #bbb;
 }
 
 /* ================Banner Preview================ */
