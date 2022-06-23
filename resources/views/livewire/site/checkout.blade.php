@@ -645,5 +645,5 @@
             });
         }
     </script>
-    <hr class="mt-0">
+    <hr>
 </div>
