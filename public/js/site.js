@@ -139,11 +139,6 @@ function togglePasswordVisibility() {
 function benefitsCarousel() {
     var swiper = new Swiper(".benefitsSwiper", {
         slidesPerView: 1,
-        breakpoints: {
-            1140: {
-                slidesPerView: 4,
-            },
-        },
     });
 }
 
