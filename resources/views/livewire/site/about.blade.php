@@ -7,16 +7,7 @@
 
     <div class="container">
         <p class="mb-5">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed aperiam magnam autem, illo odit, dicta distinctio in tempore eius dolorum minus blanditiis. Enim, pariatur sed ipsam neque ipsum minus, eveniet voluptatem totam architecto odit mollitia exercitationem maiores alias asperiores? Nesciunt inventore facilis veniam dolor minima ea, error deleniti? Dicta eligendi dignissimos illo, earum porro fuga, corporis, sunt maxime tempora a esse consectetur debitis fugiat perferendis? Ullam cum nemo cupiditate, rem adipisci sequi maxime totam voluptatem autem quasi repudiandae non id corrupti velit incidunt quod fuga ratione assumenda voluptatum optio voluptate error! Dolor vitae repellat minima, voluptas sint eum omnis facere?
-        </p>
-        <p class="mb-5">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed aperiam magnam autem, illo odit, dicta distinctio in tempore eius dolorum minus blanditiis. Enim, pariatur sed ipsam neque ipsum minus, eveniet voluptatem totam architecto odit mollitia exercitationem maiores alias asperiores? Nesciunt inventore facilis veniam dolor minima ea, error deleniti? Dicta eligendi dignissimos illo, earum porro fuga, corporis, sunt maxime tempora a esse consectetur debitis fugiat perferendis? Ullam cum nemo cupiditate, rem adipisci sequi maxime totam voluptatem autem quasi repudiandae non id corrupti velit incidunt quod fuga ratione assumenda voluptatum optio voluptate error! Dolor vitae repellat minima, voluptas sint eum omnis facere?
-        </p>
-        <p class="mb-5">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed aperiam magnam autem, illo odit, dicta distinctio in tempore eius dolorum minus blanditiis. Enim, pariatur sed ipsam neque ipsum minus, eveniet voluptatem totam architecto odit mollitia exercitationem maiores alias asperiores? Nesciunt inventore facilis veniam dolor minima ea, error deleniti? Dicta eligendi dignissimos illo, earum porro fuga, corporis, sunt maxime tempora a esse consectetur debitis fugiat perferendis? Ullam cum nemo cupiditate, rem adipisci sequi maxime totam voluptatem autem quasi repudiandae non id corrupti velit incidunt quod fuga ratione assumenda voluptatum optio voluptate error! Dolor vitae repellat minima, voluptas sint eum omnis facere?
-        </p>
-        <p class="mb-5">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed aperiam magnam autem, illo odit, dicta distinctio in tempore eius dolorum minus blanditiis. Enim, pariatur sed ipsam neque ipsum minus, eveniet voluptatem totam architecto odit mollitia exercitationem maiores alias asperiores? Nesciunt inventore facilis veniam dolor minima ea, error deleniti? Dicta eligendi dignissimos illo, earum porro fuga, corporis, sunt maxime tempora a esse consectetur debitis fugiat perferendis? Ullam cum nemo cupiditate, rem adipisci sequi maxime totam voluptatem autem quasi repudiandae non id corrupti velit incidunt quod fuga ratione assumenda voluptatum optio voluptate error! Dolor vitae repellat minima, voluptas sint eum omnis facere?
+            Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes". A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.
         </p>
     </div>
 
