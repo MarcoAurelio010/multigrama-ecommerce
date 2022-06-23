@@ -562,7 +562,8 @@ input~.note-editor .note-statusbar {
 
 .navbar__item__admin img {
     border-radius: 50%;
-    max-width: 40px;
+    width: 40px;
+    min-width: 40px;
     height: 40px;
     object-fit: cover;
     border: 2px solid #fff;
@@ -630,6 +631,7 @@ input~.note-editor .note-statusbar {
     grid-template-rows: auto 1fr 1.5fr;
     row-gap: 12px;
     column-gap: 15px;
+    padding-bottom: 30px;
 }
 
 .dashboard__filter {
@@ -693,7 +695,7 @@ input~.note-editor .note-statusbar {
 
 .dashboard__orders {
     grid-column: 4;
-    grid-row: 1 / 4;
+    grid-row: 2 / 4;
     border: 1px solid #bbb;
     height: calc(100vh - 90px);
     overflow-y: scroll;
@@ -736,6 +738,9 @@ input~.note-editor .note-statusbar {
     grid-column: 1 / 4;
     grid-row: 3;
     width: 100%;
+    padding-left: 0px; 
+    padding-right: 200px;
+    border: 1px solid #bbb;
 }
 
 /* ================Banner Preview================ */

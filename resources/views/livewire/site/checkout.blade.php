@@ -3,7 +3,7 @@
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
     <div class="checkout container separator">
-        <div class="row">
+        <div class="row mb-5">
             <div class="col-lg-4">
                 <div class="checkout-step checkout-first-column d-flex align-items-center">
                     <span class="mr-3">1</span>
@@ -645,4 +645,5 @@
             });
         }
     </script>
+    <hr class="mt-0">
 </div>

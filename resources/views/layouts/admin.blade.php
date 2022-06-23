@@ -144,7 +144,54 @@
             </div>
         </div>
     </form>        
+     @if(session()->has('success'))
 
+        <div id="successModal" class="modal feedback-modal success-modal" tabindex="-1" open>
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <i class="las la-check-circle success-modal__icon"></i>
+                        <h5 class="modal-title">Success!</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>{{session()->get('success')}}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn btn-primary">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $('#successModal').modal('show')
+        </script>
+    @endif
+
+    @if(session()->has('error'))
+        <div id="failModal" class="modal feedback-modal fail-modal" tabindex="-1" open>
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <i class="las la-times-circle fail-modal__icon"></i>
+                        <h5 class="modal-title">Error!</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>{{session()->get('error')}}</p>
+
+                        
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn btn-primary">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $('#failModal').modal('show')
+        </script>
+    @endif
     @livewireScripts
 </body>
 
