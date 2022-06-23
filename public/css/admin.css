@@ -630,6 +630,7 @@ input~.note-editor .note-statusbar {
     grid-template-rows: auto 1fr 1.5fr;
     row-gap: 12px;
     column-gap: 15px;
+    padding-bottom: 30px;
 }
 
 .dashboard__filter {
