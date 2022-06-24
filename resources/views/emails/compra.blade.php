@@ -59,7 +59,7 @@
         }
 
         table#titulo {
-            background-color: #079156;
+            background-color: black;
             border-spacing: 0 !important;
             border-collapse: collapse !important;
             table-layout: fixed !important;
@@ -150,180 +150,168 @@
         </div>
         <!-- Preview Text Spacing Hack : END -->
         <!-- Email Body : BEGIN -->
-        <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
-            style="margin-top: 40px !important;" class="email-container">
-            <tr>
-                <td style="padding: 10px 20px;" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}" style="object-fit: cover;">
-                </td>
-            </tr>
+        <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" style="margin-top: 40px !important;" class="email-container">
+                        <tr>
+                            <td style="padding: 10px 20px;" colspan="2">
+								<img src="{{asset('img/kfezinho/logo_colorido.svg')}}" style="object-fit: cover;max-width:120px;padding:10px 0px 10px 245px;">
+                            </td>
+                        </tr>
 
-        </table>
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
-            class="email-container">
-            <tr>
-                <td style="padding: 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 20px; font-weight: bold;"
-                    colspan="4">
-                    Olá, {{ $order->cliente->nome }}<br>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 16px; font-weight: bold;"
-                    colspan="4">
-                    Agradecemos sua compra!<br>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                    colspan="4">
-                    Veja abaixo todos os detalhes de sua compra.
-                    Caso você tenha alguma dúvida entre em contato conosco,
-                    atráves do link Fale Conosco (Contato), em nossa loja.<br>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                    colspan="4">
-                    <strong>Kfezinho</strong><br>
-                    Data da compra:
-                    <strong>{{ Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i') }}</strong><br>
-                    Cód.Pedido: <strong>{{ $order->id }}</strong><br>
-                    Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                    colspan="4">
-                    <span><i class="las la-map-marker" style="font-size: 20px;"></i></span>
-                    <span style="margin-left: 5px;"><strong>Dados da Entrega:</strong></span><br>
-                    <strong>Nome:</strong> {{ $order->cliente->nome }}<br>
-                    @php
-                        $endEntrega = $order->cliente->enderecoEntrega();
-                    @endphp
-                    <strong>Endereço:</strong> {{ $endEntrega->endereco ?? '-' }}, nº
-                    {{ $endEntrega->numero ?? '-' }} -
-                    <strong>Bairro:</strong> {{ $endEntrega->bairro ?? '-' }}<br>
-                    <strong>Cidade:</strong> {{ $endEntrega->cidade ?? '-' }}<br>
-                    <strong>Cep: </strong>{{ $endEntrega->cep ?? '-' }}<br>
+                    </table>
+		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+			            <tr>
+			                <td style="padding: 40px 30px 20px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 24px; font-weight: bold;" colspan="4">
+			                    Olá, {{$order->cliente->nome}}<br>
+			                </td>
+			            </tr>
+                        <tr>
+			                <td style="padding: 10px 30px 10px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 16px; font-weight: bold;" colspan="4">
+			                    Agradecemos sua compra!<br>
+			                </td>
+			            </tr>
+						<tr>
+                            <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 27px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
+                                Veja abaixo todos os detalhes de sua compra. 
+                                Caso você tenha alguma dúvida entre em contato conosco, 
+                                atráves do link Fale Conosco (Contato), em nossa loja.<br>
+			                </td>
+			            </tr>
+                        <tr>
+                            <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
+                                <strong>Kfezinho</strong><br>
+                                Data da compra: <strong>{{Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i')}}</strong><br>
+                                Cód.Pedido: <strong>{{$order->id}}</strong><br>
+                                Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
+			                </td>
+			            </tr>
+			            <tr>
+                            <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
+			                    <span><i class="las la-map-marker" style="font-size: 20px;"></i></span>
+                                <span style="margin-left: 5px;"><strong>Dados da Entrega:</strong></span><br>
+                                <strong>Nome:</strong> {{$order->cliente->nome}}<br>
+								@php
+									$endEntrega = $order->cliente->enderecoEntrega();
+								@endphp
+                                <strong>Endereço:</strong> {{$endEntrega->endereco??'-'}}, nº {{$endEntrega->numero??'-'}} - Bairro: {{$endEntrega->bairro??'-'}}<br>
+                                <strong>Bairro:</strong> {{ $endEntrega->bairro ?? '-' }}<br>
+                                <strong>Cidade:</strong> {{$endEntrega->cidade??'-'}}<br>
+                                <strong>Cep: </strong>{{$endEntrega->cep??'-'}}<br>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 15px; font-weight: bold;" colspan="4">
+                                Email: <a href="mailto:byjosilage@gmail.com" 
+                                style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a><br>
+                                Telefone: Central de Atendimento ao Cliente:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
+                            (19) 99966-9950
+                            </td>
+                        </tr>
 
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: bold;"
-                    colspan="4">
-                    Email: <a href="mailto:contato@kfezinho.com.br"
-                        style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a><br>
-                    Telefone: Central de Atendimento ao Cliente:
-                </td>
-            </tr>
-            <tr>
-                <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                    colspan="4">
-                    (19) 99966-9950
-                </td>
-            </tr>
-
-            <tr>
-                <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: bold;"
-                    colspan="4">
-                    Detalhes da sua compra
-                </td>
-            </tr>
-        </table>
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
+						<tr>
+			                <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: bold;" colspan="4">
+								Detalhes da sua compra
+			                </td>
+			            </tr>
+                    </table>
+                    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <th style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
+                <th style="border-left:40px solid white;padding: 0px 70px 0px 0px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
                     colspan="2">
-                    <i class="las la-shopping-bag" style="font-size: 20px;"></i>
-                    <span style=" margin-left: 5px;">PRODUTOS</span>
+                    <i class="las la-shopping-bag" style="font-size: 20px;vertical-align:middle;padding:0px 0px 2px 0px"></i>
+                    <span style=" margin-left: 5px;vertical-align:middle;">PRODUTOS</span>
                 </th>
-                <th style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
+                <th style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
                     colspan="2">
                 </th>
                 <th
-                    style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                     QTD.
                 </th>
                 <th
-                    style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="border-right:40px solid white;padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                     TOTAL
                 </th>
 
             </tr>
+            
             @foreach ($order->pedido_produtos as $product)
                 <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                    <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
+                    <td style="border-left:40px solid white;font-family: 'Montserrat';color: #1D1D1D;font-size: 12px;font-weight: normal;"
                         colspan="1">
                         @if (isset($product->produto_combinado->imagens[0]))
                             <img src="{{ asset('img/uploads/products/' . $product->produto_combinado->imagens[0]->source) }}"
-                                alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
+                                alt="Imagem em miniatura do produto" height="65" width="65"style="padding-bottom:13px;height: 65px;width: 65px;object-fit: cover;display: block;margin: 0 auto 0 10px;">
                         @elseif(isset($product->produto->imagens[0]))
                             <img src="{{ asset('img/uploads/products/' . $product->produto->imagens[0]->source) }}"
-                            alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
-                        @else
+                            alt="Imagem em miniatura do produto" height="65" width="65" style="padding-bottom:13px;height: 65px;width: 65px;object-fit: cover;display: block;margin: 0 auto 0 10px;">
+                            @else
                             <img src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}"
-                            alt="Imagem em miniatura do produto" height="65" style="width:65px;object-fit:cover;display:block;float:left;margin:0 20px 0 0;">
+                            alt="Imagem em miniatura do produto" height="65" width="65"style="padding-bottom:13px;height: 65px;width: 65px;object-fit: cover;display: block;margin: 0 auto 0 10px;">
                         @endif
                     </td>
-                    <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
+                    <td style=" font-family: 'Montserrat'; line-height: 15px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                         colspan="3">
                         <span
-                            style=" margin-left: 5px;"><strong>{{ $product->produto_combinado->nome ?? '-' }}</strong>
+                            style="padding-top: 0px; margin:auto 0 auto 7px;display:block;"><strong>{{ $product->produto_combinado->nome ?? '-' }}</strong>
                             -
                             {{ strlen($product->produto_combinado->detalhes) > 50? substr($product->produto_combinado->detalhes, 0, 50) . '...': $product->produto_combinado->detalhes }}</span><br>
                     </td>
                     <td
-                        style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                        style="padding: 10px 20px 15px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                         {{ $product->quantidade }}
                     </td>
                     <td
-                        style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                        style="border-right:40px solid white;padding: 10px 20px 15px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                         R${{ number_format($product->quantidade * $product->produto_combinado->preco, 2) }}
                     </td>
                 </tr>
             @endforeach
         </table>
 
-        <!-- Linha Branca -->
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" height="40px"
-            class="email-container">
-            <tr></tr>
-        </table>
-        <!-- Fim da Linha Branca -->
+                    <!-- Linha Branca -->
+                    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" height="40px" class="email-container">
+						<tr></tr>
+                    </table>
+                    <!-- Fim da Linha Branca -->
 
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
+                    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <th style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
+                <th style="border-left:40px solid white;padding: 0px 150px 22px 0px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold;"
                     colspan="2">
-                    <i class="las la-coins" style="font-size: 20px;"></i>
-                    <span style="margin-left: 5px;">PAGAMENTO</span>
+                    <i class="las la-credit-card" style="font-size: 20px;vertical-align:middle;padding:0px 0px 2px 0px;"></i>
+                    <span style="margin-left: 5px;vertical-align:middle;">PAGAMENTO</span>
                 </th>
                 <th
-                    style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="padding: 20px 20px 25px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
 
                 </th>
                 <th
-                    style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="border-right:40px solid white;padding: 20px 20px 25px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                     TOTAL
                 </th>
 
             </tr>
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
-                <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
+                <td style="border-left:40px solid white;padding: 10px 0px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                     colspan="2">
-                    <span style="margin-left: 5px;"><strong>Forma de pagamento: </strong>{{ $order->pagamento->metodoPagamento() }}</span>
+                    <span style="margin-left: 10px;"><strong>Forma de pagamento: </strong>{{ $order->pagamento->metodoPagamento() }}</span>
                 </td>
                 <td
-                    style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="padding: 20px 20px 25px 20pxr; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                     @if ($order->pagamento->metodo_pagamento === App\Models\Pagamentos::METHOD_CREDIT_CARD)
-                        <i class="las la-credit-card" style="font-size: 17px;"></i>
+                        <i class="las la-credit-card" style="font-size: 17px;vertical-align:middle;padding:0px 0px 1px 0px;"></i>
                         <span>{{ strtoupper($order->pagamento->bandeira) }}</span>
                     @endif
                 </td>
                 <td
-                    style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
+                    style="border-right:40px solid white;padding: 0px 20px 0px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
                     {{$order->pagamento->parcelas.'x de ' . formatPrice($order->pagamento->valor/$order->pagamento->parcelas)}}
                 </td>
             </tr>
@@ -331,43 +319,38 @@
         @if ($order->pagamento->metodo_pagamento !== App\Models\Pagamentos::METHOD_CREDIT_CARD && filled($order->pagamento->link_pagamento))
             <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
                 class="email-container">
-
-                <tr>
-                    <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                        colspan="4">
+                
+				<tr>
+				<td style="padding: 20px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 15px; font-weight: normal;"
+						colspan="4">
 						Acesse o link para o pagamento da sua fatura: 
-                        <a href="{{ $order->pagamento->link_pagamento }}" target="_blank" rel="noopener noreferrer">
-                            Clique aqui
-                        </a><br>
-                    </td>
-                </tr>
+						<a
+								href="{{ $order->pagamento->link_pagamento }}" target="_blank" rel="noopener noreferrer">
+								Clique aqui
+							</a><br>
+					</td>
+				</tr>
             </table>
-        @endif
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
-            class="email-container">
-            <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
-                colspan="4">
-                Quaisquer dúvidas, contate-nos pelo email<br>
-                <a href="mailto:contato@kfezinho.com.br"
-                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a>, pelo
-                telefone/whatsapp:<br>
-                (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
-                10h às 22h e Domingo e Feriados das 13h às 20h.<br>
-            </td>
-        </table>
+        @endif 
+                    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+                        <td style="padding: 20px 30px 40px 40px; font-family: 'Montserrat'; line-height: 27px; color: #1D1D1D; font-size: 15px; font-weight: normal;" colspan="4">
+                            Quaisquer dúvidas, contate-nos pelo email<br>
+                            <a href="mailto:contato@kfezinho.com" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com</a>, pelo telefone/whatsapp:<br>
+                            (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
+                            10h às 22h e Domingo e Feriados das 13h às 20h.<br>
+                        </td>
+                    </table>
 
-        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
-            class="email-container">
-            <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-                <td colspan="6"
-                    style="text-align: center; font-size: 14px; font-weight: 300; font-family: 'Montserrat';">
-                    <p style="text-align: center; color: #fff; margin-top: 15px;">
-                        Agradecemos a preferência! <strong>Equipe Kfezinho</strong>
-                    </p>
-                </td>
-            </tr>
-        </table>
-    </center>
-</body>
-
-</html>
+                    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+					<tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
+            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+                                <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
+                                    Agradecemos a preferência! <strong>Equipe Kfezinho</strong>
+                                </p>
+                            </td>
+                        </tr>
+		            </table>
+		        <!--</div>-->
+		    </center>
+		</body>
+	</html>

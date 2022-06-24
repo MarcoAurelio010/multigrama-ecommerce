@@ -121,3 +121,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', Checkout::class)->name('checkout');
     Route::get('/finish-checkout/{id}', OrderMade::class)->name('finish');
 });
+
+Route::get('/teste', function () {
+    $p = App\Models\Pedidos::inRandomOrder()->first();
+    return view('emails.compra',['name' => 'Luis','email' => 'luis@teste.com', 'phone' => '11-9999999', 'contact' => 'Whats', 'message'=> 'Teste','url' => 'https://google.com','order' => $p]);
+});

@@ -59,7 +59,7 @@
         }
 
         table#titulo {
-            background-color: #079156;
+            background-color: black;
             border-spacing: 0 !important;
             border-collapse: collapse !important;
             table-layout: fixed !important;
@@ -154,13 +154,13 @@
             style="margin-top: 40px !important;" class="email-container">
             <tr>
                 <td style="padding: 10px 20px;" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}" style="object-fit: cover;">
+                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}" style="object-fit: cover;max-width:120px;padding:10px 0px 10px 245px;">
                 </td>
             </tr>
         </table>
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" height="30px"
-            style="background-color: #00e01e;" class="email-container">
-            <td style="color: #fff; padding: 0 20px; font-family: 'Montserrat'; font-weight: bold; font-size: 14px;">
+            style="background-color: #1f8d21;" class="email-container">
+            <td style="color: #fff; padding: 0 40px; font-family: 'Montserrat'; font-weight: bold; font-size: 16px;">
                 Pagamento aprovado!
             </td>
 
@@ -168,35 +168,37 @@
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr>
-                <td style="padding: 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 20px; font-weight: bold;"
+                <td style="padding: 30px 30px 0px 40px; font-family: 'Montserrat'; line-height: 24px; color: #1D1D1D; font-size: 24px; font-weight: bold;"
                     colspan="4">
                     Olá, {{ $order->cliente->nome }}<br>
                 </td>
             </tr>
             <tr>
-                <td style="padding: 10px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
+                <td style="padding: 30px 30px 0px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 18px; font-weight: normal;"
                     colspan="4">
-                    Pronto! O pagamento do pedido de número <strong>#{{ $order->id }}</strong> foi confirmado.<br>
+                    Pronto! O pagamento do pedido de número <strong>#{{$order->id}}</strong> foi confirmado.<br>
                     Agradecemos pela preferência!
                 </td>
             </tr>
         </table>
-
+        
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
 
-            <td style="padding: 20px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 16px; font-weight: bold;"
+            <td style="padding: 20px 30px 0px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 18px; font-weight: bold;"
                 colspan="4">
                 Você poderá saber mais detalhes entrando em sua Conta.
             </td>
         </table>
+
+
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
-            <td style="padding: 20px 20px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 14px; font-weight: normal;"
+            <td style="padding: 40px 30px 40px 40px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 18px; font-weight: normal;"
                 colspan="4">
                 Quaisquer dúvidas, contate-nos pelo email<br>
                 <a href="mailto:contato@kfezinho.com.br"
-                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a>, pelo
+                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@Kfezinho.com.br</a>, pelo
                 telefone/whatsapp:<br>
                 (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
@@ -206,14 +208,14 @@
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-                <td colspan="6"
-                    style="text-align: center; font-size: 14px; font-weight: 300; font-family: 'Montserrat';">
-                    <p style="text-align: center; color: #fff; margin-top: 15px;">
-                        Agradecemos a preferência! <strong>Equipe Kfezinho</strong>
+            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+                                <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
+                        Agradecemos mais uma vez pela preferência! <strong>Equipe Kfezinho</strong>
                     </p>
                 </td>
             </tr>
         </table>
+        <!--</div>-->
     </center>
 </body>
 
