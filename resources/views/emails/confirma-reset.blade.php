@@ -165,15 +165,15 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 30px 50px 0px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal; padding-bottom: 150px;" colspan="4">
                             Se precisar de ajuda, ligue para a nossa centra de atendimento a<br>
-                            usuários: <strong>(19) 99966-9950</strong>
+                            usuários: <b>(19) 99966-9950</b>
                         </td>
                     </table>
 
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                                    <strong>Equipe Kfezinho</strong>
+                                    <b>Equipe Kfezinho</b>
                                 </p>
                             </td>
                         </tr>

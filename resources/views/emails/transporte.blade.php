@@ -185,7 +185,7 @@
 										substr($pedidoProduto->produto_combinado->detalhes, 0, 20).'...' :
 										$pedidoProduto->produto_combinado->detalhes;
 									@endphp
-								<span><strong>{{$produto}}</strong> - {{$descricao}}</span><br>
+								<span><b>{{$produto}}</b> - {{$descricao}}</span><br>
 								</td>
 							</tr>
 						@endforeach
@@ -199,10 +199,10 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <tr>
                             <td style="padding: 20px 30px 20px 40px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
-                                <strong>Veja abaixo detalhes do envio:</strong><br>
-                                <strong>Data de Envio:</strong> {{Carbon\Carbon::parse($order->enviado_em)->format('d/m/Y')}}<br>  
-                                <strong>Forma de Envio:</strong> {{ucfirst($order->opcao_frete)}}<br>  
-                                <strong>Códio de rastreio:</strong> --<br>       
+                                <b>Veja abaixo detalhes do envio:</b><br>
+                                <b>Data de Envio:</b> {{Carbon\Carbon::parse($order->enviado_em)->format('d/m/Y')}}<br>  
+                                <b>Forma de Envio:</b> {{ucfirst($order->opcao_frete)}}<br>  
+                                <b>Códio de rastreio:</b> --<br>       
                             </td>
                         </tr>
                     </table>
@@ -213,7 +213,7 @@
                             </td>
                     </table>
 
-                    
+                
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 10px 40px 40px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
                             Quaisquer dúvidas, contate-nos pelo email<br>
@@ -225,9 +225,9 @@
 
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px;font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                                    Agradecemos mais uma vez pela preferência! <strong>Equipe Kfezinho</strong>
+                                    Agradecemos mais uma vez pela preferência! <b>Equipe Kfezinho</b>
                                 </p>
                             </td>
                         </tr>

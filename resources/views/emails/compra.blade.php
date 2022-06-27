@@ -178,24 +178,24 @@
 			            </tr>
                         <tr>
                             <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
-                                <strong>Kfezinho</strong><br>
-                                Data da compra: <strong>{{Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i')}}</strong><br>
-                                Cód.Pedido: <strong>{{$order->id}}</strong><br>
+                                <b>Kfezinho</b><br>
+                                Data da compra: <b>{{Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i')}}</b><br>
+                                Cód.Pedido: <b>{{$order->id}}</b><br>
                                 Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
 			                </td>
 			            </tr>
 			            <tr>
                             <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
 			                    <span><i class="las la-map-marker" style="font-size: 20px;"></i></span>
-                                <span style="margin-left: 5px;"><strong>Dados da Entrega:</strong></span><br>
-                                <strong>Nome:</strong> {{$order->cliente->nome}}<br>
+                                <span style="margin-left: 5px;"><b>Dados da Entrega:</b></span><br>
+                                <b>Nome:</b> {{$order->cliente->nome}}<br>
 								@php
 									$endEntrega = $order->cliente->enderecoEntrega();
 								@endphp
-                                <strong>Endereço:</strong> {{$endEntrega->endereco??'-'}}, nº {{$endEntrega->numero??'-'}} - Bairro: {{$endEntrega->bairro??'-'}}<br>
-                                <strong>Bairro:</strong> {{ $endEntrega->bairro ?? '-' }}<br>
-                                <strong>Cidade:</strong> {{$endEntrega->cidade??'-'}}<br>
-                                <strong>Cep: </strong>{{$endEntrega->cep??'-'}}<br>
+                                <b>Endereço:</b> {{$endEntrega->endereco??'-'}}, nº {{$endEntrega->numero??'-'}} - Bairro: {{$endEntrega->bairro??'-'}}<br>
+                                <b>Bairro:</b> {{ $endEntrega->bairro ?? '-' }}<br>
+                                <b>Cidade:</b> {{$endEntrega->cidade??'-'}}<br>
+                                <b>Cep: </b>{{$endEntrega->cep??'-'}}<br>
                                 
                             </td>
                         </tr>
@@ -258,7 +258,7 @@
                     <td style=" font-family: 'Montserrat'; line-height: 15px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                         colspan="3">
                         <span
-                            style="padding-top: 0px; margin:auto 0 auto 7px;display:block;"><strong>{{ $product->produto_combinado->nome ?? '-' }}</strong>
+                            style="padding-top: 0px; margin:auto 0 auto 7px;display:block;"><b>{{ $product->produto_combinado->nome ?? '-' }}</b>
                             -
                             {{ strlen($product->produto_combinado->detalhes) > 50? substr($product->produto_combinado->detalhes, 0, 50) . '...': $product->produto_combinado->detalhes }}</span><br>
                     </td>
@@ -301,7 +301,7 @@
             <tr style="background-color: #E3E3E3; padding: 0 20px;">
                 <td style="border-left:40px solid white;padding: 10px 0px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: normal;"
                     colspan="2">
-                    <span style="margin-left: 10px;"><strong>Forma de pagamento: </strong>{{ $order->pagamento->metodoPagamento() }}</span>
+                    <span style="margin-left: 10px;"><b>Forma de pagamento: </b>{{ $order->pagamento->metodoPagamento() }}</span>
                 </td>
                 <td
                     style="padding: 20px 20px 25px 20pxr; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 12px; font-weight: bold; text-align: center;">
@@ -343,9 +343,9 @@
 
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 					<tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px;font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                                    Agradecemos a preferência! <strong>Equipe Kfezinho</strong>
+                                    Agradecemos a preferência! <b>Equipe Kfezinho</b>
                                 </p>
                             </td>
                         </tr>

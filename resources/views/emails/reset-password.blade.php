@@ -193,9 +193,9 @@
 
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';padding-bottom:">
+						<td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';padding-bottom:">
                                 <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                                    <strong>Equipe Kfezinho</strong>
+                                    <b>Equipe Kfezinho</b>
                                 </p>
                             </td>
                         </tr>

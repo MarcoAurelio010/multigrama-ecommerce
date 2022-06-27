@@ -176,7 +176,7 @@
             <tr>
                 <td style="padding: 30px 30px 0px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 18px; font-weight: normal;"
                     colspan="4">
-                    Pronto! O pagamento do pedido de número <strong>#{{$order->id}}</strong> foi confirmado.<br>
+                    Pronto! O pagamento do pedido de número <b>#{{$order->id}}</b> foi confirmado.<br>
                     Agradecemos pela preferência!
                 </td>
             </tr>
@@ -208,9 +208,9 @@
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-weight: 300; font-family: 'Montserrat';">
+            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
                                 <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                        Agradecemos mais uma vez pela preferência! <strong>Equipe Kfezinho</strong>
+                        Agradecemos mais uma vez pela preferência! <b>Equipe Kfezinho</b>
                     </p>
                 </td>
             </tr>
