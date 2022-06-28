@@ -158,6 +158,7 @@
                         </tr>
 
                     </table>
+		            
 		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 			            <tr>
 			                <td style="padding: 40px 30px 20px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 24px; font-weight: bold;" colspan="4">
@@ -201,14 +202,14 @@
                         </tr>
                         <tr>
                             <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 15px; font-weight: bold;" colspan="4">
-                                Email: <a href="mailto:byjosilage@gmail.com" 
-                                style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com.br</a><br>
+                                Email: <a href="mailto:jrss@kfezinho.com.br" 
+                                style="color: #1D1D1D; font-weight: bold; text-decoration: none;">jrss@kfezinho.com.br</a><br>
                                 Telefone: Central de Atendimento ao Cliente:
                             </td>
                         </tr>
                         <tr>
                             <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
-                            (19) 99966-9950
+                            <b ><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>
                             </td>
                         </tr>
 
@@ -335,8 +336,8 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 20px 30px 40px 40px; font-family: 'Montserrat'; line-height: 27px; color: #1D1D1D; font-size: 15px; font-weight: normal;" colspan="4">
                             Quaisquer dúvidas, contate-nos pelo email<br>
-                            <a href="mailto:contato@kfezinho.com" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">contato@kfezinho.com</a>, pelo telefone/whatsapp:<br>
-                            (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
+                            <a href="mailto:jrss@kfezinho.com.br" style="color: #1D1D1D; font-weight: bold; text-decoration: none;">jrss@kfezinho.com.br</a>, pelo telefone/whatsapp:<br>
+                            <b ><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>. Horário de Atendimento: Segunda a sábado das<br>
                             10h às 22h e Domingo e Feriados das 13h às 20h.<br>
                         </td>
                     </table>

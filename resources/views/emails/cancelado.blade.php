@@ -151,9 +151,8 @@
                         <td style="color: #fff; padding: 0 40px; font-family: 'Montserrat'; font-weight: bold; font-size: 16px;">
                             Pedido cancelado
                         </td>
-
-                    </table>
-		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+					</table>
+						<table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 			            <tr>
 			                <td style="padding: 40px 30px 20px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 24px; font-weight: bold;" colspan="4">
 			                    Olá, {{$order->cliente->nome}}<br>
@@ -180,7 +179,7 @@
 			            </tr>
 						@endforeach
 						<tr style="background-color: #E3E3E3; padding: 0 20px;">
-                            <td style="padding: 7px 40px 0px 40px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 20px; font-weight: normal;" colspan="2">
+                            <td style="padding: 10px 40px 20px 40px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 20px; font-weight: normal;" colspan="2">
                                <span style="font-size: 16px;">#{{$order->id}}</span><br>
                                <span style="font-size: 13px;">{{Carbon\Carbon::parse($order->updated_at)->format('d/m/Y H:i:s')}}</span><br>
 			                </td>
@@ -198,11 +197,11 @@
             class="email-container">
             <td style="padding: 20px 40px 40px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 16px; font-weight: normal;" colspan="4">
                 Quaisquer dúvidas, contate-nos pelo email<br>
-                <a href="mailto:contato@kfezinho.com.br"
+                <a href="mailto:jrss@kfezinho.com.br"
                     style="color: #1D1D1D; font-weight: bold; text-decoration: none;">
-					contato@kfezinho.com.br</a>, pelo
+					jrss@kfezinho.com.br</a>, pelo
                 telefone/whatsapp:<br>
-                (19) 99966-9950. Horário de Atendimento: Segunda a sábado das<br>
+                <b ><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>. Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
             </td>
         </table>

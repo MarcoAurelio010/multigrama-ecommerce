@@ -148,6 +148,7 @@
                         </tr>
                     </table>
 		            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
+					<table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
 			            <tr>
 			                <td style="padding: 30px 40px 20px 40px; font-family: 'Montserrat'; line-height: 20px; color: #1D1D1D; font-size: 24px; font-weight: bold;" colspan="4">
 			                    Olá, Márcio Henrique<br>
@@ -165,7 +166,7 @@
                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px" class="email-container">
                         <td style="padding: 30px 50px 0px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal; padding-bottom: 150px;" colspan="4">
                             Se precisar de ajuda, ligue para a nossa centra de atendimento a<br>
-                            usuários: <b>(19) 99966-9950</b>
+                            usuários: <b ><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>
                         </td>
                     </table>
 

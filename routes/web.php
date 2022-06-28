@@ -121,3 +121,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', Checkout::class)->name('checkout');
     Route::get('/finish-checkout/{id}', OrderMade::class)->name('finish');
 });
+
