@@ -110,7 +110,6 @@
                 min-width: 414px !important;
             }
         }
-
     </style>
 
     <!-- What it does: Makes background images in 72ppi Outlook render at correct size. -->
@@ -136,7 +135,6 @@
             }
 
         }
-
     </style>
 </head>
 
@@ -153,8 +151,10 @@
         <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             style="margin-top: 40px !important;" class="email-container">
             <tr>
-                <td style="padding: 10px 20px;" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}" style="object-fit: cover;max-width:120px;padding:10px 0px 10px 245px;">
+                <td style="padding: 10px 20px;" 
+align="center" colspan="2">
+                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}"
+                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Kfezinho, logo">
                 </td>
             </tr>
         </table>
@@ -176,12 +176,12 @@
             <tr>
                 <td style="padding: 30px 30px 0px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 18px; font-weight: normal;"
                     colspan="4">
-                    Pronto! O pagamento do pedido de número <b>#{{$order->id}}</b> foi confirmado.<br>
+                    Pronto! O pagamento do pedido de número <b>#{{ $order->id }}</b> foi confirmado.<br>
                     Agradecemos pela preferência!
                 </td>
             </tr>
         </table>
-        
+
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
 
@@ -200,7 +200,8 @@
                 <a href="mailto:jrss@kfezinho.com.br"
                     style="color: #1D1D1D; font-weight: bold; text-decoration: none;">jrss@kfezinho.com.br</a>, pelo
                 telefone/whatsapp:<br>
-                <b ><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>. Horário de Atendimento: Segunda a sábado das<br>
+                <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
+                Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
             </td>
         </table>
@@ -208,8 +209,9 @@
         <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             class="email-container">
             <tr style="border-top: 2px solid rgba(0, 0, 2, 0.06); background-color: #000000;">
-            <td colspan="6" style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
-                                <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
+                <td colspan="6"
+                    style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
+                    <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
                         Agradecemos mais uma vez pela preferência! <b>Equipe Kfezinho</b>
                     </p>
                 </td>
