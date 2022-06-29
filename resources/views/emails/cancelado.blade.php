@@ -18,7 +18,7 @@
     <meta name="x-apple-disable-message-reformatting"> <!-- Disable auto-scale in iOS 10 Mail entirely -->
     <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
     <!-- Tell iOS not to automatically link certain text strings. -->
-    <title>Pedido cancelado</title> <!-- The title tag shows in email notifications, like Android 4.4. -->
+    <title>Pedido cancelado!</title> <!-- The title tag shows in email notifications, like Android 4.4. -->
     <style>
         /* What it does: Remove spaces around the email design added by some email clients. */
         /* Beware: It can remove the padding / margin and add a background color to the compose a reply window. */
