@@ -2,19 +2,33 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="shortcut icon" href="{{asset('img/kfezinho/favicon.png')}}" type="image/x-icon">
-
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- Meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="{{ asset('img/kfezinho/favicon.png') }}" type="image/x-icon">
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <meta name="title" content="{{ config('app.name', 'Laravel') }}">
+    <meta name="description"
+        content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de
+        preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes"
+        . A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.'>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kfezinho" />
+    <meta property="og:url" content="https://kfezinho.com.br" />
+    <meta property="og:image" content="{{ asset('img/kfezinho/banner-principal.jpg') }}" />
+    <meta property="og:description"
+        content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes". A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.' />
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/btn1tva.css">
 
     <!-- Scripts -->
@@ -23,7 +37,7 @@
     <script src="{{ asset('js/mask.min.js') }}" defer></script>
     <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
     <script src="{{ asset('js/site.js') }}" defer></script>
-    @if(env('PAGSEGURO_SANDBOX'))
+    @if (env('PAGSEGURO_SANDBOX'))
         {{-- Lib pagseguro SANDBOX --}}
         <script type="text/javascript"
             src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
@@ -46,11 +60,11 @@
 
 <body>
     <header>
-        @livewire('components.header',['updateCart' => request()->updateCart ? true : false])
+        @livewire('components.header', ['updateCart' => request()->updateCart ? true : false])
     </header>
 
     <aside>
-        @livewire('components.aside-menu.menu-list',['updateCart' => request()->updateCart ? true : false])
+        @livewire('components.aside-menu.menu-list', ['updateCart' => request()->updateCart ? true : false])
     </aside>
 
     <main>
