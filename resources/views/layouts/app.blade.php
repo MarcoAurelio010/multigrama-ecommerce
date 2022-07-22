@@ -51,7 +51,7 @@
     @livewireStyles
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4JDC7Z2B5V"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-06K6PQ9LHL"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
 
@@ -60,7 +60,7 @@
         }
         gtag('js', new Date());
 
-        gtag('config', 'G-4JDC7Z2B5V');
+        gtag('config', 'G-06K6PQ9LHL');
     </script>
 
 </head>
