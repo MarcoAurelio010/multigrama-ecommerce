@@ -66,6 +66,7 @@
 </head>
 
 <body>
+
     <header>
         @livewire('components.header', ['updateCart' => request()->updateCart ? true : false])
     </header>
