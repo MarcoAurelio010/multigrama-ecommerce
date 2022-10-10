@@ -50,12 +50,13 @@ class PagSeguroService
         $url = $this->getBaseUrl() . "sessions?email=" . $email . "&token=" . $token;
 
         $header = [
-            'Content-Type: application/x-www-form-urlencoded; charset=UTF-8'
+            'Content-Type: application/x-www-form-urlencoded; charset=UTF-8; Content-length: 0'
         ];
 
         //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, array());
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
