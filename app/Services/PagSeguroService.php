@@ -50,7 +50,7 @@ class PagSeguroService
         $url = $this->getBaseUrl() . "sessions?email=" . $email . "&token=" . $token;
 
         $header = [
-            'accept: application/xml;'
+            'Content-Type: application/x-www-form-urlencoded; charset=UTF-8'
         ];
 
         //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
