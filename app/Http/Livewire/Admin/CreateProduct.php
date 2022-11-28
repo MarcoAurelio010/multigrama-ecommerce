@@ -281,11 +281,8 @@ class CreateProduct extends Component
             $this->syncCombinados();
         });
 
-        if (!$updating) {
-            return $this->redirect(route('admin.products.edit', ['product' => $this->produto->id]));
-        }
-
-        $this->loadProduto($this->produto->id);
+        session()->flash('success', 'Produto salvo.');
+        return $this->redirect(route('admin.products.edit', ['product' => $this->produto->id]));
     }
 
     public function syncCombinados()
