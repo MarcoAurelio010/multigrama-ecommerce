@@ -41,6 +41,9 @@
                                 <p>{{ '(Previsão ' . calculateDeliveryForecast($order->previsao_entrega, $order->enviado_em) . ')' }}
                                 </p>
                             @endif
+                            @if($order->pagamento->metodo_pagamento == $order->pagamento::METHOD_BANK_SLIP)
+                                <a href="{{$order->pagamento->link_pagamento}}" target="_blank" class="order-in-shipping-boleto">Visualizar Boleto</a>
+                            @endif
                         </div>
                         <a href="#" class="toggle-order">
                             <i class="las la-angle-down"></i>
