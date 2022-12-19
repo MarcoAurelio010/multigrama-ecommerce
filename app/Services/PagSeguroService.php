@@ -47,27 +47,33 @@ class PagSeguroService
         $email = $this->getEmail();
         $token = $this->getToken();
 
-        $url = $this->getBaseUrl() . "sessions?email=" . $email . "&token=" . $token;
+        $url = $this->getBaseUrl() . "sessions";
+        $fields = "email=" . $email . "&token=" . $token;
 
-        $header = [
-            'Content-Type: application/x-www-form-urlencoded; charset=UTF-8; Content-length: 0'
-        ];
+        $headers = array();
+        $headers[] = 'Content-Type: application/x-www-form-urlencoded';
 
         //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, array());
+        $curl = curl_init();
+
+        curl_setopt($curl, CURLOPT_URL, $url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, $fields);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
         $retorno = curl_exec($curl);
-        $info = curl_getinfo($curl);
+
+        if (curl_errno($curl)) {
+            Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno ERRO CURL: " . curl_error($curl));
+            return 'erro';
+        }
+
         curl_close($curl);
+
         if (
             filled($retorno) &&
-            $retorno != 'Unauthorized' &&
-            isset($info['http_code']) &&
-            $info['http_code'] === 200
+            $retorno != 'Unauthorized'
         ) {
             $data = $this->xml_to_array($retorno);
             if (isset($data['id'])) {
