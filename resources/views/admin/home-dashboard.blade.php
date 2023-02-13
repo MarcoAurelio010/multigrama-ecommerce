@@ -71,7 +71,7 @@
                     <tr @if($key % 2 != 0) class="strip" @endif>
                         <td>{{$order->id}}</td>
                         <td>{{formatPrice($order->preco_total)}}</td>
-                        <td>{{config('translate.orders.status.'.$order->status)}}</td>
+                        <td>{{config('translate.order.status.'.$order->status)}}</td>
                     </tr>
                 @endforeach
             </table>
