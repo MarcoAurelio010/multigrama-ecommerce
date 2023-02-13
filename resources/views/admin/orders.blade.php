@@ -333,7 +333,16 @@
                             @foreach ($order->pedido_produtos as $productOrder)
                                 <tr>
                                     <td scope="row"><img src="@if (isset($productOrder->produto->imagens[0]) && isset($productOrder->produto->imagens[0]->source) && !blank($productOrder->produto->imagens[0]->source)) {{asset('img/uploads/products/'.$productOrder->produto->imagens[0]->source)}} @else {{asset('img/uploads/products/produto_placeholder.jpg')}}@endif" alt="Produto"></td>
-                                    <td>{{$productOrder->produto->nome}}</td>
+                                    <td>
+                                        {{$productOrder->produto->nome}}
+                                        @foreach ($productOrder->produto_combinado->atributos as $atributo)
+                                            <small>
+                                                @if (!blank($atributo->atributoValor && !blank($atributo->atributoValor->atributo && !blank($atributo->atributoValor->atributo->nome) && !blank($atributo->atributoValor->nome))))
+                                                    {{ $atributo->atributoValor->atributo->nome . ': ' . $atributo->atributoValor->nome }}
+                                                @endif
+                                            </small>
+                                        @endforeach
+                                    </td>
                                     <td class="font-weight-bold">{{$productOrder->quantidade}}</td>
                                     <td class="font-weight-bold">{{formatPrice($productOrder->produto->preco)}}</td>
                                 </tr>
