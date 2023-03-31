@@ -47,8 +47,9 @@ class OrderPlaced extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                    ->subject(Self::SUBJECT)
-                    ->view('emails.compra', ['order' => $this->order]);
+            ->bcc(env('MAIL_TO_ADMIN'))
+            ->subject(Self::SUBJECT)
+            ->view('emails.compra', ['order' => $this->order]);
     }
 
     /**
