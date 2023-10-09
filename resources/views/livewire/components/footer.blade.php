@@ -78,8 +78,8 @@
     </div>
     <div class="footer-copyright-line">
         <p class="copyright-line__text">© Copyright {{date("Y")}} <strong>KFEZINHO</strong> - Todos os Direitos Reservados</p>
-        <a class="copyright-line__text" href="https://www.clixs.com.br/" target="_blank">Powered Byㅤ<img
-                class="copyright-line__image" src="{{ asset('img/default-assets/rodape_clix_icn.svg') }}"
-                alt="Logo da Clixs, desenvolvedora da loja"></a>
+        <a class="copyright-line__text" href="https://prideinnovations.com.br/" target="_blank" rel="noopner noreferrer"><img
+                class="copyright-line__image" src="{{ asset('img/default-assets/innovations-white.svg') }}"
+                alt="Logo da Pride Innovations, desenvolvedora da loja"></a>
     </div>
 </div>
