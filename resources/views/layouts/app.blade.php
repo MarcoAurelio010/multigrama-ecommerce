@@ -21,6 +21,7 @@
     <meta property="og:url" content="https://kfezinho.com.br" />
     <meta property="og:image" content="{{ asset('img/kfezinho/banner-principal.jpg') }}" />
     <meta property="og:description" content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes". A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.' />
+    <meta name="google-site-verification" content="0aD49HGKlyehNK-DEQfErpVxf1H_pkVQFqeOSwERO2Y" />
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -50,8 +51,8 @@
     <link rel="stylesheet" href="{{ asset('css/site-responsive.css') }}">
     @livewireStyles
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-06K6PQ9LHL"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3H2Q5C9BH"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
 
@@ -59,9 +60,12 @@
             dataLayer.push(arguments);
         }
         gtag('js', new Date());
-
-        gtag('config', 'G-06K6PQ9LHL');
+        gtag('config', 'G-T3H2Q5C9BH');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3H2Q5C9BH&debug=true"></script>
+
+
+
 
 </head>
 
