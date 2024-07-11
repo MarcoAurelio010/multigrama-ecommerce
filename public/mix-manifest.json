@@ -1,4 +1,9 @@
 {
-    "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css"
+    "/js/admin.js": "/js/admin.js",
+    "/js/site.js": "/js/site.js",
+    "/css/bootstrap.css": "/css/bootstrap.css",
+    "/css/site.css": "/css/site.css",
+    "/css/site-responsive.css": "/css/site-responsive.css",
+    "/css/root.css": "/css/root.css",
+    "/css/admin.css": "/css/admin.css"
 }

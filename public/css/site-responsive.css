@@ -258,6 +258,10 @@
         width: 100%;
     }
 
+    .header__input::-moz-placeholder {
+        opacity: 0.3;
+    }
+
     .header__input::placeholder {
         opacity: 0.3;
     }

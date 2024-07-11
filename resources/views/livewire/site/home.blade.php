@@ -2,12 +2,14 @@
     <a class="btn--whatsapp" href="https://api.whatsapp.com/send?phone=5511953084151"><img
             src="{{ asset('img/default-assets/rodape_whatsapp_icn.svg') }}" alt="Whatsapp"></a>
 
-    <section class="pre-slider">
-        @livewire('components.benefits-slider.benefits')
-    </section>
+    <section class="hero-banner-wrapper">
+        <div class="pre-slider">
+            @livewire('components.benefits-slider.benefits')
+        </div>
 
-    <section id="carouselBanner" class="carousel slide" data-ride="carousel">
-        @livewire('components.carousel-banner.carousel-list')
+        <div id="carouselBanner" class="carousel slide" data-ride="carousel">
+            @livewire('components.carousel-banner.carousel-list')
+        </div>
     </section>
 
     <section id="category">

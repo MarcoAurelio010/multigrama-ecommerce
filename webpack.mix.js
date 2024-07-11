@@ -1,16 +1,21 @@
-const mix = require('laravel-mix');
+const mix = require("laravel-mix");
 
-/*
- |--------------------------------------------------------------------------
- | Mix Asset Management
- |--------------------------------------------------------------------------
- |
- | Mix provides a clean, fluent API for defining some Webpack build steps
- | for your Laravel application. By default, we are compiling the Sass
- | file for the application as well as bundling up all the JS files.
- |
- */
+mix.disableNotifications();
+mix.browserSync({
+    proxy: "localhost",
+    notify: false,
+    open: false,
+});
 
-mix.js('resources/js/app.js', 'public/js')
-    .sass('resources/sass/app.scss', 'public/css')
+mix.js("resources/js/admin.js", "public/js")
+    .js("resources/js/site.js", "public/js")
+    .css("resources/css/admin.css", "public/css")
+    .css("resources/css/bootstrap.css", "public/css")
+    .css("resources/css/root.css", "public/css")
+    .css("resources/css/site-responsive.css", "public/css")
+    .css("resources/css/site.css", "public/css")
     .sourceMaps();
+
+mix.options({
+    processCssUrls: false,
+});
