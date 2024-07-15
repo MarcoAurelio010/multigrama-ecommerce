@@ -1,3 +1,11 @@
+@media (max-width: 1280px) {
+    /* ================FOOTER================ */
+    .footer-main-information {
+        flex-direction: column;
+        gap: 50px;
+    }
+}
+
 @media (max-width: 992px) {
 
     /* ================REGISTER================ */
@@ -378,16 +386,23 @@
         flex-direction: column;
     }
 
+    .footer-list__security,
+    .footer-list__payment {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
     .footer-navigation {
         flex-direction: column;
     }
 
-    .footer-navigation__section {
+    .footer-navigation__section:not(:last-child) {
         margin-bottom: 50px;
     }
 
     .footer-images {
-        margin-top: 50px;
+        flex-direction: column;
     }
 
     .footer-information .footer-list {
@@ -526,6 +541,12 @@
     .categorySwiper .swiper-button-next {
         display: flex;
         width: 70px !important;
+    }
+
+    /* ================FOOTER================ */
+    .footer-logo {
+        margin-inline: auto;
+        display: block;
     }
 
     /* ================INSTAGRAM================ */

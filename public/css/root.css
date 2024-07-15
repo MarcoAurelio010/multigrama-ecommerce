@@ -21,9 +21,9 @@
     --clr-newsletter__background: #000;
     --clr-newsletter__text: #fff;
     --clr-newsletter__input: #fff;
-    --clr-footer__background: #fff;
-    --clr-footer__text: #212529;
-    --clr-copyright__background: #000;
+    --clr-footer__background: #486C00;
+    --clr-footer__text: #fff;
+    --clr-copyright__background: #6B8831;
     --clr-copyright__text: #fff;
     --clr-post-breadcrumb: #000;
     --clr-order-menu: #fff;
@@ -176,6 +176,36 @@ input[type="number"] {
 
 .title span {
     font-weight: 700;
+}
+
+.title-alternative {
+    font-size: var(--fs-title);
+    text-transform: uppercase;
+    text-align: center;
+    color: white;
+    position: relative;
+    margin-bottom: -20px;
+}
+
+.title-alternative span {
+    font-weight: 700;
+}
+
+.title-alternative .title-background {
+    background-color: #9BB664;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+.title-alternative::after {
+    content: '';
+    display: block;
+    background-image: url(../img/multigrama/elemento_decorativo_verde.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    aspect-ratio: 1920/170;
+    max-height: 170px;
 }
 
 .separator {

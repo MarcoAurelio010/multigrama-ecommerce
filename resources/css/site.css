@@ -522,12 +522,26 @@ header {
 
 /* ================CATEGORY================ */
 #category {
-    margin-top: var(--mt-section);
     scroll-margin-top: 140px;
+}
+
+#category .title::after {
+    content: '';
+    display: block;
+    background-image: url(../img/multigrama/elemento_decorativo_verde.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    aspect-ratio: 1920/170;
+    max-height: 170px;
 }
 
 .categorySwiper {
     padding: 0 100px;
+}
+
+.categorySwiper .swiper-slide {
+    background-color: transparent;
 }
 
 #category .swiper-wrapper {
@@ -771,11 +785,78 @@ header {
     object-fit: cover;
 }
 
+/* ================APAIXONADOS================ */
+#apaixonados {
+    background-image: url(../img/multigrama/banner_apaixonados.jpg);
+    background-position: center;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+#apaixonados .title {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+#apaixonados p {
+    font-weight: 500;
+    font-size: var(--fs-text--variant);
+    max-width: 63ch;
+    margin-inline: auto;
+    margin-bottom: 1rem;
+}
+
+#apaixonados h3 {
+    margin-top: 3.5rem;
+}
+
+.social-media-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.social-media-wrapper a {
+    width: 52px;
+    height: 52px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
 /* ================FOOTER================ */
 .footer {
     padding: 60px;
+    padding-top: 40px;
     color: var(--clr-footer__text);
     background: var(--clr-footer__background);
+    position: relative;
+}
+
+.footer-logo {
+    max-width: 260px;
+    width: 100%;
+    height: min-content;
+    margin-bottom: 30px;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    background-image: url(../img/multigrama/elemento_footer_verde_escuro.svg);
+    background-size: cover;
+    width: 100%;
+    aspect-ratio: 1920/170;
+    max-height: 170px;
 }
 
 .footer-main-information {
@@ -798,17 +879,18 @@ header {
 .footer-title {
     font-family: var(--ff-alternative);
     font-size: var(--fs-text);
-    text-transform: uppercase;
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 .footer-list {
     font-family: var(--ff-alternative);
     font-size: var(--fs-text);
+    font-weight: 300;
 }
 
 .footer-list li {
-    margin-top: 10px;
+    margin-top: 5px;
 }
 
 .footer-list__payment {
@@ -840,13 +922,13 @@ header {
 }
 
 .footer-information .footer-title {
-    margin: 10px 0;
+    margin-block: 40px 5px;
 }
 
 .footer-copyright-line {
     display: flex;
     justify-content: space-between;
-    padding: 10px 60px;
+    padding: 15px 60px;
     max-height: 100px;
     align-items: center;
     background-color: var(--clr-copyright__background);
@@ -857,10 +939,13 @@ header {
     font-size: var(--fs-text);
     font-family: var(--ff-alternative);
     font-weight: 300;
+    text-align: center;
+    width: 100%;
 }
 
 .copyright-line__text strong {
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 .copyright-line__text img {
