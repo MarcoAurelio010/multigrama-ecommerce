@@ -1,8 +1,15 @@
-function toggleCheckbox(source) {
-    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-    for (let i = 0; i < checkboxes.length; i++) {
-        if (checkboxes[i] != source) checkboxes[i].checked = source.checked;
-    }
+function toggleCheckbox() {
+    const input = document.querySelector(".input-check-all");
+
+    if (!input) return;
+
+    input.addEventListener("click", () => {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        for (let i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i] != input) checkboxes[i].checked = input.checked;
+        }
+    });
 }
 
 function changeBlogView() {
@@ -30,15 +37,17 @@ function changeBlogView() {
 
 function jqueryMasks() {
     $(document).ready(function () {
-        var SPMaskBehavior = function(val) {
-            return val.replace(/\D/g, '').length === 11 ? '(00) 00000-0000' : '(00) 0000-00009';
-        },
-        spOptions = {
-            onKeyPress: function(val, e, field, options) {
-                field.mask(SPMaskBehavior.apply({}, arguments), options);
-            }
-        };
-        if($().mask) {
+        var SPMaskBehavior = function (val) {
+                return val.replace(/\D/g, "").length === 11
+                    ? "(00) 00000-0000"
+                    : "(00) 0000-00009";
+            },
+            spOptions = {
+                onKeyPress: function (val, e, field, options) {
+                    field.mask(SPMaskBehavior.apply({}, arguments), options);
+                },
+            };
+        if ($().mask) {
             $(".cep").mask("00000-000");
             $(".phone_with_ddd").mask(SPMaskBehavior, spOptions);
             $(".cpf").mask("000.000.000-00", { reverse: true });
@@ -83,7 +92,7 @@ function swiperCarousel() {
 }
 
 function wysiwygEditor() {
-    if($().summernote) {
+    if ($().summernote) {
         $("#especificacoes-produto").summernote({
             placeholder: "Título...",
             tabsize: 1,
@@ -103,11 +112,15 @@ function previewLoadImage() {
     const chooseFile = document.querySelectorAll(".choose-file");
     const imgPreview = document.querySelectorAll(".img-preview");
     const imgAlreadyPreview = document.querySelectorAll(".img-already-preview");
-    const imgThumbAlreadyPreview = document.querySelectorAll(".img-thumb-already-preview");
+    const imgThumbAlreadyPreview = document.querySelectorAll(
+        ".img-thumb-already-preview",
+    );
     const imgPreviewThumb = document.querySelectorAll(".choose-file-label");
     const productCarousel = document.querySelector(".add-product");
     const removeImg = imgPreviewThumb ? imgPreviewThumb.parentNode : null;
-    const removeImgThumb = imgThumbAlreadyPreview ? imgThumbAlreadyPreview.parentNode : null;
+    const removeImgThumb = imgThumbAlreadyPreview
+        ? imgThumbAlreadyPreview.parentNode
+        : null;
 
     chooseFile.forEach((file, index) => {
         file.addEventListener("change", () => {
@@ -122,10 +135,10 @@ function previewLoadImage() {
             fileReader.readAsDataURL(files);
             fileReader.addEventListener("load", function () {
                 if (removeImg) {
-                    removeImg.removeChild(imgAlreadyPreview)
+                    removeImg.removeChild(imgAlreadyPreview);
                 }
                 if (removeImgThumb) {
-                    removeImgThumb.removeChild(imgThumbAlreadyPreview)
+                    removeImgThumb.removeChild(imgThumbAlreadyPreview);
                 }
                 imgPreview[index].style.display = "block";
                 imgPreview[index].innerHTML =
@@ -146,16 +159,18 @@ function previewLoadImage() {
 }
 
 function insertVariableRow() {
-    const btnAddVariable = document.querySelector('.variables-btn');
-    const addVariableRow = document.querySelector('.variables-table-row.d-none');
+    const btnAddVariable = document.querySelector(".variables-btn");
+    const addVariableRow = document.querySelector(
+        ".variables-table-row.d-none",
+    );
 
-    if(btnAddVariable) {
-        btnAddVariable.addEventListener('click', () => {
-            if(addVariableRow) {
-                if(addVariableRow.classList.contains('d-none')){
-                    addVariableRow.classList.remove('d-none');
+    if (btnAddVariable) {
+        btnAddVariable.addEventListener("click", () => {
+            if (addVariableRow) {
+                if (addVariableRow.classList.contains("d-none")) {
+                    addVariableRow.classList.remove("d-none");
                 } else {
-                    addVariableRow.classList.add('d-none');
+                    addVariableRow.classList.add("d-none");
                 }
             }
         });
@@ -163,22 +178,23 @@ function insertVariableRow() {
 }
 
 function changeColorType() {
-    const inputAddHexa = document.getElementById('add_hexa');
-    const inputAddTextura = document.getElementById('add_textura');
-    const selectColorType = document.getElementById('color_type');
-    
-    if(selectColorType){
-        selectColorType.addEventListener('change', () => {
-            if(inputAddHexa.classList.contains('d-none')){
-                inputAddTextura.classList.add('d-none');
-                inputAddHexa.classList.remove('d-none');
+    const inputAddHexa = document.getElementById("add_hexa");
+    const inputAddTextura = document.getElementById("add_textura");
+    const selectColorType = document.getElementById("color_type");
+
+    if (selectColorType) {
+        selectColorType.addEventListener("change", () => {
+            if (inputAddHexa.classList.contains("d-none")) {
+                inputAddTextura.classList.add("d-none");
+                inputAddHexa.classList.remove("d-none");
             } else {
-                inputAddHexa.classList.add('d-none');
-                inputAddTextura.classList.remove('d-none');
+                inputAddHexa.classList.add("d-none");
+                inputAddTextura.classList.remove("d-none");
             }
         });
     }
 }
+toggleCheckbox();
 changeBlogView();
 jqueryMasks();
 swiperCarousel();

@@ -67,10 +67,10 @@ function asideFilterMenu() {
 
 function productAttribute() {
     const attributeName = document.querySelectorAll(
-        ".product__attribute__name"
+        ".product__attribute__name",
     );
     const productOptions = document.querySelectorAll(
-        ".product__attribute__list"
+        ".product__attribute__list",
     );
 
     attributeName.forEach((item, index) => {
@@ -83,14 +83,16 @@ function productAttribute() {
 
 function jqueryMasks() {
     $(document).ready(function () {
-        var SPMaskBehavior = function(val) {
-            return val.replace(/\D/g, '').length === 11 ? '(00) 00000-0000' : '(00) 0000-00009';
-        },
-        spOptions = {
-            onKeyPress: function(val, e, field, options) {
-                field.mask(SPMaskBehavior.apply({}, arguments), options);
-            }
-        };
+        var SPMaskBehavior = function (val) {
+                return val.replace(/\D/g, "").length === 11
+                    ? "(00) 00000-0000"
+                    : "(00) 0000-00009";
+            },
+            spOptions = {
+                onKeyPress: function (val, e, field, options) {
+                    field.mask(SPMaskBehavior.apply({}, arguments), options);
+                },
+            };
         if ($().mask) {
             $(".cep").mask("00000-000");
             $(".phone_with_ddd").mask(SPMaskBehavior, spOptions);
@@ -111,7 +113,7 @@ function toggleOrderInformation() {
     productOrderToggle.forEach((item, index) => {
         item.addEventListener("click", (e) => {
             e.preventDefault();
-            productOrder[index].classList.toggle('active');
+            productOrder[index].classList.toggle("active");
         });
     });
 }
@@ -122,9 +124,9 @@ function togglePasswordVisibility() {
     togglePassword.forEach((item) => {
         item.addEventListener("click", (e) => {
             e.preventDefault();
-    
+
             let inputPassword = document.querySelectorAll(".password");
-    
+
             inputPassword.forEach((item) => {
                 if (item.type === "password") {
                     item.type = "text";
@@ -138,9 +140,40 @@ function togglePasswordVisibility() {
 
 function benefitsCarousel() {
     var swiper = new Swiper(".benefitsSwiper", {
-        slidesPerView: 7,
+        slidesPerView: 2,
         spaceBetween: 30,
-        disabled: true,
+        disabled: false,
+        loop: true,
+        speed: 3000,
+        autoplay: {
+            delay: 0,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 3,
+                disabled: false,
+                speed: 4000,
+                autoplay: {
+                    delay: 0,
+                },
+            },
+            1280: {
+                slidesPerView: 5,
+                disabled: false,
+                speed: 5000,
+                autoplay: {
+                    delay: 0,
+                },
+            },
+            1920: {
+                slidesPerView: 7,
+                spaceBetween: 30,
+                enabled: false,
+                autoplay: {
+                    enabled: false,
+                },
+            },
+        },
     });
 }
 
@@ -162,6 +195,7 @@ function categoryCarousel() {
     var swiper = new Swiper(".categorySwiper", {
         slidesPerView: 1,
         spaceBetween: 30,
+        centerInsufficientSlides: true,
         breakpoints: {
             640: {
                 slidesPerView: 2,
@@ -217,11 +251,15 @@ function previewLoadImage() {
     const chooseFile = document.querySelectorAll(".choose-file");
     const imgPreview = document.querySelectorAll(".img-preview");
     const imgAlreadyPreview = document.querySelectorAll(".img-already-preview");
-    const imgThumbAlreadyPreview = document.querySelectorAll(".img-thumb-already-preview");
+    const imgThumbAlreadyPreview = document.querySelectorAll(
+        ".img-thumb-already-preview",
+    );
     const imgPreviewThumb = document.querySelectorAll(".choose-file-label");
     const productCarousel = document.querySelector(".add-product");
     const removeImg = imgPreviewThumb ? imgPreviewThumb.parentNode : null;
-    const removeImgThumb = imgThumbAlreadyPreview ? imgThumbAlreadyPreview.parentNode : null;
+    const removeImgThumb = imgThumbAlreadyPreview
+        ? imgThumbAlreadyPreview.parentNode
+        : null;
 
     chooseFile.forEach((file, index) => {
         file.addEventListener("change", () => {
@@ -236,10 +274,10 @@ function previewLoadImage() {
             fileReader.readAsDataURL(files);
             fileReader.addEventListener("load", function () {
                 if (removeImg) {
-                    removeImg.removeChild(imgAlreadyPreview)
+                    removeImg.removeChild(imgAlreadyPreview);
                 }
                 if (removeImgThumb) {
-                    removeImgThumb.removeChild(imgThumbAlreadyPreview)
+                    removeImgThumb.removeChild(imgThumbAlreadyPreview);
                 }
                 imgPreview[index].style.display = "block";
                 imgPreview[index].innerHTML =

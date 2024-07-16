@@ -33,7 +33,7 @@
     <table id="custom-table">
         <tr class="table-beneath-header">
             <th title="Selecionar tudo" style="width:40px">
-                <input type="checkbox" onclick="toggleCheckbox(this)" id="checknoticias">
+                <input class="input-check-all" type="checkbox" id="checknoticias">
             </th>
             <th class="text-center" style="width:200px">DATA CRIAÇÃO</th>
             <th>NOME</th>

@@ -7,18 +7,17 @@
 }
 
 @media (max-width: 992px) {
-
     /* ================REGISTER================ */
     .signup-container {
         width: 100%;
         border-radius: 0;
     }
 
-    .signup-options>div {
+    .signup-options > div {
         justify-content: center;
     }
 
-    .options-left>a {
+    .options-left > a {
         top: 8px;
         left: 30px;
     }
@@ -28,11 +27,11 @@
         border-radius: 0;
     }
 
-    .login-options>div {
+    .login-options > div {
         justify-content: center;
     }
 
-    .options-left>a {
+    .options-left > a {
         top: 8px;
         left: 30px;
     }
@@ -101,7 +100,7 @@
         padding: 15px 20px;
     }
 
-    .order-in-shipping-title>div {
+    .order-in-shipping-title > div {
         flex-direction: column;
         align-items: flex-start;
         gap: 0;
@@ -145,7 +144,6 @@
 }
 
 @media (max-width: 900px) {
-
     /* ================HEADER================ */
     .header {
         display: grid;
@@ -313,8 +311,8 @@
 
     /* ================FIRST SECTION================ */
     .carousel__banner {
-        height: calc(60vh - 225px) !important;
-        min-height: 60vw;
+        height: calc(100vh - 175px) !important;
+        min-height: calc(100vh - 175px);
     }
 
     /* ================PRODUCTS================ */
@@ -483,7 +481,6 @@
 }
 
 @media (max-width: 640px) {
-
     /* ================HEADER================ */
     .header {
         display: grid;
@@ -519,8 +516,8 @@
 
     /* ================FIRST SECTION================ */
     .carousel__banner {
-        height: 60vw !important;
-        min-height: 60vh;
+        height: calc(100vh - 118px) !important;
+        min-height: calc(100vh - 118px);
     }
 
     .carousel__wrapper {
@@ -530,6 +527,10 @@
     .swiper-button-prev,
     .swiper-button-next {
         display: none;
+    }
+
+    .pre-slider {
+        height: 120px;
     }
 
     /* ================CATEGORY================ */
@@ -569,3 +570,4 @@
         height: 55px !important;
     }
 }
+

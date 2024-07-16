@@ -316,12 +316,13 @@ input[type="number"] {
 .btn__third {
     background: #fff;
     font-weight: 700;
+    color: #9BB664;
 }
 
 .btn__third:hover,
 .btn__third:focus {
     filter: brightness(0.9);
-    color: #000;
+    color: #9BB664;
 }
 
 .btn__cta {
@@ -395,13 +396,17 @@ input[type="number"] {
     color: #fff;
     margin: 40px 0;
     font-weight: 700;
-    background: #000;
+    background: #9BB664;
 }
 
 .btn__buy:hover,
 .btn__buy:focus {
     filter: brightness(0.9);
     color: #fff;
+}
+
+.products__related {
+    margin-bottom: 80px;
 }
 
 .modal-header,

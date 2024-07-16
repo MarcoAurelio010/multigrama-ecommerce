@@ -19,6 +19,12 @@
                     </a>
                 </li>
             @endforeach
+
+            <li class="content__item">
+                <a href="{{ route('site.contact') }}">
+                    CONTATO
+                </a>
+            </li>
         </ul>
     </nav>
 
