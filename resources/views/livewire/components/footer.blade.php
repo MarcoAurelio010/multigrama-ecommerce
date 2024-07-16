@@ -9,16 +9,16 @@
 
                         <ul class="footer-list">
                             <li>
-                                <a href="{{ route('site.contact') }}">(11) 98135-9366</a>
+                                <a href="tel:(11) 98135-9366">(11) 98135-9366</a>
                             </li>
                             <li>
-                                <a href="{{ route('site.exchange') }}">(11) 4031-5525</a>
+                                <a href="tel:(11) 4031-5525">(11) 4031-5525</a>
                             </li>
                             <li>
-                                <a href="{{ route('site.exchange') }}">(11) 4031-3496</a>
+                                <a href="tel:(11) 4031-3496">(11) 4031-3496</a>
                             </li>
                             <li>
-                                <a href="{{ route('site.exchange') }}">vendas@multigrama.com.br</a>
+                                <a href="mailto:vendas@multigrama.com.br">vendas@multigrama.com.br</a>
                             </li>
                         </ul>
                     </div>
@@ -28,10 +28,10 @@
 
                         <ul class="footer-list">
                             <li>
-                                <a href="{{ route('site.contact') }}">(11) 98618-2629</a>
+                                <a href="tel:(11) 98618-2629">(11) 98618-2629</a>
                             </li>
                             <li>
-                                <a href="{{ route('site.exchange') }}">(11) 95003-8250</a>
+                                <a href="tel:(11) 95003-8250">(11) 95003-8250</a>
                             </li>
                         </ul>
                     </div>

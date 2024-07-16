@@ -223,6 +223,7 @@ class Checkout extends Component
         $this->checkHasProductCart();
 
         $response = $this->pagseguroService->getSessionToken();
+
         if ($response === 'erro') {
             return redirect()->route('site.index', ['error' => 'Enfrentamos instabilidade no sistema de pagamentos, tente novamente em alguns instantes.']);
         }

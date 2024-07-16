@@ -184,7 +184,12 @@ input[type="number"] {
     text-align: center;
     color: white;
     position: relative;
-    margin-bottom: -20px;
+    margin-bottom: -30px;
+    z-index: -1;
+}
+
+.title-alternative.above {
+    z-index: 2;
 }
 
 .title-alternative span {
@@ -303,7 +308,7 @@ input[type="number"] {
 
 .btn__primary {
     font-weight: 700;
-    background: #000;
+    background: #9BB664;
     color: #fff;
 }
 
