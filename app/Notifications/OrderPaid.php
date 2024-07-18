@@ -12,7 +12,7 @@ class OrderPaid extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    const SUBJECT = 'KFEZINHO - Pagamento aprovado';
+    const SUBJECT = 'MULTIGRAMA - Pagamento aprovado';
 
     public Pedidos $order;
 

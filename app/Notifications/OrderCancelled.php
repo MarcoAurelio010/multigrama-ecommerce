@@ -12,7 +12,7 @@ class OrderCancelled extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    const SUBJECT = 'KFEZINHO - Pedido cancelado';
+    const SUBJECT = 'MULTIGRAMA - Pedido cancelado';
 
     public Pedidos $order;
 

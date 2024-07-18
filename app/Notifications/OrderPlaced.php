@@ -14,7 +14,7 @@ class OrderPlaced extends Notification implements ShouldQueue
     use Queueable;
 
     private Model $order;
-    const SUBJECT = 'KFEZINHO - Agradecemos sua compra';
+    const SUBJECT = 'MULTIGRAMA - Agradecemos sua compra';
 
 
     /**

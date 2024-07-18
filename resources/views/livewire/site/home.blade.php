@@ -28,8 +28,6 @@
         <livewire:components.products.home.product-list :realeses="'desc'" :limit="8" :key="'list_products_realeses'" />
     </section> --}}
 
-    {{-- <section class="parallax__separator"></section> --}}
-
     <section class="products-featured separator">
         <h2 class="title-alternative">
             <div class="title-background">

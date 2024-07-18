@@ -6,7 +6,7 @@
     <div class="admin__login__content">
         <form id="adminLogin" action="{{route('login.admin')}}" method="POST">
             @csrf
-            <img src="{{asset('img/kfezinho/logo_colorido.svg')}}" class="admin__login__logo" alt="Kfezinho logo">
+            <img src="{{asset('img/multigrama/header_logo.png')}}" class="admin__login__logo" alt="Multigrama logo">
             <div class="login__input__wrapper">
                 <img class="login__input__icon" src="{{asset('img/default-assets/menu_emailsb_icn.svg')}}" alt="Email">
                 <input class="login__input" type="email" name="email" value="{{ old('email') }}" autofocus placeholder="Digite seu e-mail" required> 

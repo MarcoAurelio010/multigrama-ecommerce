@@ -415,7 +415,7 @@ input~.note-editor .note-statusbar {
 
 /* ================Aside Navbar================ */
 .admin__login {
-    background: url("../img/kfezinho/admin_login_banner.jpg") no-repeat top;
+    background: url("../img/multigrama/banner_futebol.jpg") no-repeat top;
     background-size: cover;
     width: 100vw;
     height: 100vh;
@@ -441,7 +441,7 @@ input~.note-editor .note-statusbar {
 
 .admin__login__logo {
     margin-bottom: 80px;
-    height: 170px;
+    width: 270px;
 }
 
 .login__input__wrapper {

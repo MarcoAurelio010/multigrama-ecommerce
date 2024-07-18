@@ -152,8 +152,8 @@
             <tr>
                 <td style="padding: 10px 20px;" 
 align="center" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}"
-                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Kfezinho, logo">
+                    <img src="{{ asset('img/multigrama/header_logo.png') }}"
+                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
                 </td>
             </tr>
         </table>
@@ -217,7 +217,7 @@ align="center" colspan="2">
                 <td colspan="6"
                     style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';padding-bottom:">
                     <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                        <b>Equipe Kfezinho</b>
+                        <b>Equipe Multigrama</b>
                     </p>
                 </td>
             </tr>

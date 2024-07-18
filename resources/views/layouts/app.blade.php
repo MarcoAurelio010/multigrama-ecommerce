@@ -8,7 +8,7 @@
     <!-- Meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{{ asset('img/kfezinho/favicon.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/multigrama/favicon.png') }}" type="image/x-icon">
     <title>{{ config('app.name', 'Laravel') }}</title>
     <meta name="title" content="{{ config('app.name', 'Laravel') }}">
     <meta name="description"
@@ -18,9 +18,9 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kfezinho" />
-    <meta property="og:url" content="https://kfezinho.com.br" />
-    <meta property="og:image" content="{{ asset('img/kfezinho/banner-principal.jpg') }}" />
+    <meta property="og:title" content="Multigrama" />
+    <meta property="og:url" content="https://multigrama.com.br" />
+    <meta property="og:image" content="{{ asset('img/multigrama/banner-principal.jpg') }}" />
     <meta property="og:description"
         content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes". A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.' />
     <meta name="google-site-verification" content="0aD49HGKlyehNK-DEQfErpVxf1H_pkVQFqeOSwERO2Y" />

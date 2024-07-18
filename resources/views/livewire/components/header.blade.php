@@ -4,7 +4,7 @@
     </span>
 
     <a href="{{ route('site.index') }}" class="logo">
-        <img src="{{ asset('img/multigrama/header_logo.png') }}" alt="Kfezinho, icon">
+        <img src="{{ asset('img/multigrama/header_logo.png') }}" alt="Multigrama">
     </a>
 
     <nav id="nav">

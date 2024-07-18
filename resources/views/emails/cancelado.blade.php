@@ -152,8 +152,8 @@
             style="margin-top: 40px !important;" class="email-container">
             <tr>
                 <td style="padding: 10px 20px;" align="center" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}"
-                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Kfezinho, logo">
+                    <img src="{{ asset('img/multigrama/header_logo.png') }}"
+                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
                 </td>
             </tr>
         </table>

@@ -354,6 +354,7 @@ header {
 /* ================FIRST SECTION================ */
 .hero-banner-wrapper {
     position: relative;
+    min-height: calc(80vh);
 }
 
 .benefitsSwiper {
@@ -638,21 +639,6 @@ header {
     margin-bottom: 20px;
 }
 
-/* ================PARALLAX SEPARATOR================ */
-.parallax__separator {
-    background: url("../img/kfezinho/parallax.jpg") no-repeat center top;
-    background-size: cover;
-    background-attachment: fixed;
-    width: 100%;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 60px;
-    font-family: var(--ff-title);
-    color: #fff;
-}
-
 /* ================NEWS================ */
 .news__item {
     box-shadow: 0px 6px 20px #00000029;
@@ -702,7 +688,8 @@ header {
 
 /* ================POST================ */
 .blog__section {
-    background-image: url(../img/kfezinho/acompanhamentos_img.jpg);
+    background-image: url(../img/multigrama/banner_apaixonados.jpg);
+    background-position: bottom;
 }
 
 /* ================POST================ */
@@ -2136,13 +2123,6 @@ input::-webkit-inner-spin-button {
     font-size: var(--fs-title);
     text-transform: uppercase;
     margin-bottom: 30px;
-}
-
-.exchange-background {
-    width: 100%;
-    height: inherit;
-    background: url("../img/kfezinho/acompanhamentos_img.jpg") no-repeat center;
-    background-size: cover;
 }
 
 /* ================EXCHANGE================ */

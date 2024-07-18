@@ -153,8 +153,8 @@
             <tr>
                 <td style="padding: 10px 20px;" 
 align="center" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}"
-                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Kfezinho, logo">
+                    <img src="{{ asset('img/multigrama/header_logo.png') }}"
+                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
                 </td>
             </tr>
 
@@ -185,7 +185,7 @@ align="center" colspan="2">
             <tr>
                 <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal;"
                     colspan="4">
-                    <b>Kfezinho</b><br>
+                    <b>Mutligrama</b><br>
                     Data da compra: <b>{{ Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i') }}</b><br>
                     Cód.Pedido: <b>{{ $order->id }}</b><br>
                     Sempre que entrar em contato conosco. Utilize este código para identificar seu pedido.<br>
@@ -373,7 +373,7 @@ align="center" colspan="2">
                 <td colspan="6"
                     style="padding:20px 20px 20px;text-align: center; font-size: 16px;font-family: 'Montserrat';">
                     <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                        Agradecemos a preferência! <b>Equipe Kfezinho</b>
+                        Agradecemos a preferência! <b>Equipe Multigrama</b>
                     </p>
                 </td>
             </tr>
