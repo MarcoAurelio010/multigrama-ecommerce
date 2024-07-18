@@ -234,7 +234,7 @@
                 <td colspan="6"
                     style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
                     <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                        Agradecemos mais uma vez pela preferência! <b>Equipe Kfezinho</b>
+                        Agradecemos mais uma vez pela preferência! <b>Equipe Multigrama</b>
                     </p>
                 </td>
             </tr>
