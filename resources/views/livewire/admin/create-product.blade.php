@@ -173,7 +173,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-5">
+                <div class="row mt-5 mb-5">
                     <div class="col-md-6" wire:ignore>
                         <label for="especificacoes-produto" class="d-flex flex-column especificacoes-produto-wrapper">
                             <p class="block-title mb-2">Especificações do produto</p>
