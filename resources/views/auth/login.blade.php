@@ -40,6 +40,5 @@
             </form>
         </div>
     </section>
-    <hr class="separator">
 @endsection
 

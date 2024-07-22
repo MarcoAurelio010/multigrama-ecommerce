@@ -839,6 +839,7 @@ header {
 
 .footer::before {
     content: "";
+    pointer-events: none;
     position: absolute;
     top: 0;
     left: 0;
@@ -1289,6 +1290,7 @@ input::-webkit-inner-spin-button {
     min-height: 55vh;
     justify-content: center;
     align-items: center;
+    margin-bottom: 170px;
 }
 
 .signup-container {
@@ -1429,6 +1431,7 @@ input::-webkit-inner-spin-button {
     min-height: 55vh;
     justify-content: center;
     align-items: center;
+    margin-bottom: 100px;
 }
 
 .login-container {
