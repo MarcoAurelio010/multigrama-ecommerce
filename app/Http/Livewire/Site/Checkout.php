@@ -16,7 +16,7 @@ use App\Services\ProdutoPedidoService;
 use App\Services\UserService;
 use App\Services\ViacepService;
 use Livewire\Component;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -441,6 +441,10 @@ class Checkout extends Component
                     'width' => $cart['product_combined']['produto']['largura'],
                 ]
             ];
+            // Codigo comentado para momentaneamente remover os correios
+            // até a implementacao do melhor envio
+            // pois o mesmo está travando a aplicação
+            /*
             try {
                 $response = $this->correiosService->calculateShipping($data);
                 if (
@@ -462,6 +466,7 @@ class Checkout extends Component
                 $response['value']
             ))) * $cart['quantity'];
             $shipping['deadline'] = $response['deadline'];
+        */
         }
         $this->resetErrorBag('delivery');
         return $shipping;

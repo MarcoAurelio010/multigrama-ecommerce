@@ -38,6 +38,89 @@ class PagSeguroService
         $this->productCombinedService = $productCombinedService;
     }
 
+    private function makeRequest($params)
+    {
+        $url = $this->getBaseUrl() . $params['url'];
+        $fields = $params['fields'];
+        $headers = $params['headers'];
+        $method = $params['method'];
+        $options = $params['options'] ?? [];
+
+        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
+        $curl = curl_init();
+
+        curl_setopt($curl, CURLOPT_URL, $url);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+        if($method === 'POST') {
+            curl_setopt($curl, CURLOPT_POST, true);
+        }else{
+            curl_setopt($curl, CURLOPT_POST, false);
+        }
+
+        if(isset($fields)) {
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $fields);
+        }
+
+        //Debug
+        curl_setopt($curl, CURLOPT_VERBOSE, true);
+
+        $streamVerboseHandle = fopen('php://temp', 'w+');
+        curl_setopt($curl, CURLOPT_STDERR, $streamVerboseHandle);
+
+        // Adiciona as opções passadas
+        // Sobrescreve as opções padrão se houver conflito
+        if($options) {
+            foreach ($options as $option => $value) {
+                curl_setopt($curl, $option, $value);
+            }
+        }
+
+        $retorno = curl_exec($curl);
+
+
+        /*
+            Se estiver no modo sandbox e o código de resposta for 503, tenta novamente até status 200.
+            O sandbox da pagseguro é instável e retorna 503 com frequência.
+        */
+
+        $tentativas = 10;
+        while (
+            config('pagseguro.sandbox') &&
+            curl_getinfo($curl, CURLINFO_HTTP_CODE) === 503 &&
+            $tentativas < 10
+        ) {
+            usleep(0,5 * pow(10,6)); // Espera meio segundo
+            $retorno = curl_exec($curl);
+            $tentativas++;
+        }
+
+        $numero_erro = curl_errno($curl);
+        $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        //Debug part 2
+        if ($retorno === FALSE) {
+            printf("cUrl error (#%d): %s<br>\n",
+                curl_errno($curl),
+                htmlspecialchars(curl_error($curl)));
+        }
+
+        rewind($streamVerboseHandle);
+        $verboseLog = stream_get_contents($streamVerboseHandle);
+
+        echo "cUrl verbose information:\n","<pre>", htmlspecialchars($verboseLog), "</pre>\n";
+
+        curl_close($curl);
+
+        echo $retorno;
+        return [
+            'retorno' => $retorno,
+            'numero_erro' => $numero_erro,
+            'http_code' => $http_code,
+        ];
+    }
+
     public function getSessionToken()
     {
         $time = session()->get(self::SESSION_TIME, 0);
@@ -47,29 +130,22 @@ class PagSeguroService
         $email = $this->getEmail();
         $token = $this->getToken();
 
-        $url = $this->getBaseUrl() . "sessions";
-        $fields = "email=" . $email . "&token=" . $token;
+        $request = $this->makeRequest([
+            'url' => 'sessions',
+            'fields' => "email=" . $email . "&token=" . $token,
+            'headers' => [
+                'Content-Type: application/x-www-form-urlencoded',
+            ],
+            'method' => 'POST',
+        ]);
+        $numero_erro = $request['numero_erro'];
+        $retorno = $request['retorno'];
 
-        $headers = array();
-        $headers[] = 'Content-Type: application/x-www-form-urlencoded';
-
-        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init();
-
-        curl_setopt($curl, CURLOPT_URL, $url);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $fields);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-
-        $retorno = curl_exec($curl);
-
-        if (curl_errno($curl)) {
-            Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno ERRO CURL: " . curl_error($curl));
+        if ($numero_erro !== 0 || $retorno === 'erro') {
+            Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno ERRO CURL: " . $numero_erro);
+            throw new Exception('Erro ao buscar o session id com a pagseguro');
             return 'erro';
         }
-
-        curl_close($curl);
 
         if (
             filled($retorno) &&
@@ -193,22 +269,24 @@ class PagSeguroService
 
         $url = $this->getBaseUrl() . "v2/transactions?email=" . $this->getEmail() . "&token=" . $this->getToken();
 
-        \Log::info('Calling url pagamento' . $url);
-        \Log::info($buildQuery);
+        Log::info('Calling url pagamento' . $url);
+        $request = $this->makeRequest([
+            'url' => $url,
+            'fields' => $buildQuery,
+            'headers' => [
+                'Content-Type: application/x-www-form-urlencoded; charset=UTF-8',
+            ],
+            'method' =>  count($DadosArray) > 0 ? 'POST' : 'GET',
+            'options' => [
+                CURLOPT_SSL_VERIFYPEER => false,
+            ],
+        ]);
+        $retorno = $request['retorno'];
+        $http_status = $request['http_code'];
 
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array("Content-Type: application/x-www-form-urlencoded; charset=UTF-8"));
-        curl_setopt($curl, CURLOPT_POST, true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $buildQuery);
-        curl_setopt($curl, CURLOPT_POST, count($DadosArray));
-        $retorno = curl_exec($curl);
-        $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
-
-        \Log::info('Retorno pagamento:');
-        \Log::info($retorno);
+        Log::info($buildQuery);
+        Log::info('Retorno pagamento:');
+        Log::info($retorno);
 
         if (isset($retorno) && $retorno != "Internal Server Error" && $http_status == '200') {
             $xml = simplexml_load_string($retorno);
@@ -228,20 +306,24 @@ class PagSeguroService
     {
         $email = $this->getEmail();
         $token = $this->getToken();
-
         $url = $this->getBaseUrl() . "v2/transactions/notifications/" . $code . "?email=" . $email . "&token=" . $token;
 
-        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_POST, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        $retorno = curl_exec($curl);
-        $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
+        $request = $this->makeRequest([
+            'url' => $url,
+            'fields' => null,
+            'headers' => [
+                'Content-Type: application/x-www-form-urlencoded',
+            ],
+            'method' => 'GET',
+            'options' => [
+                CURLOPT_SSL_VERIFYPEER => true,
+            ],
+        ]);
+        $retorno = $request['retorno'];
+        $http_status = $request['http_code'];
 
-        \Log::info('Retorno de consulta transacao: ' . $code);
-        \Log::info($retorno);
+        Log::info('Retorno de consulta transacao: ' . $code);
+        Log::info($retorno);
 
         if (isset($retorno) && $retorno != "Internal Server Error" && $http_status == '200') {
             $xml = simplexml_load_string($retorno);
@@ -370,13 +452,19 @@ class PagSeguroService
             $token = $this->getToken();
             $url = $this->getBaseUrl() . "v2/transactions?email=$email&token=$token&initialDate=$initialDate&finalDate=$finalDate";
 
-            $curl = curl_init($url);
-            curl_setopt($curl, CURLOPT_POST, false);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-            $response = curl_exec($curl);
-            $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
+            $response = $this->makeRequest([
+                'url' => $url,
+                'fields' => null,
+                'headers' => [
+                    'Content-Type: application/x-www-form-urlencoded',
+                ],
+                'method' => 'GET',
+                'options' => [
+                    CURLOPT_SSL_VERIFYPEER => true,
+                ],
+            ]);
+            $response = $response['retorno'];
+            $http_status = $response['http_code'];
 
             if (isset($response) && $response !== "Internal Server Error" && $http_status === 200) {
                 $xml = simplexml_load_string($response);
