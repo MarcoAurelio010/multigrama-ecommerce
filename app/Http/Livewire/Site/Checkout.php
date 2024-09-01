@@ -437,7 +437,7 @@ class Checkout extends Component
                 'height' => $cart['product_combined']['produto']['altura'],
                 'length' => $cart['product_combined']['produto']['comprimento'],
                 'weight' => $cart['product_combined']['produto']['peso'],
-                'insurance_value' =>  config('seguro.frete') ? $cart['product_combined']['produto']['preco'] : 0,
+                'insurance_value' =>  config('melhorenvio.seguro_frete_habilitado') ? $cart['product_combined']['produto']['preco'] : 0,
                 'quantity' => $cart['quantity'],
             ];
         }

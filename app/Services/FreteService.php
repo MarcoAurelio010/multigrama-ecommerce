@@ -14,41 +14,15 @@ class FreteService
 
     private function getBaseUrl()
     {
-        return 'https://sandbox.melhorenvio.com.br/';
-        /* config('melhorenvio.sandbox') ?
-            self::SANDBOX_BASE_URL :
-            self::BASE_URL; */
+        if (config('melhorenvio.sandbox')) {
+            return self::SANDBOX_BASE_URL;
+        }
+        return self::BASE_URL;
     }
 
     private function authenticate()
     {
-        return 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NTYiLCJqdGkiOiJhMWI3MzBkZjJhNGE4NWRhMjczMjIxYjM3ZDE4MDdmNDlhZmE1NTg1OWU2ODEyY2YzNjc2Mzc2ODcxMDMyNmJjMTZmNzAzNDgyNzZiNzE2NSIsImlhdCI6MTcyNTE1MTU2Ny42MTQyMDQsIm5iZiI6MTcyNTE1MTU2Ny42MTQyMDcsImV4cCI6MTc1NjY4NzU2Ny42MDA0Niwic3ViIjoiOWNkYTdlMTAtZTFmYS00ZjVlLWEyOGItMjliZmIxMDAxOTJhIiwic2NvcGVzIjpbImNhcnQtcmVhZCIsImNhcnQtd3JpdGUiLCJjb21wYW5pZXMtcmVhZCIsImNvbXBhbmllcy13cml0ZSIsImNvdXBvbnMtcmVhZCIsImNvdXBvbnMtd3JpdGUiLCJub3RpZmljYXRpb25zLXJlYWQiLCJvcmRlcnMtcmVhZCIsInByb2R1Y3RzLXJlYWQiLCJwcm9kdWN0cy1kZXN0cm95IiwicHJvZHVjdHMtd3JpdGUiLCJwdXJjaGFzZXMtcmVhZCIsInNoaXBwaW5nLWNhbGN1bGF0ZSIsInNoaXBwaW5nLWNhbmNlbCIsInNoaXBwaW5nLWNoZWNrb3V0Iiwic2hpcHBpbmctY29tcGFuaWVzIiwic2hpcHBpbmctZ2VuZXJhdGUiLCJzaGlwcGluZy1wcmV2aWV3Iiwic2hpcHBpbmctcHJpbnQiLCJzaGlwcGluZy1zaGFyZSIsInNoaXBwaW5nLXRyYWNraW5nIiwiZWNvbW1lcmNlLXNoaXBwaW5nIiwidHJhbnNhY3Rpb25zLXJlYWQiLCJ1c2Vycy1yZWFkIiwidXNlcnMtd3JpdGUiLCJ3ZWJob29rcy1yZWFkIiwid2ViaG9va3Mtd3JpdGUiLCJ3ZWJob29rcy1kZWxldGUiLCJ0ZGVhbGVyLXdlYmhvb2siXX0.lZ4v8BAiMGHqnidgjq8Ctx-svcWhIjClcbs8nN1rk6vNcTQa68iYmvqzJnXzkPeYJZZ2Jk4-PbITfz28Kz3vkIaoy1qRjjKyWxkdNivR414qgen9Jy23fM5pabh07Rsqhh8mEQxEVJamrpaqUq_90IO5T6nYr5JsZxeJuqgolRZ4GCpXnLO8xhxkKtYiw2QKx6CCcoSEOSz4j65X6mL3fkYtUy3hsLZoM_0F7Su2ofEUAH6NfFAdj3u5r9vVL9Lmjxfdtsm90eb2lW7g0HdzYDZZRQRRRL3jgyDqNRCzMzp20nZJeeE4fZIzWzCTxj-4xZ0iVVjBL5LOwgwDxnJZhC9wgMmdH_a0fCUxTTzF-cV2gDwGV4XMEOlkk-yauoy_C54kGqPTChplmHoJqrgy6ktAAmonZFfjoNpMkHXcHM3QGYbkJAt3T1yCSI9yy3p4KzIwUDtoq-OQdMKGtK1gN7N6WiEunQ3yD3Erdsekjpnm3nZV_SQJO_t5_pVjL4Ajw9awbtsVpvgGVlgkQNE7-yvcVEUNa5F81nPIlmEicOvJMUWXJJNrCjsQJE1bjkmSwBrBfVoKC7WMik4hloWaJock6kQoiEqO0oPaXO1JnSGuhy-IcbrzJ6FD0pW8pPbhwNUhOsKRC2_9xQ8pN5UueyaUsAsSgErTGDO7KhZ9pGs';
-        // return 'Bearer ' . config('melhorenvio.token');
-        /*   $body = json_encode([
-            'grant_type' => 'authorization_code',
-            'client_id' => config('melhorenvio.client_id'),
-            'client_secret' => config('melhorenvio.client_secret'),
-            'redirect_uri' => config('melhorenvio.redirect_uri'),
-            'code' => config('melhorenvio.code'),
-        ]);
-
-        $response = ExternalRequests::makeRequest([
-            'url' => $this->getBaseUrl() . '/oauth/token',
-            'method' => 'POST',
-            'headers' => [
-                'Accept' => 'application/json',
-                'Content-Type' => 'application/json',
-            ],
-            'body' => $body,
-        ]);
-
-        // {
-        //     "token_type": "Bearer",
-        //     "expires_in": 2592000,
-        //     "access_token": "eyJ0eXAiOiJKV...9FNA",
-        //     "refresh_token": "def502004257...b5ff"
-        // }
-        return $response['token_type'] . ' ' . $response['access_token']; */
+        return 'Bearer ' . config('melhorenvio.token');
     }
 
     /**
