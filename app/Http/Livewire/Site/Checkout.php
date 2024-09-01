@@ -6,7 +6,7 @@ use App\Models\Enderecos;
 use App\Models\Pagamentos;
 use App\Models\Pedidos;
 use App\Models\User;
-use App\Services\CorreiosService;
+use App\Services\FreteService;
 use App\Services\EnderecoService;
 use App\Services\PagamentoService;
 use App\Services\PagSeguroService;
@@ -55,8 +55,8 @@ class Checkout extends Component
     /** @var EnderecoService */
     protected $addressService;
 
-    /** @var CorreiosService */
-    protected $correiosService;
+    /** @var FreteService */
+    protected $freteService;
 
     /** @var ProdutoCombinadoService */
     protected $productCombinedService;
@@ -108,7 +108,7 @@ class Checkout extends Component
         parent::__construct();
         $this->zipService = app()->make(ViacepService::class);
         $this->addressService = app()->make(EnderecoService::class);
-        $this->correiosService = app()->make(CorreiosService::class);
+        $this->freteService = app()->make(FreteService::class);
         $this->productCombinedService = app()->make(ProdutoCombinadoService::class);
         $this->orderService = app()->make(PedidoService::class);
         $this->productOrderService = app()->make(ProdutoPedidoService::class);
@@ -401,75 +401,51 @@ class Checkout extends Component
     /** Gera preço e estimativa de entrega para PAC e SEDEX */
     public function generateShipping()
     {
-        $data = [
-            ['zip' => $this->deliveryAddress->cep, 'optionShipping' => CorreiosService::PAC],
-            ['zip' => $this->deliveryAddress->cep, 'optionShipping' => CorreiosService::SEDEX],
-        ];
-        foreach ($data as $value) {
-            $response = $this->consultShipping($value);
-            if (filled($response)) {
-                $this->optionShipping[$value['optionShipping']] = $response;
-            } else {
-                $this->optionShipping = [];
-                $this->shippingSelected = null;
-                $this->methodShippingSelected = null;
-            }
-        }
-    }
-
-    /**
-     * Consult shipping by correios
-     * @param array $data
-     * @return array $shipping[value,deadline] || []
-     */
-    public function consultShipping($dataCalculate)
-    {
         $this->checkHasProductCart();
-        if (!array_key_exists('zip', $dataCalculate) || blank($dataCalculate['zip'])) {
+        $zip = $this->deliveryAddress->cep;
+        return [];
+        if (blank($zip)) {
             return [];
         }
-        $session = session()->all();
-        $shipping = ['value' => 0, 'deadline' => 0];
-        foreach ($session['products'] as $cart) {
-            $data = [
-                'zip' => $dataCalculate['zip'],
-                'type' => $dataCalculate['optionShipping'],
-                'product' => [
-                    'weigth' => $cart['product_combined']['produto']['peso'],
-                    'length' => $cart['product_combined']['produto']['comprimento'],
-                    'height' => $cart['product_combined']['produto']['altura'],
-                    'width' => $cart['product_combined']['produto']['largura'],
-                ]
-            ];
-            // Codigo comentado para momentaneamente remover os correios
-            // até a implementacao do melhor envio
-            // pois o mesmo está travando a aplicação
-            /*
-            try {
-                $response = $this->correiosService->calculateShipping($data);
-                if (
-                    !isset($response['value']) ||
-                    !isset($response['deadline']) ||
-                    !is_string($response['value']) ||
-                    !str_contains($response['value'], ',')
-                ) {
-                    throw new Exception('Não foi possivel calcular o frete, tente novamente mais tarde.');
-                }
-            } catch (Exception $e) {
-                $this->addError('delivery', $e->getMessage());
-                return [];
-            }
 
-            $shipping['value'] += (floatval(str_replace(
-                ',',
-                '.',
-                $response['value']
-            ))) * $cart['quantity'];
-            $shipping['deadline'] = $response['deadline'];
-        */
+        $session = session()->all();
+
+        $produtosParaFrete = [];
+        foreach ($session['products'] as $cart) {
+            $produtosParaFrete[] = [
+                'id' => $cart['product_combined']['id'],
+                'width' => $cart['product_combined']['produto']['largura'],
+                'height' => $cart['product_combined']['produto']['altura'],
+                'length' => $cart['product_combined']['produto']['comprimento'],
+                'weight' => $cart['product_combined']['produto']['peso'],
+                'insurance_value' =>  config('seguro.frete') ? $cart['product_combined']['produto']['preco'] : 0,
+                'quantity' => $cart['quantity'],
+            ];
         }
-        $this->resetErrorBag('delivery');
-        return $shipping;
+
+        $zip = preg_replace("/[^0-9]/", "", $zip);
+        if (strlen($zip) <= 7) {
+            throw new Exception("CEP inválido para calculo.", 1);
+        }
+
+        $response = $this->freteService->calculateShipping($zip, $produtosParaFrete);
+        $this->optionShipping = $response;
+        /*
+        $response = [
+            'Correios' => [
+                [
+                    'service' => 'PAC',
+                    'value' => 20.00,
+                    'deadline' => 5,
+                ],
+                [
+                    'service' => 'SEDEX',
+                    'value' => 30.00,
+                    'deadline' => 3,
+                ],
+        ],
+       */
+
     }
 
     /** Verifica se ainda há produtos no carrinho */
@@ -589,12 +565,12 @@ class Checkout extends Component
                     'valor' => $this->shippingSelected['value'],
                 ],
             ];
-            if ($this->methodShippingSelected === CorreiosService::PAC) {
+            /* if ($this->methodShippingSelected === freteService::PAC) {
                 $data['entrega']['tipo'] = 1;
             }
-            if ($this->methodShippingSelected === CorreiosService::SEDEX) {
+            if ($this->methodShippingSelected === freteService::SEDEX) {
                 $data['entrega']['tipo'] = 2;
-            }
+            } */
 
 
             foreach ($this->products as $product) {
