@@ -54,16 +54,7 @@ class ExternalRequests
 
         $data = curl_exec($curl);
         $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        var_dump($data);
 
-        $info = curl_getinfo($curl);
-        print_r($info['request_header']);
-        print("===========");
-        print_r($body);
-
-        if ($headers['Content-Type'] === 'application/json') {
-            $data = json_decode($data);
-        }
         /* //Debug part 2
         if ($data == FALSE) {
             printf(
@@ -81,7 +72,7 @@ class ExternalRequests
         curl_close($curl);
 
         return [
-            'data' => $data,
+            'data' => json_decode($data, true),
             'http_code' => $http_code,
         ];
     }

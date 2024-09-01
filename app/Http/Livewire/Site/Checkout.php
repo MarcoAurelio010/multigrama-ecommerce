@@ -222,13 +222,13 @@ class Checkout extends Component
     {
         $this->checkHasProductCart();
 
-        $response = $this->pagseguroService->getSessionToken();
+      /*   $response = $this->pagseguroService->getSessionToken();
 
         if ($response === 'erro') {
             return redirect()->route('site.index', ['error' => 'Enfrentamos instabilidade no sistema de pagamentos, tente novamente em alguns instantes.']);
         }
         $this->sessionId = $response;
-        $this->urlPayment = $this->pagseguroService->getDirectPaymentUrl();
+        $this->urlPayment = $this->pagseguroService->getDirectPaymentUrl(); */
         $this->user = Auth::user();
         $address = $this->addressService->where('id_cliente', '=', $this->user->id);
         if (count($address) > 0) {
@@ -403,9 +403,12 @@ class Checkout extends Component
     {
         $this->checkHasProductCart();
         $zip = $this->deliveryAddress->cep;
-        return [];
         if (blank($zip)) {
             return [];
+        }
+        $zip = preg_replace("/[^0-9]/", "", $zip);
+        if (strlen($zip) <= 7) {
+            throw new Exception("CEP inválido para calculo.", 1);
         }
 
         $session = session()->all();
@@ -421,11 +424,6 @@ class Checkout extends Component
                 'insurance_value' =>  config('seguro.frete') ? $cart['product_combined']['produto']['preco'] : 0,
                 'quantity' => $cart['quantity'],
             ];
-        }
-
-        $zip = preg_replace("/[^0-9]/", "", $zip);
-        if (strlen($zip) <= 7) {
-            throw new Exception("CEP inválido para calculo.", 1);
         }
 
         $response = $this->freteService->calculateShipping($zip, $produtosParaFrete);

@@ -154,19 +154,19 @@ class FreteService
         ]
  */
         //  [company] => ['service' => [['value' => 0, 'deadline' => 0]]]
-        // $data = $response['data']
-        var_dump($response);
         $data = [];
         foreach ($response['data'] as $item) {
-            $company = $item['company']['name'];
-            $service = $item['name'];
-            $value = $item['price'];
-            $deadline = $item['delivery_time'];
+            $company = $item['company']['name'] ?? '';
+            $service = $item['name'] ?? '';
+            $value = $item['price'] ?? 0;
+            $error = $item['error'] ?? null;
+            $deadline = $item['delivery_time'] ?? 0;
 
             $data[$company] = [
                 'service' => $service,
                 'value' => $value,
                 'deadline' => $deadline,
+                'error' => $error,
             ];
         }
         return $data;
