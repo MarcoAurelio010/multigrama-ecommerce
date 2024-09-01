@@ -294,8 +294,9 @@ class Checkout extends Component
     public function calculateValueTotal()
     {
         if (filled($this->shippingSelected) && filled($this->methodShippingSelected)) {
-            $this->shippingSelected = $this->optionShipping[$this->methodShippingSelected];
+            $this->updatedMethodShippingSelected($this->methodShippingSelected);
         }
+
         if (session()->has('products')) {
             $this->products = session()->get('products');
         }
@@ -392,10 +393,25 @@ class Checkout extends Component
         }
     }
 
+
     /** Ao selecionar um método de entrega, irá preencher com o metodo(pac ou sedex) selecionado  */
-    public function updatedMethodShippingSelected($method)
+    public function updatedMethodShippingSelected($methodId)
     {
-        $this->shippingSelected = $this->optionShipping[$method];
+        /*  $data[$company] = [
+               'id' => $item['id'],
+                'company' => $company,
+                'service' => $service,
+                'value' => $value,
+                'deadline' => $deadline,
+                'error' => $error,
+            ]; */
+
+        foreach ($this->optionShipping as $company => $item) {
+            if ((string)$item['id'] === (string)$methodId) {
+                $this->shippingSelected = $item;
+                break;
+            }
+        }
     }
 
     /** Gera preço e estimativa de entrega para PAC e SEDEX */

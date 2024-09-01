@@ -271,29 +271,32 @@
                     <h1 class="text-uppercase">Entrega</h1>
                 </div>
 
+                @if (count($optionShipping) === 0)
+                <div class=" d-flex align-items-center mb-2">
+                    {{-- <i class="las la-truck mr-3"></i> --}}
+                    <p>Preencha o CEP para calcular a entrega.</p>
+                </div>
+                @endif
+                @foreach ($optionShipping as $courrier => $shipping)
                 <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                     <i class="las la-truck mr-3"></i>
-                    <h2>Correios</h2>
+                    <h2> {{ $courrier }}</h2>
                 </div>
 
                 <div class="ml d-flex flex-column">
                     @error('methodShippingSelected')
                         <span class="error p-2" style="color: red">{{ $message }}</span>
                     @enderror
-                    @if (count($optionShipping) === 0)
-                        <p>Preencha o CEP para calcular a entrega.</p>
-                    @endif
-                    @foreach ($optionShipping as $method => $shipping)
-                        <label for="shipping" class="mb-3">
-                            <input type="radio" name="shipping" id="{{ $method }}" value="{{ $method }}"
-                                wire:model="methodShippingSelected" class="mr-1">
-                            {{ config("translate.order.shipping.$method") }} - Em média
-                            {{ $shipping['deadline'] }}
-                            dia(s) ({{ formatPrice($shipping['value']) }})
-                        </label>
+                    <label for="shipping" class="mb-3">
+                        <input
+                            type="radio" name="shipping" id="{{ $shipping['id'] }}" value="{{ $shipping['id'] }}"
+                            wire:model="methodShippingSelected" class="mr-1">
+                        {{ $shipping['service'] }} - Em média
+                        {{ $shipping['deadline'] }}
+                        dia(s) ({{ formatPrice($shipping['value']) }})
+                    </label>
+                    </div>
                     @endforeach
-                </div>
-
                 <hr>
 
                 <form action="" id="formPayment">

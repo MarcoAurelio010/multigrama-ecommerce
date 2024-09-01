@@ -163,6 +163,8 @@ class FreteService
             $deadline = $item['delivery_time'] ?? 0;
 
             $data[$company] = [
+                'id' => $item['id'],
+                'company' => $company,
                 'service' => $service,
                 'value' => $value,
                 'deadline' => $deadline,
