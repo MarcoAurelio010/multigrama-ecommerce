@@ -226,13 +226,6 @@ class Checkout extends Component
     {
         $this->checkHasProductCart();
 
-        /*   $response = $this->pagseguroService->getSessionToken();
-
-        if ($response === 'erro') {
-            return redirect()->route('site.index', ['error' => 'Enfrentamos instabilidade no sistema de pagamentos, tente novamente em alguns instantes.']);
-        }
-        $this->sessionId = $response;
-        $this->urlPayment = $this->pagseguroService->getDirectPaymentUrl(); */
         $this->pagseguroPublicKey = config('pagseguro.public_key');
         $this->user = Auth::user();
         $address = $this->addressService->where('id_cliente', '=', $this->user->id);
@@ -402,19 +395,20 @@ class Checkout extends Component
     /** Ao selecionar um método de entrega, irá preencher com o metodo(pac ou sedex) selecionado  */
     public function updatedMethodShippingSelected($methodId)
     {
-        /*  $data[$company] = [
+        /*  $data[$company][] = [
                'id' => $item['id'],
                 'company' => $company,
                 'service' => $service,
                 'value' => $value,
                 'deadline' => $deadline,
-                'error' => $error,
             ]; */
 
-        foreach ($this->optionShipping as $company => $item) {
-            if ((string)$item['id'] === (string)$methodId) {
-                $this->shippingSelected = $item;
-                break;
+        foreach ($this->optionShipping as $company => $service) {
+            foreach ($service as $item) {
+                if ((string)$item['id'] === (string)$methodId) {
+                    $this->shippingSelected = $item;
+                    break;
+                }
             }
         }
     }

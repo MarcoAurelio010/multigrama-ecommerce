@@ -40,144 +40,10 @@ class PagSeguroService
         $this->productCombinedService = $productCombinedService;
     }
 
-    private function makeRequestTest($params)
-    {
-        $url = $this->getBaseUrl() . $params['url'];
-        $fields = $params['fields'];
-        $headers = $params['headers'];
-        $method = $params['method'];
-        $options = $params['options'] ?? [];
-
-        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init();
-
-        curl_setopt($curl, CURLOPT_URL, $url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-        if($method === 'POST') {
-            curl_setopt($curl, CURLOPT_POST, true);
-        }else{
-            curl_setopt($curl, CURLOPT_POST, false);
-        }
-
-        if(isset($fields)) {
-            curl_setopt($curl, CURLOPT_POSTFIELDS, $fields);
-        }
-
-        //Debug
-        curl_setopt($curl, CURLOPT_VERBOSE, true);
-
-        $streamVerboseHandle = fopen('php://temp', 'w+');
-        curl_setopt($curl, CURLOPT_STDERR, $streamVerboseHandle);
-
-        // Adiciona as opções passadas
-        // Sobrescreve as opções padrão se houver conflito
-        if($options) {
-            foreach ($options as $option => $value) {
-                curl_setopt($curl, $option, $value);
-            }
-        }
-
-        $retorno = curl_exec($curl);
-
-
-        /*
-            Se estiver no modo sandbox e o código de resposta for 503, tenta novamente até status 200.
-            O sandbox da pagseguro é instável e retorna 503 com frequência.
-        */
-
-        $tentativas = 10;
-        while (
-            config('pagseguro.sandbox') &&
-            curl_getinfo($curl, CURLINFO_HTTP_CODE) === 503 &&
-            $tentativas < 10
-        ) {
-            usleep(0,5 * pow(10,6)); // Espera meio segundo
-            $retorno = curl_exec($curl);
-            $tentativas++;
-        }
-
-        $numero_erro = curl_errno($curl);
-        $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-        //Debug part 2
-        if ($retorno === FALSE) {
-            printf("cUrl error (#%d): %s<br>\n",
-                curl_errno($curl),
-                htmlspecialchars(curl_error($curl)));
-        }
-
-        rewind($streamVerboseHandle);
-        $verboseLog = stream_get_contents($streamVerboseHandle);
-
-        echo "cUrl verbose information:\n","<pre>", htmlspecialchars($verboseLog), "</pre>\n";
-
-        curl_close($curl);
-
-        echo $retorno;
-        return [
-            'retorno' => $retorno,
-            'numero_erro' => $numero_erro,
-            'http_code' => $http_code,
-        ];
-    }
-
     public function getSessionToken()
     {
         return config('pagseguro.token');
-     /*    $time = session()->get(self::SESSION_TIME, 0);
-        if (session()->has(self::SESSION_ID) && time() < $time) {
-            return session()->get(self::SESSION_ID);
-        }
-        $email = $this->getEmail();
-        $token = $this->getToken();
-
-        $request = $this->makeRequestTest([
-            'url' => 'sessions',
-            'fields' => "email=" . $email . "&token=" . $token,
-            'headers' => [
-                'Content-Type: application/x-www-form-urlencoded',
-            ],
-            'method' => 'POST',
-        ]);
-        $numero_erro = $request['numero_erro'];
-        $retorno = $request['retorno'];
-
-        if ($numero_erro !== 0 || $retorno === 'erro') {
-            Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno ERRO CURL: " . $numero_erro);
-            throw new Exception('Erro ao buscar o session id com a pagseguro');
-            return 'erro';
-        }
-
-        if (
-            filled($retorno) &&
-            $retorno != 'Unauthorized'
-        ) {
-            $data = $this->xml_to_array($retorno);
-            if (isset($data['id'])) {
-                session()->put(self::SESSION_ID, $data['id']);
-                session()->put(self::SESSION_TIME, time() + 60 * 30);
-                return $data['id'];
-            }
-        }
-        Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno");
-
-        return 'erro'; */
     }
-
-    /*
-    // TODO delete this:
-    public function xml_to_array($xmlContent, $out = array())
-    {
-        if (substr($xmlContent, 0, 1) == '{') {
-            return json_decode($xmlContent, true);
-        }
-        $xmlObject = is_object($xmlContent) ? $xmlContent : simplexml_load_string($xmlContent);
-        foreach ((array) $xmlObject as $index => $node)
-            $out[$index] = (is_object($node) || is_array($node)) ? $this->xml_to_array($node) : $node;
-        return $out;
-    } */
 
     private function criarPaymentMethodBody($data)
     {
@@ -530,7 +396,7 @@ class PagSeguroService
     // consulta notificacao de atualizacao de transacao
     public function getTransacaoInfo($code)
     {
-        $email = $this->getEmail();
+        /*  $email = $this->getEmail();
         $token = $this->getToken();
         $url = $this->getBaseUrl() . "v2/transactions/notifications/" . $code . "?email=" . $email . "&token=" . $token;
 
@@ -558,16 +424,8 @@ class PagSeguroService
             return $this->updatePayment($pagseguroPayment);
         } else {
             return 'error';
-        }
+        } */
     }
-
-   /*  public function getDirectPaymentUrl()
-    {
-        if (config('pagseguro.sandbox')) {
-            return self::SANDBOX_JS_URL;
-        }
-        return self::JS_URL;
-    } */
 
     private function getEmail()
     {

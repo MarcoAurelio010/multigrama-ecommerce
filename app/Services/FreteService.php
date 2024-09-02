@@ -136,14 +136,16 @@ class FreteService
             $error = $item['error'] ?? null;
             $deadline = $item['delivery_time'] ?? 0;
 
-            $data[$company] = [
-                'id' => $item['id'],
-                'company' => $company,
-                'service' => $service,
-                'value' => $value,
-                'deadline' => $deadline,
-                'error' => $error,
-            ];
+            if (empty($error)) {
+                $data[$company][] = [
+                    'id' => $item['id'],
+                    'company' => $company,
+                    'service' => $service,
+                    'value' => $value,
+                    'deadline' => $deadline,
+                ];
+            }
+
         }
         return $data;
     }

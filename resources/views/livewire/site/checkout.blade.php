@@ -266,55 +266,57 @@
             </div>
 
             <div class="col-lg-4 checkout-middle-column">
-                <div class="checkout-step d-flex align-items-center mb-5">
+                <div class="checkout-step d-flex align-items-center">
                     <span class="mr-3">2</span>
                     <h1 class="text-uppercase">Entrega</h1>
                 </div>
 
                 @if (count($optionShipping) === 0)
                 <div class=" d-flex align-items-center mb-2">
-                    {{-- <i class="las la-truck mr-3"></i> --}}
                     <p>Preencha o CEP para calcular a entrega.</p>
                 </div>
                 @endif
-                @foreach ($optionShipping as $courrier => $shipping)
+                @error('methodShippingSelected')
+                    <span class="error p-2" style="color: red">{{ $message }}</span>
+                @enderror
+                <div class="mb-5"></div>
+                @foreach ($optionShipping as $courrier => $services)
                 <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                     <i class="las la-truck mr-3"></i>
                     <h2> {{ $courrier }}</h2>
                 </div>
-
-                <div class="ml d-flex flex-column">
-                    @error('methodShippingSelected')
-                        <span class="error p-2" style="color: red">{{ $message }}</span>
-                    @enderror
-                    <label for="shipping" class="mb-3">
-                        <input
-                            type="radio" name="shipping" id="{{ $shipping['id'] }}" value="{{ $shipping['id'] }}"
-                            wire:model="methodShippingSelected" class="mr-1">
-                        {{ $shipping['service'] }} - Em média
-                        {{ $shipping['deadline'] }}
-                        dia(s) ({{ formatPrice($shipping['value']) }})
-                    </label>
-                    </div>
+                    @foreach ($services as $shipping)
+                        <div class="ml d-flex flex-column">
+                            <label for="shipping" class="mb-3">
+                                <input
+                                    type="radio" name="shipping" id="{{ $shipping['id'] }}" value="{{ $shipping['id'] }}"
+                                    wire:model="methodShippingSelected" class="mr-1">
+                                {{ $shipping['service'] }} - Em média
+                                {{ $shipping['deadline'] }}
+                                dia(s) ({{ formatPrice($shipping['value']) }})
+                            </label>
+                            </div>
                     @endforeach
+                @endforeach
                 <hr>
 
                 <form action="" id="formPayment">
                     <input type="hidden" name="hashPayment" id="hashPayment" wire:model="hashPayment">
                     <input type="hidden" name="tokenCreditCard" id="tokenCreditCard" wire:model="tokenCreditCard">
-                    <div class="checkout-step d-flex align-items-center mt-5 mb-5">
+                    <div class="checkout-step d-flex align-items-center mt-5">
                         <span class="mr-3">3</span>
                         <h1 class="text-uppercase">Pagamento</h1>
                     </div>
+                    @error('methodPayment')
+                        <span class="error p-2" style="color: red;">{{ $message }}</span>
+                    @enderror
+                    <div class="mb-5"></div>
                     <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                         <i class="las la-coins mr-3"></i>
                         <h2>Forma de pagamento</h2>
                     </div>
 
                     {{-- <div class="ml">
-                        @error('methodPayment')
-                            <span class="error p-2" style="color: red;">{{ $message }}</span>
-                        @enderror
                         <label for="pagamentoCartaoDebito" class="mb-3 d-flex align-items-center">
                             <i class="las la-credit-card mr-2"></i>
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggle mr-1"
