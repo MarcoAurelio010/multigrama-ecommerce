@@ -36,7 +36,7 @@ class PedidosObserver
      */
     public function updated(Pedidos $pedido)
     {
-        $changes = $pedido->getChanges();
+       /*  $changes = $pedido->getChanges();
         if(array_key_exists('status',$changes)){
             if ($pedido->status == Pedidos::STATUS_ORDER_SENT) {
                 Notification::send($pedido->cliente, new OrderSent($pedido));
@@ -47,6 +47,6 @@ class PedidosObserver
             if ($pedido->status == Pedidos::STATUS_PAID_ORDER) {
                 Notification::send($pedido->cliente, new OrderPaid($pedido));
             }
-        }
+        } */
     }
 }

@@ -40,6 +40,30 @@ class PagSeguroService
         $this->productCombinedService = $productCombinedService;
     }
 
+    private function getEmail()
+    {
+        return config('pagseguro.email');
+    }
+
+    private function getToken()
+    {
+        return config('pagseguro.token');
+    }
+
+    private function getBaseUrl()
+    {
+        if (config('pagseguro.sandbox')) {
+            return self::SANDBOX_BASE_URL;
+        }
+        return self::BASE_URL;
+    }
+
+    public function checkPaymentHasError($status)
+    {
+        return $status !== "20000";
+    }
+
+
     public function getSessionToken()
     {
         return config('pagseguro.token');
@@ -427,30 +451,12 @@ class PagSeguroService
         } */
     }
 
-    private function getEmail()
-    {
-        return config('pagseguro.email');
-    }
-
-    private function getToken()
-    {
-        return config('pagseguro.token');
-    }
-
-    private function getBaseUrl()
-    {
-        if (config('pagseguro.sandbox')) {
-            return self::SANDBOX_BASE_URL;
-        }
-        return self::BASE_URL;
-    }
-
     /**
      * Updating payments.
      * @param array $pagseguroPayments
      * @return string $error/$success
      */
-    public function updatePayment(array $pagseguroPayments)
+    public function updatePaymentOld(array $pagseguroPayments)
     {
         try {
             if (isset($pagseguroPayments['transactions'])) {
@@ -479,6 +485,7 @@ class PagSeguroService
                     Log::error('Pagamento não encontrado para atualização, pagamento pagseguro:', $paymentPS);
                     continue;
                 }
+                //UPDATE PAYMENT STATUS
                 if ($lastEvent > $payment['data_ultimo_evento'] && $paymentPS['status'] !== $payment['status']) {
                     $data = [
                         'data_ultimo_evento' => $lastEvent,
@@ -529,7 +536,7 @@ class PagSeguroService
      */
     public function getPaymentsPagSeguro($lastHours = 1)
     {
-        try {
+        /*  try {
             $initialDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->subHours($lastHours)->isoFormat('YYYY-MM-DDTHH:mm');
             $finalDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->isoFormat('YYYY-MM-DDTHH:mm');
             $email = $this->getEmail();
@@ -561,6 +568,40 @@ class PagSeguroService
         } catch (Exception $e) {
             Log::error($e->getMessage());
             return 'error';
-        }
+        } */
     }
+
+    public function cancelarPedido($idPedido)
+    {
+        $queryBuilder = $this->productOrderService->with('produto_combinado', true);
+        $productOrder = $this->productOrderService->where('id_pedido', '=', $idPedido, false, $queryBuilder);
+        $service = $this->productCombinedService;
+        $productOrder->map(function ($item, $key) use ($service) {
+            $quantity = $item->quantidade + $item->produto_combinado->qtd_estoque;
+            $data = ['qtd_estoque' => $quantity];
+            $productCombined = $item->produto_combinado;
+            $service->update($productCombined, $data);
+        });
+        $data = ['status' => Pedidos::STATUS_CANCELED];
+        $order = $this->orderService->update($idPedido, $data);
+    }
+
+    public function setPedidoStatusPago($orderId, $lastEvent)
+    {
+        $order = $this->orderService->find($orderId);
+        if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
+            return;
+        }
+        $data = ['pago_em' => $lastEvent, 'status' => Pedidos::STATUS_PAID_ORDER];
+        $order = $this->orderService->update($orderId, $data);
+    }
+
+    /* public function updatePaymentStatus($idPagamento, $status, $lastEvent)
+    {
+        $data = [
+            'data_ultimo_evento' => $lastEvent,
+            'status' => $status,
+        ];
+        $payment = $this->paymentService->update($idPagamento, $data);
+    } */
 }

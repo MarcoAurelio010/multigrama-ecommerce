@@ -44,7 +44,7 @@ class GetAndUpdatePaymentsPagSeguro extends Command
         $service = app()->make(PagSeguroService::class);
         $paymentsPS = $service->getPaymentsPagSeguro($lastHours);
         if ($paymentsPS !== 'error') {
-            $response = $service->updatePayment($paymentsPS);
+            $response = $service->updatePaymentOld($paymentsPS);
             if ($response === 'success') {
                 return 1;
             }
