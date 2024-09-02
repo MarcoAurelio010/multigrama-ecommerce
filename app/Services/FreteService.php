@@ -69,8 +69,8 @@ class FreteService
             'url' => $this->getBaseUrl() . 'api/v2/me/shipment/calculate',
             'method' => 'POST',
             'headers' => [
-                'Authorization' => $token,
-                'Content-Type' => 'application/json',
+                'Authorization: ' . $token,
+                'Content-Type: application/json',
             ],
             'body' => $body,
         ]);

@@ -103,6 +103,10 @@ class Checkout extends Component
     public $installmentSelected = null;
     public $installmentAmount = null;
 
+    public $pagseguroPublicKey = '';
+    public $METHOD_CREDIT_CARD = Pagamentos::METHOD_CREDIT_CARD;
+    public $METHOD_BOLETO = Pagamentos::METHOD_BANK_SLIP;
+
     public function __construct()
     {
         parent::__construct();
@@ -196,7 +200,7 @@ class Checkout extends Component
             'methodPayment' => 'required',
 
             // Credit card rules
-            'brandCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            // 'brandCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'numberCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'nameCard' => [
                 Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
@@ -210,8 +214,8 @@ class Checkout extends Component
             'expirationYearCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'cvv' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'tokenCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
-            'installmentSelected' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
-            'installmentAmount' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            // 'installmentSelected' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            // 'installmentAmount' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
 
             // Debit online rules
             'bankEft' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_ONLINE_DEBIT),
@@ -222,13 +226,14 @@ class Checkout extends Component
     {
         $this->checkHasProductCart();
 
-      /*   $response = $this->pagseguroService->getSessionToken();
+        /*   $response = $this->pagseguroService->getSessionToken();
 
         if ($response === 'erro') {
             return redirect()->route('site.index', ['error' => 'Enfrentamos instabilidade no sistema de pagamentos, tente novamente em alguns instantes.']);
         }
         $this->sessionId = $response;
         $this->urlPayment = $this->pagseguroService->getDirectPaymentUrl(); */
+        $this->pagseguroPublicKey = config('pagseguro.public_key');
         $this->user = Auth::user();
         $address = $this->addressService->where('id_cliente', '=', $this->user->id);
         if (count($address) > 0) {
@@ -257,11 +262,11 @@ class Checkout extends Component
     /** Quando atualiza as opções de parcelamento, preenche a variavel */
     public function changeInstallments($value)
     {
-        if ($this->brandCreditCard) {
+        /* if ($this->brandCreditCard) {
             $this->optionsInstallments = $value[$this->brandCreditCard];
             $this->installmentAmount = null;
             $this->installmentSelected = null;
-        }
+        } */
     }
 
     /** Quando é atualizado a parcela escolhida ele preenche o valor por parcela */
@@ -282,13 +287,13 @@ class Checkout extends Component
     }
 
     /** Após atualizar bandeira ele envia o evento para atualizar o parcelamento */
-    public function updatingBrandCreditCard($value)
+    /* public function updatingBrandCreditCard($value)
     {
         if ($this->brandCreditCard !== $value) {
             $this->brandCreditCard = $value;
             $this->dispatchBrowserEvent('calculateInstallments', $value);
         }
-    }
+    } */
 
     /** Calcula o valor total da compra */
     public function calculateValueTotal()
@@ -517,7 +522,6 @@ class Checkout extends Component
                 'endereco_cobranca_id' => $billingAddress->id,
                 'pago_em' => null,
             ];
-
             $order = $this->orderService->create($dataOrder);
 
             // Criando pagamento
@@ -550,7 +554,7 @@ class Checkout extends Component
                 'hashCartao' => $this->hashPayment,
                 'email' => $this->user->email,
                 'method' => $this->methodPayment,
-                'parcelas' => $this->installmentSelected,
+                'parcelas' => 1,//$this->installmentSelected,
                 'amountInstallments' => $this->installmentAmount,
                 // mesmo valor passado no getInstalmentsPagSeguro() var: maxInstallmentNoInterest.
                 'qtdsemjuros' => config('pagseguro.min_installments_without_tax'),
@@ -577,14 +581,9 @@ class Checkout extends Component
                     'estado' => $deliveryAddress->estado,
                     'pais' => 'Brasil',
                     'valor' => $this->shippingSelected['value'],
+                    'tipo' => $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
                 ],
             ];
-            /* if ($this->methodShippingSelected === freteService::PAC) {
-                $data['entrega']['tipo'] = 1;
-            }
-            if ($this->methodShippingSelected === freteService::SEDEX) {
-                $data['entrega']['tipo'] = 2;
-            } */
 
 
             foreach ($this->products as $product) {
@@ -596,15 +595,13 @@ class Checkout extends Component
                 ];
             }
 
-            $responsePag = $this->pagseguroService->pagamentoSimples($data);
-            if (
-                $responsePag['error'] ||
-                !array_key_exists('status', $responsePag['response']) ||
-                !array_key_exists('code', $responsePag['response'])
-            ) {
-                throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));
+            $responsePag = [];
+            try {
+                $responsePag = $this->pagseguroService->pagamentoSimples($data);
+            } catch (\Throwable $th) {
+                // throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));
+                throw $th;
             }
-
 
             $allProductsCheckout = $this->productCombinedService->whereIds(array_keys($this->products));
             foreach ($this->products as $product) {
@@ -624,18 +621,44 @@ class Checkout extends Component
                 $this->productOrderService->create($dataProductOrders);
             }
 
+            //TODO check response aqui
+            if ($responsePag['charges'][0]['payment_response']['message'] !== 'SUCESSO') {
+                $codigo = $responsePag['charges'][0]['payment_response']['code'];
+                throw new Exception('Ocorreu um erro ao finalizar o pagamento, código: ' . $codigo . ' mensagem: ' . $responsePag['charges'][0]['payment_response']['message']);
+            }
+
+            $status = null;
+            switch ($responsePag['charges'][0]['payment_response']['message']) {
+                case 'SUCESSO':
+                    $status = Pagamentos::STATUS_PAID[1];
+                    break;
+                case 'PENDENTE':
+                    $status = Pagamentos::STATUS_PENDING[0];
+                    break;
+                case 'CANCELADO':
+                    $status = Pagamentos::STATUS_CANCELED[1];
+                    break;
+                default:
+                    $status = null;
+                    break;
+            }
+
+            $links = $responsePag['charges'][0]['links'];
+            // Tem o link self, apontando para informacoes de "charge" e o link de cancelar pagamento
+            // Queremos apenas o link self
+            $linkPagamento = $links[0]['rel'] === 'SELF' ? $links[0]['href'] : null;
             $dataUpdatePayment = [
-                'status' => $responsePag['response']['status'],
-                'link_pagamento' => array_key_exists('paymentLink', $responsePag['response']) ? $responsePag['response']['paymentLink'] : null,
-                'id_transacao' => $responsePag['response']['code'],
+                'status' => $status,
+                'link_pagamento' => $linkPagamento,
+                'id_transacao' => $responsePag['charges'][0]['id'],
             ];
             $payment = $this->paymentService->update($payment, $dataUpdatePayment);
 
-            session()->forget(PagSeguroService::SESSION_ID);
             DB::commit();
 
             return redirect()->route('finish', ['id' => $payment->id, 'updateCart' => true]);
         } catch (Exception $e) {
+            throw $e;
             DB::rollBack();
             Log::error("Ocorreu um erro ao finalizar o processo de pagamento, erro: " . $e->getMessage());
             return redirect()->route('site.index', ['error' => 'Ocorreu um erro ao finalizar o seu pagamento, por favor tente novamente ou contacte o suporte.']);

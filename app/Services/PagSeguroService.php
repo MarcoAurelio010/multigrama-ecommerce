@@ -2,21 +2,23 @@
 
 namespace App\Services;
 
+use App\Helpers\ExternalRequests;
 use App\Models\Pagamentos;
 use App\Models\Pedidos;
 use Carbon\Carbon;
+use DateTime;
 use DateTimeZone;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
 class PagSeguroService
 {
-    const BASE_URL          = 'https://ws.pagseguro.uol.com.br/';
-    const SANDBOX_BASE_URL  = 'https://ws.sandbox.pagseguro.uol.com.br/';
-    const JS_URL            = 'https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js';
-    const SANDBOX_JS_URL    = 'https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js';
-    const SESSION_ID        = 'sessionIdPagseguro';
-    const SESSION_TIME      = 'sessionTimePagseguro';
+    const BASE_URL          = 'https://api.pagseguro.com/';
+    const SANDBOX_BASE_URL  = 'https://sandbox.api.pagseguro.com/';
+
+    #Payment methods
+    const CREDIT_CARD = 'CREDIT_CARD';
+    const BOLETO = 'BOLETO';
 
     /** @var PedidoService */
     public $orderService;
@@ -38,7 +40,7 @@ class PagSeguroService
         $this->productCombinedService = $productCombinedService;
     }
 
-    private function makeRequest($params)
+    private function makeRequestTest($params)
     {
         $url = $this->getBaseUrl() . $params['url'];
         $fields = $params['fields'];
@@ -123,14 +125,15 @@ class PagSeguroService
 
     public function getSessionToken()
     {
-        $time = session()->get(self::SESSION_TIME, 0);
+        return config('pagseguro.token');
+     /*    $time = session()->get(self::SESSION_TIME, 0);
         if (session()->has(self::SESSION_ID) && time() < $time) {
             return session()->get(self::SESSION_ID);
         }
         $email = $this->getEmail();
         $token = $this->getToken();
 
-        $request = $this->makeRequest([
+        $request = $this->makeRequestTest([
             'url' => 'sessions',
             'fields' => "email=" . $email . "&token=" . $token,
             'headers' => [
@@ -160,9 +163,11 @@ class PagSeguroService
         }
         Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno");
 
-        return 'erro';
+        return 'erro'; */
     }
 
+    /*
+    // TODO delete this:
     public function xml_to_array($xmlContent, $out = array())
     {
         if (substr($xmlContent, 0, 1) == '{') {
@@ -172,7 +177,182 @@ class PagSeguroService
         foreach ((array) $xmlObject as $index => $node)
             $out[$index] = (is_object($node) || is_array($node)) ? $this->xml_to_array($node) : $node;
         return $out;
+    } */
+
+    private function criarPaymentMethodBody($data)
+    {
+        switch ($data['method']) {
+            case Pagamentos::METHOD_CREDIT_CARD:
+                /*
+            {
+                type: 'CREDIT_CARD',
+                installments: int, //Quantidade de parcelas
+                //Transacao apenas pré-autorizada ou cobrada imediatamente:
+                // false para pré-autorização
+                // true para cobrança imediata
+                capture: boolean (true ?),
+                soft_descriptor: string, //Descrição que aparecerá na fatura do cartão
+                card: {
+                    id?: string, // Identificador PagBank do Cartão de Crédito salvo (Cartão Tokenizado pelo PagBank).
+                    encrypted?: string, // Criptograma do cartão criptografado.
+                    number?: string, // Número do cartão de crédito.
+                    network_token ?: string //Número do token de bandeira
+                    exp_month: int //Mês de expiração do cartão de crédito.
+                    exp_year: int //Ano de expiração do cartão de crédito.
+                    security_code ?: string //Código de segurança do cartão de crédito.
+                    store ?: boolean //Indica se o cartão deve ser salvo np pagseguro para futuras transações.
+                    holder?: {
+                        name?: string //Nome do titular do cartão de crédito.
+                        tax_id?: string //CPF do titular do cartão de crédito.
+                    }
+                    },
+                }
+            */
+                return [
+                    'type' => $this::CREDIT_CARD,
+                    'installments' => $data['parcelas'],
+                    'capture' => true, //Cobrança imediata
+                    'soft_descriptor' => config('pagseguro.nome_estabelecimento'),
+                    'card' => [
+                        'encrypted' => $data['tokenCartao'],
+                        'store' => false,
+                        // 'number' => $data['numeroCartao'],
+                        // 'security_code' => $data['codigoSeguranca'],
+                        // 'exp_month' => $data['mesVencimento'],
+                        // 'exp_year' => $data['anoVencimento'],
+                        // 'holder' => [
+                        //     'name' => $data['nomeCartao'],
+                        //     // 'tax_id' => $data['cpf'],
+                        // ],
+                    ],
+                ];
+            case Pagamentos::METHOD_BANK_SLIP:
+                /*
+            // payment_method: Boleto
+            {
+                type: 'BOLETO',
+                boleto: {
+                    due_date: string //Data de vencimento do boleto no formato yyyy-MM-dd
+                }
+                holder: {
+                    name: string,
+                    tax_id: string // CPF ou CNPJ
+                    email: string
+                    address: {
+                        street: string
+                        number: string
+                        locality: string //Bairro
+                        city: string
+                        region: string //Estado
+                        region_code: string //Sigla do estado ISO-3166-2
+                        country: string //País ISO-3166-1 alpha-3
+                        postal_code: string //CEP
+                    }
+                }
+            }
+        */
+                return [
+                    'type' => $this::BOLETO,
+                    'boleto' => [
+                        'due_date' => (new DateTime('tomorrow'))->format('Y-m-d'),
+                    ],
+                    'holder' => [
+                        'name' => $data['nome'],
+                        'tax_id' => $data['cpf'],
+                        'email' => $data['email'],
+                        'address' => [
+                            'street' => $data['cobranca']['endereco'],
+                            'number' => $data['cobranca']['numero'],
+                            'locality' => $data['cobranca']['bairro'],
+                            'city' => $data['cidade'],
+                            'region' => $data['cobranca']['estado'],
+                            'region_code' => $data['cobranca']['estado'], //TODO fix this code
+                            'country' => 'BRA', //TODO fix this code
+                            'postal_code' => $data['cobranca']['cep'],
+                        ],
+                    ],
+                ];
+            default:
+                return null;
+        }
     }
+
+    //TODO document this:
+    private function criarBodyPedido($data)
+    {
+        // https://developer.pagbank.com.br/reference/criar-pedido
+
+        $cpf = preg_replace('/[^0-9]/', '', $data['cpf']);
+        $data['cpf'] = $cpf;
+
+        $cleadedPhone = preg_replace('/[^0-9]/', '', $data['telefone']);
+        $phoneAreaCode = substr($cleadedPhone, 0, 2);
+        $phoneNumber = substr($cleadedPhone, 2);
+
+        $customer = [
+            'name' => $data['nome'],
+            'email' => $data['email'],
+            'tax_id' => $data['cpf'],
+            'phones' => [
+                [
+                    'type' => 'MOBILE',
+                    'country' => 55,
+                    'area' => $phoneAreaCode,
+                    'number' => $phoneNumber,
+                ]
+            ],
+        ];
+
+        $items = [];
+        foreach ($data['itens'] as $item) {
+            $items[] = [
+                'name' => $item['description'],
+                'quantity' => $item['quantity'],
+                'unit_amount' => number_format($item['amount'] * 100, 0, '.', ''),
+            ];
+        }
+        if ($data['entrega']['valor']) {
+            $items[] = [
+                'name' => 'Frete ' . $data['entrega']['tipo'],
+                'quantity' => 1,
+                'unit_amount' => number_format($data['entrega']['valor'] * 100, 0, '.', ''),
+            ];
+        }
+
+        $charges = [
+            'amount' => [
+                'value' => number_format($data['amount'] * 100, 0, '.', ''),
+                'currency' => 'BRL',
+            ],
+            'payment_method' => $this->criarPaymentMethodBody($data),
+        ];
+
+        $shipping = [
+            'address' => [
+                'street' => $data['entrega']['endereco'],
+                'number' => $data['entrega']['numero'],
+                'locality' => $data['entrega']['bairro'],
+                'city' => $data['entrega']['cidade'],
+                'region_code' => $data['entrega']['estado'],
+                'country' => 'BRA',
+                'postal_code' => $data['entrega']['cep'],
+            ]
+        ];
+        if ($data['entrega']['complemento']) {
+            $shipping['address']['complement'] = $data['entrega']['complemento'];
+        }
+
+        $body = [
+            // 'reference_id' => $data['reference_id'],
+            'customer' => $customer,
+            'items' => $items,
+            'charges' => [$charges],
+            'shipping' => $shipping,
+        ];
+
+        return $body;
+    }
+
 
     /**
      *
@@ -190,6 +370,52 @@ class PagSeguroService
      *
      */
     public function pagamentoSimples($data)
+    {
+        $body = $this->criarBodyPedido($data);
+
+        $response = ExternalRequests::makeRequest([
+            'url' => $this->getBaseUrl() . 'orders',
+            'body' => $body,
+            'headers' => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->getToken(),
+            ],
+            'method' => 'POST',
+        ]);
+        $data = $response['data'];
+        $http_code = $response['http_code'];
+
+        if ($http_code >= 200 && $http_code < 300) {
+            return $data;
+        }
+        if ($http_code >= 400 && $http_code < 500) {
+            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $data);
+            var_dump($response);
+            throw new Exception('Erro ao processar pagamento. Cheque seus dados.');
+        } else {
+            var_dump($response);
+            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $data);
+            throw new Exception('Erro ao processar pagamento. Tente novamente mais tarde.');
+        }
+    }
+
+
+    /**
+     *
+     * Envia o pagamento para o pagseguro.
+     *
+     * @param $data     Array contendo:
+     *                      tokenCartao     Token obtido via js
+     *                      amount          Valor do pagamento
+     *                      nomeCartao      Nome do dono do cartão
+     *                      cpf             Cpf do pagador
+     *                      birthday        Data de aniversário
+     *                      telefone        Telefone
+     *                      hashCartao      Sender hash obtido via js
+     *                      email           Ex: c46650995161217559768@sandbox.pagseguro.com.br
+     *
+     */
+    /* public function pagamentoSimplesAntigo($data)
     {
         $data['cpf'] =      preg_replace('/[^0-9]/', '', $data['cpf']);
         $data['telefone'] = preg_replace('/[^0-9]/', '', $data['telefone']);
@@ -270,7 +496,7 @@ class PagSeguroService
         $url = $this->getBaseUrl() . "v2/transactions?email=" . $this->getEmail() . "&token=" . $this->getToken();
 
         Log::info('Calling url pagamento' . $url);
-        $request = $this->makeRequest([
+        $request = $this->makeRequestTest([
             'url' => $url,
             'fields' => $buildQuery,
             'headers' => [
@@ -299,7 +525,7 @@ class PagSeguroService
         }
 
         return ['error' => $erro, 'response' => $dataResponse, 'DadosArray' => $DadosArray];
-    }
+    } */
 
     // consulta notificacao de atualizacao de transacao
     public function getTransacaoInfo($code)
@@ -308,7 +534,7 @@ class PagSeguroService
         $token = $this->getToken();
         $url = $this->getBaseUrl() . "v2/transactions/notifications/" . $code . "?email=" . $email . "&token=" . $token;
 
-        $request = $this->makeRequest([
+        $request = $this->makeRequestTest([
             'url' => $url,
             'fields' => null,
             'headers' => [
@@ -335,13 +561,13 @@ class PagSeguroService
         }
     }
 
-    public function getDirectPaymentUrl()
+   /*  public function getDirectPaymentUrl()
     {
         if (config('pagseguro.sandbox')) {
             return self::SANDBOX_JS_URL;
         }
         return self::JS_URL;
-    }
+    } */
 
     private function getEmail()
     {
@@ -452,7 +678,7 @@ class PagSeguroService
             $token = $this->getToken();
             $url = $this->getBaseUrl() . "v2/transactions?email=$email&token=$token&initialDate=$initialDate&finalDate=$finalDate";
 
-            $response = $this->makeRequest([
+            $response = $this->makeRequestTest([
                 'url' => $url,
                 'fields' => null,
                 'headers' => [

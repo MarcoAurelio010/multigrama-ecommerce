@@ -311,7 +311,7 @@
                         <h2>Forma de pagamento</h2>
                     </div>
 
-                    <div class="ml">
+                    {{-- <div class="ml">
                         @error('methodPayment')
                             <span class="error p-2" style="color: red;">{{ $message }}</span>
                         @enderror
@@ -321,8 +321,8 @@
                                 value="eft" wire:model="methodPayment" onchange="checkHasHash()">
                             PagSeguro - Débito online
                         </label>
-                    </div>
-                    <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
+                    </div> --}}
+                   {{--  <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
                         <div class="d-flex align-items-center row w-100">
                             @error('bankEft')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
@@ -341,14 +341,14 @@
                         </div>
                     </div>
 
-                    <hr>
+                    <hr> --}}
 
                     <div class="ml">
                         <label for="pagamentoBoleto" class="mb-3 d-flex align-items-center">
                             <img src="{{ asset('img/default-assets/boleto_icn.png') }}" class="mr-2"
                                 width="27" alt="">
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggleBoleto mr-1"
-                                value="boleto" wire:model="methodPayment" onchange="checkHasHash()">
+                                value="boleto" wire:model="methodPayment">
                             PagSeguro - Boleto
                         </label>
                     </div>
@@ -359,7 +359,7 @@
                         <label for="pagamentoCartaoCredito" class="mb-3 d-flex align-items-center">
                             <i class="las la-credit-card mr-2"></i>
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggle mr-1"
-                                value="creditCard" wire:model="methodPayment" onchange="checkHasHash()">
+                                value="creditCard" wire:model="methodPayment">
                             PagSeguro - Cartão de Crédito
                         </label>
                         <input type="hidden" name='brandCreditCard' id='brandCreditCard' wire:model="brandCreditCard">
@@ -388,7 +388,7 @@
                             @error('nameCard')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
                             @enderror
-                            <input type="text" class="form-control" placeholder="Nome impresso no cartão"
+                            <input type="text" class="form-control" id="nomeImpressoCartao" placeholder="Nome impresso no cartão"
                                 wire:model.lazy="nameCard">
                         </div>
                         <div class="row w-100 p-2">
@@ -529,21 +529,21 @@
                     </tr>
                 </table>
 
-                <button type="button" onclick="getTokenCreditCard()" class="checkout-submit-btn">Finalizar</button>
+                <button type="button" onclick="submitForm()" class="checkout-submit-btn">Finalizar</button>
             </div>
         </div>
     </div>
     <script>
-        window.addEventListener('load', event => {
+     /*    window.addEventListener('load', event => {
             // ----------- CONFIGURAR SESSION ID --------------
             PagSeguroDirectPayment.setSessionId('{{ $sessionId }}');
 
             // Busca os bancos disponíveis para eft
             getBanksEFTPagSeguro();
 
-        })
+        }) */
 
-        // ---------- VERIFICA SE A HASH JÁ FOI INSERIDA E PREENCHE SE NÃO FOI --------
+        /* // ---------- VERIFICA SE A HASH JÁ FOI INSERIDA E PREENCHE SE NÃO FOI --------
         function checkHasHash() {
             let hashElement = $('#hashPayment').val();
             if (!hashElement || hashElement === 'undefined' || hashElement === '') {
@@ -556,9 +556,9 @@
                     @this.set('hashPayment', hash);
                 });
             }
-        }
+        } */
 
-        // ----------- BUSCAR BANDEIRA DO CARTAO ----------
+        /* // ----------- BUSCAR BANDEIRA DO CARTAO ----------
         window.addEventListener('getBrandCard', (event) => {
             var numberCard = event.detail;
             PagSeguroDirectPayment.getBrand({
@@ -574,8 +574,8 @@
                 }
             });
         })
-
-        // ----------- BUSCAR PARCELAMENTOS COM BASE NA BANDEIRA ----------
+ */
+        /* // ----------- BUSCAR PARCELAMENTOS COM BASE NA BANDEIRA ----------
         window.addEventListener('updatedValueTotal', (event) => {
             var brand = event.detail;
             getInstalmentsPagSeguro(brand);
@@ -583,9 +583,9 @@
         window.addEventListener('calculateInstallments', (event) => {
             var brand = event.detail;
             getInstalmentsPagSeguro(brand);
-        })
+        }) */
 
-        function getInstalmentsPagSeguro(brandCard) {
+        /* function getInstalmentsPagSeguro(brandCard) {
             var amountTotal = $('#amount').val();
             // TODO: quantidade de parcelas sem juros, pode ser definida pela conta ou passado por param: maxInstallmentNoInterest MIN: 2
             PagSeguroDirectPayment.getInstallments({
@@ -600,17 +600,37 @@
                     console.log('error', 'getInstallments', response);
                 }
             });
-        }
-
+        } */
         // ---------- CRIA UM TOKEN PARA O CARTAO DE CREDITO ------------
-        function getTokenCreditCard() {
-            let numberCard = $('#numCartao').val();
-            let brandCard = $('#brandCreditCard').val();
-            let cvvCard = $('#cvvCreditCard').val();
-            let expMonth = $('#expMonthCreditCard').val();
-            let expYear = $('#expYearCreditCard').val();
+        function encryptCreditCard() {
+            const nomeImpressoCartao = $('#nomeImpressoCartao').val();
+            const numberCard = $('#numCartao').val();
+            const expMonth = $('#expMonthCreditCard').val();
+            const expYear = $('#expYearCreditCard').val();
+            const cvvCard = $('#cvvCreditCard').val();
 
-            PagSeguroDirectPayment.createCardToken({
+            const card = PagSeguro.encryptCard({
+                publicKey: '{{ $pagseguroPublicKey }}',
+                holder: nomeImpressoCartao,
+                number: numberCard,
+                expMonth: expMonth,
+                expYear: expYear,
+                securityCode: cvvCard,
+            });
+
+            const encrypted = card.encryptedCard;
+            const hasErrors = card.hasErrors;
+            const errors = card.errors;
+
+            if (hasErrors) {
+                console.log('error', 'encryptCard', errors);
+                return null;
+            }
+
+            console.log('success', 'encryptCard', encrypted);
+            return encrypted;
+
+            /* PagSeguroDirectPayment.createCardToken({
                 cardNumber: numberCard,
                 brand: brandCard,
                 cvv: cvvCard,
@@ -626,10 +646,11 @@
                     @this.set('tokenCreditCard', null);
                     @this.finish();
                 },
-            });
+            }); */
+
         }
 
-        // ---------- BUSCAR BANCOS DISPONÍVEIS PARA EFT ------------
+        /* // ---------- BUSCAR BANCOS DISPONÍVEIS PARA EFT ------------
         window.addEventListener('getBanksEft', event => {
             getBanksEFTPagSeguro();
         })
@@ -646,6 +667,10 @@
                     console.log('error', 'getPaymentMethods', response);
                 }
             });
+        } */
+       function submitForm() {
+            @this.set('tokenCreditCard', encryptCreditCard());
+            @this.finish();
         }
     </script>
     <hr class="mt-0">
