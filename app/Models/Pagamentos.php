@@ -9,12 +9,25 @@ class Pagamentos extends Model
 {
     use HasFactory;
 
-    const STATUS_PENDING = [1, 2, 5];
-    const STATUS_PAID = [3, 4];
-    const STATUS_CANCELED = [6, 7, 8, 9];
     const METHOD_BANK_SLIP = 'boleto';
     const METHOD_ONLINE_DEBIT = 'eft';
     const METHOD_CREDIT_CARD = 'creditCard';
+
+    #Status
+    const AGUARDANDO_PAGAMENTO = 1;
+    const EM_ANALISE = 2;
+    const PAGO = 3;
+    const DISPONIVEL = 4;
+    const EM_DISPUTA = 5;
+    const DEVOLVIDA = 6;
+    const CANCELADA = 7;
+    const DEBITADO = 8;
+    const RETENÇÃO_TEMPORARIA = 9;
+    const NEGADO = 10;
+
+    const STATUS_PENDING = [1, 2, 5];
+    const STATUS_PAID = [3, 4];
+    const STATUS_CANCELED = [6, 7, 8, 9];
 
     protected $table = 'pagamentos';
 
@@ -40,15 +53,26 @@ class Pagamentos extends Model
 
     public function statusDescricao() {
         switch($this->status) {
-            case 1: return 'Aguardando pagamento';
-            case 2: return 'Em análise';
-            case 3: return 'Paga';
-            case 4: return 'Disponível';
-            case 5: return 'Em disputa';
-            case 6: return 'Devolvida';
-            case 7: return 'Cancelada';
-            case 8: return 'Debitado';
-            case 9: return 'Retenção temporária';
+            case $this::AGUARDANDO_PAGAMENTO:
+                return 'Aguardando pagamento';
+            case $this::EM_ANALISE:
+                return 'Em análise';
+            case $this::PAGO:
+                return 'Pago';
+            case $this::DISPONIVEL:
+                return 'Disponível';
+            case $this::EM_DISPUTA:
+                return 'Em disputa';
+            case $this::DEVOLVIDA:
+                return 'Devolvida';
+            case $this::CANCELADA:
+                return 'Cancelada';
+            case $this::DEBITADO:
+                return 'Debitado';
+            case $this::RETENÇÃO_TEMPORARIA:
+                return 'Retenção temporária';
+            case $this::NEGADO:
+                return 'Negado';
             default: return 'Desconhecido';
         }
     }

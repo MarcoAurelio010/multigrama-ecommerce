@@ -9,7 +9,7 @@ class ExternalRequests
     public static function makeRequest($params)
     {
         $url = $params['url'];
-        $body = $params['body'];
+        $body = $params['body'] ?? [];
         $headers = $params['headers'];
         $method = $params['method'];
         $options = $params['options'] ?? [];
@@ -24,11 +24,8 @@ class ExternalRequests
 
         if ($method === 'POST') {
             curl_setopt($curl, CURLOPT_POST, true);
-        } else {
-            curl_setopt($curl, CURLOPT_POST, false);
         }
-
-        if (isset($body)) {
+        if (count($body) > 0) {
             if (is_array($body)) {
                 $body = json_encode($body);
             }
@@ -57,22 +54,22 @@ class ExternalRequests
         $error = curl_error($curl);
 
         if (self::DEBUG) {
-            print_r($url);
-            print_r('<br>');
-            print_r($headers);
-            print_r('<br>');
-            print_r($method);
-            print_r('<br>');
-            print_r(curl_getinfo($curl)['request_header']);
+            // print_r($url);
+            // print_r('<br>');
+            // print_r($headers);
+            // print_r('<br>');
+            // print_r($method);
+            // print_r('<br>');
+            print_r(curl_getinfo($curl));
             print_r('<br>');
             print_r($body);
-            print_r('<br>');
-            print_r('http ' . $http_code);
-            print_r('<br>');
-            print_r($data);
-            print_r('<br>');
-            print_r($error);
-            print_r('<br>');
+            // print_r('<br>');
+            // print_r('http ' . $http_code);
+            // print_r('<br>');
+            // print_r($data);
+            // print_r('<br>');
+            // print_r($error);
+            // print_r('<br>');
 
             if ($data == FALSE) {
                 printf(

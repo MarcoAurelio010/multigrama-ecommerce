@@ -15,6 +15,8 @@ use App\Services\ProdutoCombinadoService;
 use App\Services\ProdutoPedidoService;
 use App\Services\UserService;
 use App\Services\ViacepService;
+use Carbon\Carbon;
+use DateTimeZone;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use Exception;
@@ -615,37 +617,24 @@ class Checkout extends Component
                 $this->productOrderService->create($dataProductOrders);
             }
 
-            $status = $responsePag['charges'][0]['payment_response']['code'];
+            $cardStatus = $responsePag['charges'][0]['payment_response']['code'];
 
-            if ($this->pagseguroService->checkPaymentHasError($status)) {
-                $message = $status = $responsePag['charges'][0]['payment_response']['message'];
-                throw new Exception($message, $status);
-            } else {
-                $now = date('Y-m-d H:i:s');
+            if ($this->pagseguroService->checkPaymentHasError($cardStatus)) {
+                $message = $cardStatus = $responsePag['charges'][0]['payment_response']['message'];
+                throw new Exception($message, $cardStatus);
+            }
+            $paymentStatus = $responsePag['charges'][0]['status'];
+            if ($paymentStatus === $this->pagseguroService::STATUS_PAID) {
+                $now = Carbon::now(new DateTimeZone('America/Sao_Paulo'));
                 $this->pagseguroService->setPedidoStatusPago($order['id'], $now);
             }
-
-            /* switch ($responsePag['charges'][0]['payment_response']['code']) {
-                case 'SUCESSO':
-                    $status = Pagamentos::STATUS_PAID[1];
-                    break;
-                case 'PENDENTE':
-                    $status = Pagamentos::STATUS_PENDING[0];
-                    break;
-                case 'CANCELADO':
-                    $status = Pagamentos::STATUS_CANCELED[1];
-                    break;
-                default:
-                    $status = null;
-                    break;
-            } */
 
             // $links = $responsePag['charges'][0]['links'];
             // Tem o link self, apontando para informacoes de "charge" e o link de cancelar pagamento
             // Queremos apenas o link self
             // $linkPagamento = $links[0]['rel'] === 'SELF' ? $links[0]['href'] : null;
             $dataUpdatePayment = [
-                'status' => $status,
+                'status' => $this->pagseguroService->parsePagseguroToLocalStatus($paymentStatus),
                 'link_pagamento' => null, //$linkPagamento,
                 'id_transacao' => $responsePag['charges'][0]['id'],
             ];

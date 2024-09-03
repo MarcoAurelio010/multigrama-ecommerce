@@ -39,16 +39,15 @@ class GetAndUpdatePaymentsPagSeguro extends Command
      */
     public function handle()
     {
-        $lastHours = $this->option('lastHours');
         /** @var PagSeguroService */
         $service = app()->make(PagSeguroService::class);
-        $paymentsPS = $service->getPaymentsPagSeguro($lastHours);
-        if ($paymentsPS !== 'error') {
-            $response = $service->updatePaymentOld($paymentsPS);
-            if ($response === 'success') {
-                return 1;
-            }
+        try {
+            $lastHours = $this->option('lastHours') ?? 1;
+            $service->updatePaymentJob($lastHours);
+            return 1;
+        } catch (\Throwable $th) {
+            //throw $th;
+            return 0;
         }
-        return 0;
     }
 }
