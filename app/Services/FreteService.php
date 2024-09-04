@@ -3,16 +3,27 @@
 namespace App\Services;
 
 use Exception;
+use App\Helpers\ExternalRequests;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-class CorreiosService
+class FreteService
 {
-    const URL_FRETE = 'http://ws.correios.com.br/calculador/CalcPrecoPrazo.aspx';
-    const SEDEX = 'sedex';
-    const SEDEX_CODE = '04014';
-    const PAC = 'pac';
-    const PAC_CODE = '04510';
+    const BASE_URL          = 'https://melhorenvio.com.br/';
+    const SANDBOX_BASE_URL  = 'https://sandbox.melhorenvio.com.br/';
+
+    private function getBaseUrl()
+    {
+        if (config('melhorenvio.sandbox')) {
+            return self::SANDBOX_BASE_URL;
+        }
+        return self::BASE_URL;
+    }
+
+    private function authenticate()
+    {
+        return 'Bearer ' . config('melhorenvio.token');
+    }
 
     /**
      * Calculate value and deadline for products.
@@ -20,42 +31,123 @@ class CorreiosService
      * @return array|bool $response
      * @throws $messageError
      */
-    public function calculateShipping($data)
+    public function calculateShipping($zip, $products)
     {
-        $zip = preg_replace("/[^0-9]/", "", $data['zip']);
-        if (strlen($zip) <= 7) {
-            throw new Exception("CEP inválido para calculo.", 1);
-        }
-        $client = new Client();
-        $parameters = [
-            'StrRetorno' => 'xml',
-            'nCdServico' => $data['type'] == self::SEDEX ? self::SEDEX_CODE : self::PAC_CODE,
-            'nVlPeso' => $data['product']['weigth'],
-            'sCepOrigem' => config('app.zip_origin'),
-            'sCepDestino' => $zip,
-            'nCdFormato' => 1,
-            'nVlComprimento' => $data['product']['length'],
-            'nVlAltura' => $data['product']['height'],
-            'nVlLargura' => $data['product']['width'],
-            'sCdMaoPropria' => 'N',
-            'sCdAvisoRecebimento' => 'N',
-            'nVlValorDeclarado' => 0,
+        /* param $data:
+        $data = [
+            'zip' => '00000-000',
+            'products' => [
+                [
+                    'id' => 'x',
+                    'width' => 11,
+                    'height' => 17,
+                    'length' => 11,
+                    'weight' => 0.3,
+                    'insurance_value' => 10.1,
+                    'quantity' => 1
+                ]
+            ]
         ];
-        // $parameters['nCdEmpresa'] = LOGIN;
-        // $parameters['sDsSenha'] = SENHA;
+        */
 
-        $response = $client->get(self::URL_FRETE, ['query' => $parameters, 'headers' => []]);
-        $response_array = simplexml_load_string($response->getBody()->getContents());
-        $json = json_encode($response_array);
-        $dataResponse = json_decode($json, TRUE);
-        if ($dataResponse['cServico']['Erro'] != 0) {
-            $message = $this->checkCodeError($dataResponse['cServico']['Erro']);
-            Log::error("Erro ao calcular frete: $message Dados: " . json_encode($parameters));
-            throw new Exception("Não foi possivel calcular o frete para este CEP.", 1);
+        $token = $this->authenticate();
+        $body = [
+            "from" => [
+                "postal_code" => config('app.zip_origin'),
+            ],
+            "to" => [
+                "postal_code" => $zip,
+            ],
+            "products" => $products,
+            "options" => [
+                "receipt" => false,
+                "own_hand" => false,
+            ],
+        ];
+
+        $response = ExternalRequests::makeRequest([
+            'url' => $this->getBaseUrl() . 'api/v2/me/shipment/calculate',
+            'method' => 'POST',
+            'headers' => [
+                'Authorization: ' . $token,
+                'Content-Type: application/json',
+            ],
+            'body' => $body,
+        ]);
+
+        /*
+        [
+        {
+            "id": 1,
+            "name": "PAC",
+            "price": "37.79",
+            "custom_price": "37.79",
+            "discount": "2.09",
+            "currency": "R$",
+            "delivery_time": 9,
+            "delivery_range": {
+            "min": 8,
+            "max": 9
+            },
+            "custom_delivery_time": 9,
+            "custom_delivery_range": {
+            "min": 8,
+            "max": 9
+            },
+            "packages": [
+            {
+                "price": "37.79",
+                "discount": "2.09",
+                "format": "box",
+                "dimensions": {
+                "height": 2,
+                "width": 11,
+                "length": 16
+                },
+                "weight": "0.10",
+                "insurance_value": "50.00",
+                "products": [
+                {
+                    "id": "pequeno",
+                    "quantity": 1
+                }
+                ]
+            }
+            ],
+            "additional_services": {
+            "receipt": true,
+            "own_hand": true,
+            "collect": false
+            },
+            "company": {
+            "id": 1,
+            "name": "Correios",
+            "picture": "https://sandbox.melhorenvio.com.br/images/shipping-companies/correios.png"
+            }
+        },
+        ]
+ */
+        //  [company] => ['service' => [['value' => 0, 'deadline' => 0]]]
+        $data = [];
+        foreach ($response['data'] as $item) {
+            $company = $item['company']['name'] ?? '';
+            $service = $item['name'] ?? '';
+            $value = $item['price'] ?? 0;
+            $error = $item['error'] ?? null;
+            $deadline = $item['delivery_time'] ?? 0;
+
+            if (empty($error)) {
+                $data[$company][] = [
+                    'id' => $item['id'],
+                    'company' => $company,
+                    'service' => $service,
+                    'value' => $value,
+                    'deadline' => $deadline,
+                ];
+            }
+
         }
-        $shipping['value'] = $dataResponse['cServico']['Valor'];
-        $shipping['deadline'] = $dataResponse['cServico']['PrazoEntrega'];
-        return $shipping;
+        return $data;
     }
 
     /**

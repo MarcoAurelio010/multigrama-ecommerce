@@ -6,7 +6,7 @@ use App\Models\Enderecos;
 use App\Models\Pagamentos;
 use App\Models\Pedidos;
 use App\Models\User;
-use App\Services\CorreiosService;
+use App\Services\FreteService;
 use App\Services\EnderecoService;
 use App\Services\PagamentoService;
 use App\Services\PagSeguroService;
@@ -15,8 +15,10 @@ use App\Services\ProdutoCombinadoService;
 use App\Services\ProdutoPedidoService;
 use App\Services\UserService;
 use App\Services\ViacepService;
+use Carbon\Carbon;
+use DateTimeZone;
 use Livewire\Component;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -55,8 +57,8 @@ class Checkout extends Component
     /** @var EnderecoService */
     protected $addressService;
 
-    /** @var CorreiosService */
-    protected $correiosService;
+    /** @var FreteService */
+    protected $freteService;
 
     /** @var ProdutoCombinadoService */
     protected $productCombinedService;
@@ -103,12 +105,18 @@ class Checkout extends Component
     public $installmentSelected = null;
     public $installmentAmount = null;
 
+    public $creditCardAmountObject = null;
+
+    public $pagseguroPublicKey = '';
+    public $METHOD_CREDIT_CARD = Pagamentos::METHOD_CREDIT_CARD;
+    public $METHOD_BOLETO = Pagamentos::METHOD_BANK_SLIP;
+
     public function __construct()
     {
         parent::__construct();
         $this->zipService = app()->make(ViacepService::class);
         $this->addressService = app()->make(EnderecoService::class);
-        $this->correiosService = app()->make(CorreiosService::class);
+        $this->freteService = app()->make(FreteService::class);
         $this->productCombinedService = app()->make(ProdutoCombinadoService::class);
         $this->orderService = app()->make(PedidoService::class);
         $this->productOrderService = app()->make(ProdutoPedidoService::class);
@@ -196,7 +204,7 @@ class Checkout extends Component
             'methodPayment' => 'required',
 
             // Credit card rules
-            'brandCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            // 'brandCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'numberCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'nameCard' => [
                 Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
@@ -222,13 +230,7 @@ class Checkout extends Component
     {
         $this->checkHasProductCart();
 
-        $response = $this->pagseguroService->getSessionToken();
-
-        if ($response === 'erro') {
-            return redirect()->route('site.index', ['error' => 'Enfrentamos instabilidade no sistema de pagamentos, tente novamente em alguns instantes.']);
-        }
-        $this->sessionId = $response;
-        $this->urlPayment = $this->pagseguroService->getDirectPaymentUrl();
+        $this->pagseguroPublicKey = config('pagseguro.public_key');
         $this->user = Auth::user();
         $address = $this->addressService->where('id_cliente', '=', $this->user->id);
         if (count($address) > 0) {
@@ -254,48 +256,41 @@ class Checkout extends Component
         return view('livewire..site.checkout');
     }
 
-    /** Quando atualiza as opções de parcelamento, preenche a variavel */
-    public function changeInstallments($value)
-    {
-        if ($this->brandCreditCard) {
-            $this->optionsInstallments = $value[$this->brandCreditCard];
-            $this->installmentAmount = null;
-            $this->installmentSelected = null;
-        }
-    }
-
     /** Quando é atualizado a parcela escolhida ele preenche o valor por parcela */
     public function updatedInstallmentSelected($value)
     {
         if ($value) {
             $value--;
             $this->installmentAmount = $this->optionsInstallments[$value]['installmentAmount'];
+            $this->creditCardAmountObject = $this->optionsInstallments[$value]['amountObject'];
         }
     }
 
-    /** verifica se tem mais de 6 digitos para verificar a bandeira do cartão */
+    /** verifica se tem mais de 6 digitos para verificar as opcoes de parcelamento */
     public function updatedNumberCard($value)
     {
-        if (strlen($value) > 6) {
-            $this->dispatchBrowserEvent('getBrandCard', $value);
+        if (strlen($value) >= 6) {
+            $parcelas = $this->pagseguroService->getParcelas($value, $this->valueTotal);
+            $this->optionsInstallments = $parcelas;
         }
     }
 
     /** Após atualizar bandeira ele envia o evento para atualizar o parcelamento */
-    public function updatingBrandCreditCard($value)
+    /* public function updatingBrandCreditCard($value)
     {
         if ($this->brandCreditCard !== $value) {
             $this->brandCreditCard = $value;
             $this->dispatchBrowserEvent('calculateInstallments', $value);
         }
-    }
+    } */
 
     /** Calcula o valor total da compra */
     public function calculateValueTotal()
     {
         if (filled($this->shippingSelected) && filled($this->methodShippingSelected)) {
-            $this->shippingSelected = $this->optionShipping[$this->methodShippingSelected];
+            $this->updatedMethodShippingSelected($this->methodShippingSelected);
         }
+
         if (session()->has('products')) {
             $this->products = session()->get('products');
         }
@@ -308,8 +303,8 @@ class Checkout extends Component
             $this->valueTotal = $value;
             $this->dispatchBrowserEvent('getBanksEft');
             $this->bankEft = null;
-            if ($this->brandCreditCard) {
-                $this->dispatchBrowserEvent('updatedValueTotal', $this->brandCreditCard);
+            if ($this->numberCard) {
+                $this->updatedNumberCard($this->numberCard);
             }
         }
     }
@@ -392,79 +387,74 @@ class Checkout extends Component
         }
     }
 
+
     /** Ao selecionar um método de entrega, irá preencher com o metodo(pac ou sedex) selecionado  */
-    public function updatedMethodShippingSelected($method)
+    public function updatedMethodShippingSelected($methodId)
     {
-        $this->shippingSelected = $this->optionShipping[$method];
+        /*  $data[$company][] = [
+               'id' => $item['id'],
+                'company' => $company,
+                'service' => $service,
+                'value' => $value,
+                'deadline' => $deadline,
+            ]; */
+
+        foreach ($this->optionShipping as $company => $service) {
+            foreach ($service as $item) {
+                if ((string)$item['id'] === (string)$methodId) {
+                    $this->shippingSelected = $item;
+                    break;
+                }
+            }
+        }
     }
 
     /** Gera preço e estimativa de entrega para PAC e SEDEX */
     public function generateShipping()
     {
-        $data = [
-            ['zip' => $this->deliveryAddress->cep, 'optionShipping' => CorreiosService::PAC],
-            ['zip' => $this->deliveryAddress->cep, 'optionShipping' => CorreiosService::SEDEX],
-        ];
-        foreach ($data as $value) {
-            $response = $this->consultShipping($value);
-            if (filled($response)) {
-                $this->optionShipping[$value['optionShipping']] = $response;
-            } else {
-                $this->optionShipping = [];
-                $this->shippingSelected = null;
-                $this->methodShippingSelected = null;
-            }
-        }
-    }
-
-    /**
-     * Consult shipping by correios
-     * @param array $data
-     * @return array $shipping[value,deadline] || []
-     */
-    public function consultShipping($dataCalculate)
-    {
         $this->checkHasProductCart();
-        if (!array_key_exists('zip', $dataCalculate) || blank($dataCalculate['zip'])) {
+        $zip = $this->deliveryAddress->cep;
+        if (blank($zip)) {
             return [];
         }
-        $session = session()->all();
-        $shipping = ['value' => 0, 'deadline' => 0];
-        foreach ($session['products'] as $cart) {
-            $data = [
-                'zip' => $dataCalculate['zip'],
-                'type' => $dataCalculate['optionShipping'],
-                'product' => [
-                    'weigth' => $cart['product_combined']['produto']['peso'],
-                    'length' => $cart['product_combined']['produto']['comprimento'],
-                    'height' => $cart['product_combined']['produto']['altura'],
-                    'width' => $cart['product_combined']['produto']['largura'],
-                ]
-            ];
-            try {
-                $response = $this->correiosService->calculateShipping($data);
-                if (
-                    !isset($response['value']) ||
-                    !isset($response['deadline']) ||
-                    !is_string($response['value']) ||
-                    !str_contains($response['value'], ',')
-                ) {
-                    throw new Exception('Não foi possivel calcular o frete, tente novamente mais tarde.');
-                }
-            } catch (Exception $e) {
-                $this->addError('delivery', $e->getMessage());
-                return [];
-            }
-
-            $shipping['value'] += (floatval(str_replace(
-                ',',
-                '.',
-                $response['value']
-            ))) * $cart['quantity'];
-            $shipping['deadline'] = $response['deadline'];
+        $zip = preg_replace("/[^0-9]/", "", $zip);
+        if (strlen($zip) <= 7) {
+            throw new Exception("CEP inválido para calculo.", 1);
         }
-        $this->resetErrorBag('delivery');
-        return $shipping;
+
+        $session = session()->all();
+
+        $produtosParaFrete = [];
+        foreach ($session['products'] as $cart) {
+            $produtosParaFrete[] = [
+                'id' => $cart['product_combined']['id'],
+                'width' => $cart['product_combined']['produto']['largura'],
+                'height' => $cart['product_combined']['produto']['altura'],
+                'length' => $cart['product_combined']['produto']['comprimento'],
+                'weight' => $cart['product_combined']['produto']['peso'],
+                'insurance_value' =>  config('melhorenvio.seguro_frete_habilitado') ? $cart['product_combined']['produto']['preco'] : 0,
+                'quantity' => $cart['quantity'],
+            ];
+        }
+
+        $response = $this->freteService->calculateShipping($zip, $produtosParaFrete);
+        $this->optionShipping = $response;
+        /*
+        $response = [
+            'Correios' => [
+                [
+                    'service' => 'PAC',
+                    'value' => 20.00,
+                    'deadline' => 5,
+                ],
+                [
+                    'service' => 'SEDEX',
+                    'value' => 30.00,
+                    'deadline' => 3,
+                ],
+        ],
+       */
+
     }
 
     /** Verifica se ainda há produtos no carrinho */
@@ -512,7 +502,7 @@ class Checkout extends Component
             $dataOrder = [
                 'id_cliente' => Auth::user()->id,
                 'preco_produtos' => $this->subTotal,
-                'opcao_frete' => $this->methodShippingSelected,
+                'opcao_frete' => $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
                 'preco_frete' => $this->shippingSelected['value'],
                 'descontos' => 0,
                 'preco_total' => $this->valueTotal,
@@ -522,7 +512,6 @@ class Checkout extends Component
                 'endereco_cobranca_id' => $billingAddress->id,
                 'pago_em' => null,
             ];
-
             $order = $this->orderService->create($dataOrder);
 
             // Criando pagamento
@@ -555,10 +544,10 @@ class Checkout extends Component
                 'hashCartao' => $this->hashPayment,
                 'email' => $this->user->email,
                 'method' => $this->methodPayment,
-                'parcelas' => $this->installmentSelected,
+                'parcelas' => $this->installmentSelected ?? 1,
                 'amountInstallments' => $this->installmentAmount,
                 // mesmo valor passado no getInstalmentsPagSeguro() var: maxInstallmentNoInterest.
-                'qtdsemjuros' => config('pagseguro.min_installments_without_tax'),
+                'qtdsemjuros' => config('pagseguro.max_installments_without_tax'),
                 'nomeCartao' => $this->nameCard,
                 'bank' => $this->bankEft,
                 'id_pagamento' => $order->id,
@@ -582,14 +571,9 @@ class Checkout extends Component
                     'estado' => $deliveryAddress->estado,
                     'pais' => 'Brasil',
                     'valor' => $this->shippingSelected['value'],
+                    'tipo' => $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
                 ],
             ];
-            if ($this->methodShippingSelected === CorreiosService::PAC) {
-                $data['entrega']['tipo'] = 1;
-            }
-            if ($this->methodShippingSelected === CorreiosService::SEDEX) {
-                $data['entrega']['tipo'] = 2;
-            }
 
 
             foreach ($this->products as $product) {
@@ -601,15 +585,14 @@ class Checkout extends Component
                 ];
             }
 
-            $responsePag = $this->pagseguroService->pagamentoSimples($data);
-            if (
-                $responsePag['error'] ||
-                !array_key_exists('status', $responsePag['response']) ||
-                !array_key_exists('code', $responsePag['response'])
-            ) {
-                throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));
+            $responsePag = [];
+            try {
+                $data['creditCardAmountObject'] = $this->creditCardAmountObject;
+                $responsePag = $this->pagseguroService->pagamentoSimples($data);
+            } catch (\Throwable $th) {
+                // throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));
+                throw $th;
             }
-
 
             $allProductsCheckout = $this->productCombinedService->whereIds(array_keys($this->products));
             foreach ($this->products as $product) {
@@ -629,18 +612,35 @@ class Checkout extends Component
                 $this->productOrderService->create($dataProductOrders);
             }
 
+            $cardStatus = $responsePag['charges'][0]['payment_response']['code'];
+
+            if ($this->pagseguroService->checkPaymentHasError($cardStatus)) {
+                $message = $cardStatus = $responsePag['charges'][0]['payment_response']['message'];
+                throw new Exception($message, $cardStatus);
+            }
+            $paymentStatus = $responsePag['charges'][0]['status'];
+            if ($paymentStatus === $this->pagseguroService::STATUS_PAID) {
+                $now = Carbon::now(new DateTimeZone('America/Sao_Paulo'));
+                $this->pagseguroService->setPedidoStatusPago($order['id'], $now);
+            }
+
+            $linkPagamento = null;
+            if ($data['method'] === Pagamentos::METHOD_BANK_SLIP) {
+                $linkPagamento = $responsePag['charges'][0]['links'][0]['href'];
+            }
+
             $dataUpdatePayment = [
-                'status' => $responsePag['response']['status'],
-                'link_pagamento' => array_key_exists('paymentLink', $responsePag['response']) ? $responsePag['response']['paymentLink'] : null,
-                'id_transacao' => $responsePag['response']['code'],
+                'status' => $this->pagseguroService->parsePagseguroToLocalStatus($paymentStatus),
+                'link_pagamento' => $linkPagamento,
+                'id_transacao' => $responsePag['charges'][0]['id'],
             ];
             $payment = $this->paymentService->update($payment, $dataUpdatePayment);
 
-            session()->forget(PagSeguroService::SESSION_ID);
             DB::commit();
 
             return redirect()->route('finish', ['id' => $payment->id, 'updateCart' => true]);
         } catch (Exception $e) {
+            throw $e;
             DB::rollBack();
             Log::error("Ocorreu um erro ao finalizar o processo de pagamento, erro: " . $e->getMessage());
             return redirect()->route('site.index', ['error' => 'Ocorreu um erro ao finalizar o seu pagamento, por favor tente novamente ou contacte o suporte.']);

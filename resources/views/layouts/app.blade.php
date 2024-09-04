@@ -38,15 +38,9 @@
     <script src="{{ asset('js/mask.min.js') }}" defer></script>
     <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js" defer></script>
     <script src="{{ asset('js/site.js') }}" defer></script>
-    @if (env('PAGSEGURO_SANDBOX'))
-        {{-- Lib pagseguro SANDBOX --}}
-        <script type="text/javascript"
-            src="https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
-    @else
-        {{-- Lib pagseguro PRODUÇÃO --}}
-        <script type="text/javascript"
-            src="https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js"></script>
-    @endif
+
+    {{-- LIB PagSeguro --}}
+    <script src="https://assets.pagseguro.com.br/checkout-sdk-js/rc/dist/browser/pagseguro.min.js"></script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
