@@ -1,10 +1,15 @@
 <?php
 
 return [
+    // Environment
     'sandbox' => env('PAGSEGURO_SANDBOX', true),
-    // 'email' => env('PAGSEGURO_EMAIL'),
+
+    // Auth
     'token' => env('PAGSEGURO_TOKEN'),
-    'min_installments_without_tax' => env('MIN_INSTALLMENTS_WITHOUT_TAX', 2),
-    'nome_estabelecimento' => env('PAGSEGURO_NOME_ESTABELECIMENTO', ''),
     'public_key' => env('PAGSEGURO_PUBLIC_KEY', ''),
+
+    // Pagamentos
+    'nome_estabelecimento' => env('PAGSEGURO_NOME_NA_FATURA_CARTAO', ''),
+    'max_installments_allowed' => env('PAGSEGURO_MAX_INSTALLMENTS_ALLOWED', 10),
+    'max_installments_without_tax' => env('PAGSEGURO_MAX_INSTALLMENTS_WITHOUT_TAX', 3),
 ];

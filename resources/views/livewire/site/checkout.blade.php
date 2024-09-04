@@ -577,22 +577,22 @@
             });
         })
  */
-        /* // ----------- BUSCAR PARCELAMENTOS COM BASE NA BANDEIRA ----------
-        window.addEventListener('updatedValueTotal', (event) => {
-            var brand = event.detail;
-            getInstalmentsPagSeguro(brand);
+        // ----------- BUSCAR PARCELAMENTOS ----------
+        /* window.addEventListener('updatedValueTotal', (event) => {
+            var cardNumber = event.detail;
+            getInstalmentsPagSeguro(cardNumber);
         })
         window.addEventListener('calculateInstallments', (event) => {
-            var brand = event.detail;
-            getInstalmentsPagSeguro(brand);
-        }) */
+            var cardNumber = event.detail;
+            getInstalmentsPagSeguro(cardNumber);
+        })
 
-        /* function getInstalmentsPagSeguro(brandCard) {
+        function getInstalmentsPagSeguro(brandCard) {
             var amountTotal = $('#amount').val();
             // TODO: quantidade de parcelas sem juros, pode ser definida pela conta ou passado por param: maxInstallmentNoInterest MIN: 2
             PagSeguroDirectPayment.getInstallments({
                 amount: amountTotal,
-                maxInstallmentNoInterest: <?php echo config('pagseguro.min_installments_without_tax'); ?>,
+                maxInstallmentNoInterest: <?php echo config('pagseguro.max_installments_without_tax'); ?>,
                 brand: brandCard,
                 success: function(response) {
                     var installments = response.installments;

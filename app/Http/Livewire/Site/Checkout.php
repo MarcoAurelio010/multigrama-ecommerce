@@ -273,11 +273,12 @@ class Checkout extends Component
         }
     }
 
-    /** verifica se tem mais de 6 digitos para verificar a bandeira do cartão */
+    /** verifica se tem mais de 6 digitos para verificar as opcoes de parcelamento */
     public function updatedNumberCard($value)
     {
-        if (strlen($value) > 6) {
-            $this->dispatchBrowserEvent('getBrandCard', $value);
+        if (strlen($value) >= 6) {
+            $parcelas = $this->pagseguroService->getParcelas($value, $this->valueTotal);
+            $this->optionsInstallments = $parcelas;
         }
     }
 
@@ -309,8 +310,8 @@ class Checkout extends Component
             $this->valueTotal = $value;
             $this->dispatchBrowserEvent('getBanksEft');
             $this->bankEft = null;
-            if ($this->brandCreditCard) {
-                $this->dispatchBrowserEvent('updatedValueTotal', $this->brandCreditCard);
+            if ($this->numberCard) {
+                $this->updatedNumberCard($this->numberCard);
             }
         }
     }
@@ -553,7 +554,7 @@ class Checkout extends Component
                 'parcelas' => 1,//$this->installmentSelected,
                 'amountInstallments' => $this->installmentAmount,
                 // mesmo valor passado no getInstalmentsPagSeguro() var: maxInstallmentNoInterest.
-                'qtdsemjuros' => config('pagseguro.min_installments_without_tax'),
+                'qtdsemjuros' => config('pagseguro.max_installments_without_tax'),
                 'nomeCartao' => $this->nameCard,
                 'bank' => $this->bankEft,
                 'id_pagamento' => $order->id,
@@ -629,13 +630,14 @@ class Checkout extends Component
                 $this->pagseguroService->setPedidoStatusPago($order['id'], $now);
             }
 
-            // $links = $responsePag['charges'][0]['links'];
-            // Tem o link self, apontando para informacoes de "charge" e o link de cancelar pagamento
-            // Queremos apenas o link self
-            // $linkPagamento = $links[0]['rel'] === 'SELF' ? $links[0]['href'] : null;
+            $linkPagamento = null;
+            if ($data['method'] === Pagamentos::METHOD_BANK_SLIP) {
+                $linkPagamento = $responsePag['charges'][0]['links'][0]['href'];
+            }
+
             $dataUpdatePayment = [
                 'status' => $this->pagseguroService->parsePagseguroToLocalStatus($paymentStatus),
-                'link_pagamento' => null, //$linkPagamento,
+                'link_pagamento' => $linkPagamento,
                 'id_transacao' => $responsePag['charges'][0]['id'],
             ];
             $payment = $this->paymentService->update($payment, $dataUpdatePayment);

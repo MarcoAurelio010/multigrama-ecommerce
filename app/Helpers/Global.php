@@ -65,7 +65,7 @@ if (!function_exists('calculateDeliveryForecast')) {
             return '';
         }
         return Carbon::parse($date)->addDays($days)->locale('pt-BR')->translatedFormat('d \d\e F');
-        
+
     }
 }
 if (!function_exists('textJuros')) {
@@ -77,6 +77,6 @@ if (!function_exists('textJuros')) {
 if (!function_exists('determineJuros')) {
     function determineJuros(int $numParcelas): bool
     {
-        return $numParcelas > config('pagseguro.min_installments_without_tax');
+        return $numParcelas > config('pagseguro.max_installments_without_tax');
     }
 }
