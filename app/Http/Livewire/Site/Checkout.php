@@ -105,6 +105,8 @@ class Checkout extends Component
     public $installmentSelected = null;
     public $installmentAmount = null;
 
+    public $creditCardAmountObject = null;
+
     public $pagseguroPublicKey = '';
     public $METHOD_CREDIT_CARD = Pagamentos::METHOD_CREDIT_CARD;
     public $METHOD_BOLETO = Pagamentos::METHOD_BANK_SLIP;
@@ -216,8 +218,8 @@ class Checkout extends Component
             'expirationYearCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'cvv' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
             'tokenCreditCard' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
-            // 'installmentSelected' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
-            // 'installmentAmount' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            'installmentSelected' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
+            'installmentAmount' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_CREDIT_CARD),
 
             // Debit online rules
             'bankEft' => Rule::requiredIf($this->methodPayment === Pagamentos::METHOD_ONLINE_DEBIT),
@@ -254,22 +256,13 @@ class Checkout extends Component
         return view('livewire..site.checkout');
     }
 
-    /** Quando atualiza as opções de parcelamento, preenche a variavel */
-    public function changeInstallments($value)
-    {
-        /* if ($this->brandCreditCard) {
-            $this->optionsInstallments = $value[$this->brandCreditCard];
-            $this->installmentAmount = null;
-            $this->installmentSelected = null;
-        } */
-    }
-
     /** Quando é atualizado a parcela escolhida ele preenche o valor por parcela */
     public function updatedInstallmentSelected($value)
     {
         if ($value) {
             $value--;
             $this->installmentAmount = $this->optionsInstallments[$value]['installmentAmount'];
+            $this->creditCardAmountObject = $this->optionsInstallments[$value]['amountObject'];
         }
     }
 
@@ -551,7 +544,7 @@ class Checkout extends Component
                 'hashCartao' => $this->hashPayment,
                 'email' => $this->user->email,
                 'method' => $this->methodPayment,
-                'parcelas' => 1,//$this->installmentSelected,
+                'parcelas' => $this->installmentSelected ?? 1,
                 'amountInstallments' => $this->installmentAmount,
                 // mesmo valor passado no getInstalmentsPagSeguro() var: maxInstallmentNoInterest.
                 'qtdsemjuros' => config('pagseguro.max_installments_without_tax'),
@@ -594,6 +587,7 @@ class Checkout extends Component
 
             $responsePag = [];
             try {
+                $data['creditCardAmountObject'] = $this->creditCardAmountObject;
                 $responsePag = $this->pagseguroService->pagamentoSimples($data);
             } catch (\Throwable $th) {
                 // throw new Exception('Houve um erro ao enviar os dados de pagamento, resposta: ' . json_encode($responsePag['response']) . 'dados pagamento: ' .  json_encode($responsePag['DadosArray']));

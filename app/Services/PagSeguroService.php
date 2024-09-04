@@ -213,11 +213,13 @@ class PagSeguroService
             ];
         }
 
-        $charges = [
-            'amount' => [
+        $defaultAmountSemParcelas = [
                 'value' => number_format($data['amount'] * 100, 0, '.', ''),
                 'currency' => 'BRL',
-            ],
+        ];
+
+        $charges = [
+            'amount' => $data['creditCardAmountObject'] ?? $defaultAmountSemParcelas,
             'payment_method' => $this->criarPaymentMethodBody($data),
         ];
 
@@ -267,6 +269,8 @@ class PagSeguroService
     {
         $body = $this->criarBodyPedido($data);
 
+        // throw new Exception('Pagamento simples não implementado');
+
         $response = ExternalRequests::makeRequest([
             'url' => $this->getBaseUrl() . 'orders',
             'body' => $body,
@@ -283,11 +287,10 @@ class PagSeguroService
             return $data;
         }
         if ($http_code >= 400 && $http_code < 500) {
-            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $data);
-            var_dump($response);
-            throw new Exception('Erro ao processar pagamento. Cheque seus dados.');
+            $errorMessage = $data['error_messages'][0]['error'];
+            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $errorMessage);
+            throw new Exception('Erro ao processar pagamento. Cheque seus dados: ' . $errorMessage);
         } else {
-            var_dump($response);
             Log::error('Erro ao criar pedido na pagseguro, erro: ' . $data);
             throw new Exception('Erro ao processar pagamento. Tente novamente mais tarde.');
         }
@@ -310,7 +313,6 @@ class PagSeguroService
 
     public function setPedidoStatusPago($orderId, $lastEvent)
     {
-        print('<br> ORDEER Pedido ' . $orderId . ' pago em ' . $lastEvent . "<br>");
         $order = $this->orderService->find($orderId);
         if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
             return;
@@ -458,6 +460,24 @@ class PagSeguroService
 							"currency": "BRL"
 						}
 					},
+                    ...
+                    {
+						"installments": 5,
+						"installment_value": 12631,
+						"interest_free": false,
+						"amount": {
+							"value": 63156,
+							"fees": {
+								"buyer": {
+									"interest": {
+										"total": 3156,
+										"installments": 2
+									}
+								}
+							},
+							"currency": "BRL"
+						}
+					},
                 ] */
         $parcelaPorBandeira = $data['payment_methods']['credit_card'];
         $parcelasResponse = [];
@@ -469,6 +489,7 @@ class PagSeguroService
                     'quantity' => $parcela['installments'],
                     'installmentAmount' => $parcela['installment_value'] / 100,
                     'interestFree' => $parcela['interest_free'],
+                    'amountObject' => $parcela['amount']
                 ];
             }
         }
