@@ -4,6 +4,8 @@ namespace App\Helpers;
 
 class ExternalRequests
 {
+    // ** IMPORTANTE **
+    // Se marcado pode causar infinite loading em algumas telas
     const DEBUG = false;
 
     public static function makeRequest($params)
@@ -61,12 +63,12 @@ class ExternalRequests
             // print_r($method);
             // print_r('<br>');
             print_r(curl_getinfo($curl));
-            print_r('<br>');
+            print_r('<br> BODY:');
             print_r($body);
             // print_r('<br>');
             // print_r('http ' . $http_code);
-            // print_r('<br>');
-            // print_r($data);
+            print_r('<br> RESPONSE:');
+            print_r($data);
             // print_r('<br>');
             // print_r($error);
             // print_r('<br>');

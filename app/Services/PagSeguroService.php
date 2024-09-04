@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use DateTime;
 use DateTimeZone;
 use Exception;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PagSeguroService
@@ -148,20 +149,20 @@ class PagSeguroService
                     'type' => $this::BOLETO,
                     'boleto' => [
                         'due_date' => (new DateTime('tomorrow'))->format('Y-m-d'),
-                    ],
-                    'holder' => [
-                        'name' => $data['nome'],
-                        'tax_id' => $data['cpf'],
-                        'email' => $data['email'],
-                        'address' => [
-                            'street' => $data['cobranca']['endereco'],
-                            'number' => $data['cobranca']['numero'],
-                            'locality' => $data['cobranca']['bairro'],
-                            'city' => $data['cidade'],
-                            'region' => $data['cobranca']['estado'],
-                            'region_code' => $data['cobranca']['estado'], //TODO fix this code
-                            'country' => 'BRA', //TODO fix this code
-                            'postal_code' => $data['cobranca']['cep'],
+                        'holder' => [
+                            'name' => $data['nome'],
+                            'tax_id' => $data['cpf'],
+                            'email' => $data['email'],
+                            'address' => [
+                                'street' => $data['cobranca']['endereco'],
+                                'number' => $data['cobranca']['numero'],
+                                'locality' => $data['cobranca']['bairro'],
+                                'city' => $data['cobranca']['cidade'],
+                                'region' => $data['cobranca']['estado'],
+                                'region_code' => $data['cobranca']['estado'],
+                                'country' => 'BRA',
+                                'postal_code' => $data['cobranca']['cep'],
+                            ],
                         ],
                     ],
                 ];
@@ -309,6 +310,7 @@ class PagSeguroService
 
     public function setPedidoStatusPago($orderId, $lastEvent)
     {
+        print('<br> ORDEER Pedido ' . $orderId . ' pago em ' . $lastEvent . "<br>");
         $order = $this->orderService->find($orderId);
         if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
             return;
@@ -379,17 +381,20 @@ class PagSeguroService
     public function handleChargeStatusUpdate($charge, $pagamento)
     {
         $paymentStatus = $charge['status'];
-        $parsedStatus = $this->parsePagseguroToLocalStatus($paymentStatus);
+        $paymentStatusNumber = $this->parsePagseguroToLocalStatus($paymentStatus);
         $lastEvent = $charge['paid_at'] ?? Carbon::now(new DateTimeZone('America/Sao_Paulo'));
 
-        if ($parsedStatus !== $pagamento->status) {
-            echo 'Atualizando status do pagamento ' . $pagamento->id . ' para ' . $parsedStatus . PHP_EOL;
-            $this->updatePaymentStatus($pagamento->id, $parsedStatus, $lastEvent);
+        print('Pagamento ' . $pagamento->id . ' status: ' . $paymentStatus . ' - ' . $paymentStatusNumber . "<br>");
+        if ($paymentStatusNumber !== $pagamento->status) {
+            echo 'Atualizando status do pagamento ' . $pagamento->id . ' para ' . $paymentStatusNumber . PHP_EOL;
+            $this->updatePaymentStatus($pagamento->id, $paymentStatusNumber, $lastEvent);
 
-            if (in_array($paymentStatus, Pagamentos::STATUS_CANCELED)) {
+            print_r('boool' . in_array($paymentStatusNumber, Pagamentos::STATUS_CANCELED) . "<br>" . in_array($paymentStatusNumber, Pagamentos::STATUS_PAID));
+            print($paymentStatus . "<br>");
+            if (in_array($paymentStatusNumber, Pagamentos::STATUS_CANCELED)) {
                 echo 'Cancelando pedido ' . $pagamento->id_pedido . 'de ' . $pagamento->status . ' para cancelado' . PHP_EOL;
                 $this->cancelarPedido($pagamento->id_pedido);
-            } else if (in_array($paymentStatus, Pagamentos::STATUS_PAID)) {
+            } else if (in_array($paymentStatusNumber, Pagamentos::STATUS_PAID)) {
                 echo 'Atualizando status do pedido ' . $pagamento->id_pedido . 'de ' . $pagamento->status . ' para pago' . PHP_EOL;
                 $this->setPedidoStatusPago($pagamento->id_pedido, $lastEvent);
             }
@@ -398,16 +403,76 @@ class PagSeguroService
 
     public function updatePaymentJob($lastHours)
     {
-        $initialDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->subHours($lastHours)->isoFormat('YYYY-MM-DDTHH:mm');
-        $finalDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->isoFormat('YYYY-MM-DDTHH:mm');
+        $initialDate = Carbon::now()->subHours($lastHours)->isoFormat('YYYY-MM-DDTHH:mm');
+        $finalDate = Carbon::now()->isoFormat('YYYY-MM-DDTHH:mm');
 
         $pagamentos = $this->paymentService->createdBetween($initialDate, $finalDate);
-        echo $initialDate . ' - ' . $finalDate . PHP_EOL;
+        echo "datas " . $initialDate . ' - ' . $finalDate . PHP_EOL;
+        print('qtty pagamentos ' . count($pagamentos->toArray()) . PHP_EOL);
 
         foreach ($pagamentos as $pagamento) {
-            sleep(1);
-            $charge = $this->fetchChargeInfo($pagamento->id_transacao);
-            $this->handleChargeStatusUpdate($charge, $pagamento);
+            try {
+                DB::beginTransaction();
+
+                $charge = $this->fetchChargeInfo($pagamento->id_transacao);
+                $this->handleChargeStatusUpdate($charge, $pagamento);
+
+                DB::commit();
+                sleep(1);
+            } catch (\Throwable $th) {
+                DB::rollBack();
+            }
         }
+    }
+
+    public function getParcelas($numero_cartao, $value)
+    {
+        $params = [
+            "payment_methods" => $this::CREDIT_CARD,
+            "value" => number_format($value * 100, 0, '.', ''),
+            "max_installments" => config('pagseguro.max_installments_allowed'),
+            "max_installments_no_interest" => config('pagseguro.max_installments_without_tax'),
+            "credit_card_bin" => substr($numero_cartao, 0, 6),
+        ];
+
+        $response = ExternalRequests::makeRequest([
+            'url' => $this->getBaseUrl() . 'charges/fees/calculate?' . http_build_query($params),
+            'headers' => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->getToken(),
+            ],
+            'method' => 'GET',
+        ]);
+        $data = $response['data'];
+
+        /* "payment_methods": {
+		"credit_card": {
+			"mastercard": {
+				"installment_plans": [
+					{
+						"installments": 1,
+						"installment_value": 60000,
+						"interest_free": true,
+						"amount": {
+							"value": 60000,
+							"currency": "BRL"
+						}
+					},
+                ] */
+        $parcelaPorBandeira = $data['payment_methods']['credit_card'];
+        $parcelasResponse = [];
+
+        foreach ($parcelaPorBandeira as $bandeira => $value) {
+            $parcelas = $value['installment_plans'];
+            foreach ($parcelas as $parcela) {
+                $parcelasResponse[] = [
+                    'quantity' => $parcela['installments'],
+                    'installmentAmount' => $parcela['installment_value'] / 100,
+                    'interestFree' => $parcela['interest_free'],
+                ];
+            }
+        }
+
+        return $parcelasResponse;
     }
 }
