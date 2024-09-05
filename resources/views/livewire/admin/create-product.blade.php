@@ -130,12 +130,12 @@
                                     type="text" />
                             </div>
                             @error('produto.preco') <span class="error">{{ $message }}</span> @enderror
-                            <strong class="text-uppercase product-value__price">
+                            {{-- <strong class="text-uppercase product-value__price">
                                 10x {{ formatPrice(parseNumber($produto->preco) / 10) }} sem juros
-                            </strong>
+                            </strong> --}}
                         </label>
                         
-                        <div class="d-flex flex-column">
+                        {{-- <div class="d-flex flex-column">
                             <label class="switch product-variant-switcher mt-4">
                                 <input wire:model="produto.tem_atributos" {{ $produto->id ? 'disabled="true"' : '' }} name="productStatus" type="checkbox">
                                 <span class="slider round"></span>
@@ -143,7 +143,7 @@
                                 @error('produto.tem_atributos') <span class="error">{{ $message }}</span> @enderror
                             </label>
                             <small>Um produto com atributos tem variações de tamanho e cor, por exemplo. Se não for o caso, seu produto deve ser cadastrado sem atributos.</small>
-                        </div>
+                        </div> --}}
 
                         <label for="sku-produto" class="d-flex mt-4 flex-column">
                             <p class="block-title">SKU</p>
