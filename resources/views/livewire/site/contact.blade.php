@@ -7,7 +7,7 @@
                     <p>
                         Preencha as informações corretas, com isso podemos planejar todo seu projeto e fornecer os melhor produtos com os melhores preços.
                     </p>
-                    <a href="https://api.whatsapp.com/send?phone=5511981359366" target="_blank" class="contact-social-media"><i class="lab la-whatsapp mr-2"></i>(11) 98135-9366</a>
+                    <a href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank" class="contact-social-media"><i class="lab la-whatsapp mr-2"></i>(11) 98135-9366</a>
                 </div>
                 <form class="col-lg-8" wire:submit.prevent="send">
                     <div class="row">

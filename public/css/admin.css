@@ -1030,6 +1030,22 @@ input:checked + .slider:before {
     cursor: pointer;
 }
 
+.unidade-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unidade-separator {
+    font-size: 35px;
+    line-height: 35px;
+    color: black;
+}
+
+input.unidade-de-medida {
+    width: 60px !important;
+}
+
 .add-product img {
     width: 100%;
     height: 100%;
