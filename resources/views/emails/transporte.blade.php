@@ -231,8 +231,8 @@
             <td style="padding: 10px 40px 40px 40px; font-family: 'Montserrat'; line-height: 28px; color: #1D1D1D; font-size: 16px; font-weight: normal;"
                 colspan="4">
                 Quaisquer dúvidas, contate-nos pelo email<br>
-                <a href="mailto:jrss@kfezinho.com.br"
-                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">jrss@kfezinho.com.br</a>, pelo
+                <a href="mailto:vendas@multigrama.com.br"
+                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigrama.com.br</a>, pelo
                 telefone/whatsapp:<br>
                 <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
                 Horário de Atendimento: Segunda a sábado das<br>

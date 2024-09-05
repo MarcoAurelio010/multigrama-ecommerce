@@ -21,9 +21,8 @@
     <meta property="og:title" content="Multigrama" />
     <meta property="og:url" content="https://multigrama.com.br" />
     <meta property="og:image" content="{{ asset('img/multigrama/banner-principal.jpg') }}" />
-    <meta property="og:description"
-        content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes". A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.' />
-    <meta name="google-site-verification" content="0aD49HGKlyehNK-DEQfErpVxf1H_pkVQFqeOSwERO2Y" />
+    <meta property="og:description" content='Multigrama - Gramados Sintéticos' />
+    {{-- <meta name="google-site-verification" content="0aD49HGKlyehNK-DEQfErpVxf1H_pkVQFqeOSwERO2Y" /> --}}
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
