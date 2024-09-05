@@ -335,7 +335,7 @@ header {
     margin-top: 30px;
     padding: 30px 15px;
     align-items: center;
-    background: #9BB664;
+    background: #9bb664;
     color: #fff;
 }
 
@@ -576,6 +576,7 @@ header {
     font-size: var(--fs-text--variant);
     text-transform: uppercase;
     color: var(--clr-category);
+    text-align: center;
 }
 
 /* ================PRODUCTS (RELEASE AND HIGHLIGHT)================ */
@@ -615,13 +616,13 @@ header {
 
 .product__img {
     width: 100%;
-    height: 320px;
     object-fit: cover;
+    aspect-ratio: 292/370;
+    transition: 0.15s;
 }
 
 .product__link:hover .product__img {
     transform: scale(1.15);
-    transition: 0.15s;
 }
 
 .product__link:hover {
@@ -1171,6 +1172,17 @@ header {
     font-size: var(--fs-text);
 }
 
+.product__price__medida {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}
+
+.product__price__medida > p:first-child {
+    font-weight: bold;
+}
+
 .stock__status.positive {
     color: #00ac56;
 }
@@ -1601,7 +1613,7 @@ input::-webkit-inner-spin-button {
 }
 
 .buttons-orders.active {
-    background: #9BB664;
+    background: #9bb664;
 }
 
 .buttons-orders.active i,
@@ -2098,7 +2110,7 @@ input::-webkit-inner-spin-button {
     color: #fff;
     text-transform: uppercase;
     font-weight: 700;
-    background: #9BB664;
+    background: #9bb664;
     border-radius: 35px;
 }
 
@@ -2141,12 +2153,12 @@ input::-webkit-inner-spin-button {
 
 .about-map {
     width: 100%;
-    height: min(50vh,400px);
+    height: min(50vh, 400px);
     margin-top: -70px;
 }
 
 .about-social-media {
-    background-color: #9BB664;
+    background-color: #9bb664;
     padding-block: 30px 90px;
     margin-top: -5px;
 }

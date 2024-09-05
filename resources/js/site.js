@@ -185,9 +185,6 @@ function bannerCarousel() {
             nextEl: ".swiper-button-next",
             prevEl: ".swiper-button-prev",
         },
-        pagination: {
-            el: ".swiper-pagination",
-        },
     });
 }
 
@@ -228,8 +225,8 @@ function productCarousel() {
         freeMode: true,
         watchSlidesProgress: true,
     });
+
     var swiperProduct = new Swiper(".productSwiper", {
-        loop: true,
         spaceBetween: 10,
         navigation: {
             nextEl: ".swiper-button-next",

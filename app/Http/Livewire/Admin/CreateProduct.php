@@ -91,13 +91,14 @@ class CreateProduct extends Component
         'produto.status' => 'required',
         'produto.detalhes' => 'required',
         'produto.sku' => 'required',
-        'produto.qtd_estoque' => 'required_if:produto.tem_atributos,0',
+        'produto.qtd_estoque' => '',
         'produto.especificacao' => 'required',
         'produto.preco' => 'required|string|min_money',
-        'produto.altura' => 'required|min:0.5|max:20',
-        'produto.largura' => 'required|min:0.5|max:20',
-        'produto.comprimento' => 'required|min:0.5|max:20',
-        'produto.peso' => 'required|min:0.5|max:20',
+        'produto.unidade_de_medida' => 'required|string',
+        'produto.altura' => 'max:20',
+        'produto.largura' => 'max:20',
+        'produto.comprimento' => 'max:20',
+        'produto.peso' => 'max:20',
         'categoriasId' => 'required|array|min:1',
         'produtosCombinados.*.cor_id' => 'sometimes|nullable|integer',
         'produtosCombinados.*.tamanho_id' => 'sometimes|nullable|integer',
@@ -125,6 +126,7 @@ class CreateProduct extends Component
             $this->produto = new Produtos();
             $this->produto->status = Produtos::STATUS_ACTIVE;
             $this->produto->tem_atributos = 0;
+            $this->produto->unidade_de_medida = 'm2';
             return;
         }
 
@@ -245,6 +247,7 @@ class CreateProduct extends Component
             $this->produto->largura = parseNumber($this->produto->largura);
             $this->produto->altura = parseNumber($this->produto->altura);
             $this->produto->comprimento = parseNumber($this->produto->comprimento);
+            $this->produto->unidade_de_medida = $this->produto->unidade_de_medida;
 
             if ($updating) {
                 $this->produtoService->update($this->produto, $this->produto->toArray());

@@ -21,9 +21,9 @@
     --clr-newsletter__background: #000;
     --clr-newsletter__text: #fff;
     --clr-newsletter__input: #fff;
-    --clr-footer__background: #486C00;
+    --clr-footer__background: #486c00;
     --clr-footer__text: #fff;
-    --clr-copyright__background: #6B8831;
+    --clr-copyright__background: #6b8831;
     --clr-copyright__text: #fff;
     --clr-post-breadcrumb: #000;
     --clr-order-menu: #fff;
@@ -197,13 +197,13 @@ input[type="number"] {
 }
 
 .title-alternative .title-background {
-    background-color: #9BB664;
+    background-color: #9bb664;
     padding-top: 2rem;
     padding-bottom: 1rem;
 }
 
 .title-alternative::after {
-    content: '';
+    content: "";
     display: block;
     background-image: url(../img/multigrama/elemento_decorativo_verde.svg);
     background-repeat: no-repeat;
@@ -306,7 +306,7 @@ input[type="number"] {
 
 .btn__primary {
     font-weight: 700;
-    background: #9BB664;
+    background: #9bb664;
     color: #fff;
 }
 
@@ -319,13 +319,13 @@ input[type="number"] {
 .btn__third {
     background: #fff;
     font-weight: 700;
-    color: #9BB664;
+    color: #9bb664;
 }
 
 .btn__third:hover,
 .btn__third:focus {
     filter: brightness(0.9);
-    color: #9BB664;
+    color: #9bb664;
 }
 
 .btn__cta {
@@ -399,7 +399,7 @@ input[type="number"] {
     color: #fff;
     margin: 40px 0;
     font-weight: 700;
-    background: #9BB664;
+    background: #9bb664;
 }
 
 .btn__buy:hover,

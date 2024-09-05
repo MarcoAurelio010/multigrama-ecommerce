@@ -65,9 +65,10 @@
                                 </h1>
                                 <p>{{ $product->detalhes }}</p>
                             </div>
-                            <div class="product__price">
+                            <div class="product__price product__price__medida">
                                 <p>{{ formatPrice($product->preco) }}</p>
-                                <strong>Em 10x de {{ formatPrice($product->preco / 10) }}</strong>
+                                <div>/</div>
+                                <p>{{ $product->unidade_de_medida }}</p>
                             </div>
                         @else
                             <div class="product__name">
@@ -76,9 +77,10 @@
                                 </h1>
                                 <p>{{ $productCombined->detalhes }}</p>
                             </div>
-                            <div class="product__price">
+                            <div class="product__price product__price__medida">
                                 <p>{{ formatPrice($productCombined->preco) }}</p>
-                                <strong>Em 10x de {{ formatPrice($productCombined->preco / 10) }}</strong>
+                                <div>/</div>
+                                <p>{{ $product->unidade_de_medida }}</p>
                             </div>
                         @endif
                         {{-- List all attributes for product --}}
@@ -111,7 +113,8 @@
                                 <p class="stock__status positive">Restam apenas
                                     <strong>{{ $productCombined->qtd_estoque }}
                                         no
-                                        estoque</strong></p>
+                                        estoque</strong>
+                                </p>
                             @elseif(!$attrNotSelected || (isset($productCombined) && $productCombined->qtd_estoque <= 0))
                                 <p class="stock__status negative">Produto fora de estoque</p>
                             @endif
