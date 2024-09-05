@@ -15,7 +15,7 @@ class PagamentoRepository extends RepositoryAbstract
         parent::__construct($payment);
     }
 
-    /** 
+    /**
      * @param string $field
      * @param array $values
      * @return Collection
@@ -23,5 +23,10 @@ class PagamentoRepository extends RepositoryAbstract
     public function whereIn(string $field, array $values)
     {
         return $this->model->whereIn($field,$values)->get();
+    }
+
+    public function whereBetween(string $field, $start, $end)
+    {
+        return $this->model->whereBetween($field, [$start, $end])->get();
     }
 }

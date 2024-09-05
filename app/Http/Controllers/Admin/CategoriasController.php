@@ -132,6 +132,7 @@ class CategoriasController extends Controller
             $categories->map(function ($category) use ($service) {
                 $service->delete($category);
             });
+
             session()->flash('success', 'Categoria(s) deletada(s) com sucesso.');
         } catch (Exception $e) {
             session()->flash('errors', [$e->getMessage()]);

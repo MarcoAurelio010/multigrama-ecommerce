@@ -12,7 +12,7 @@ class OrderSent extends Notification implements ShouldQueue
 {
     use Queueable;
     public Pedidos $order;
-    const SUBJECT = 'KFEZINHO - Pedido em transporte';
+    const SUBJECT = 'MULTIGRAMA - Pedido em transporte';
 
     /**
      * Create a new notification instance.

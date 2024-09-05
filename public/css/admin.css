@@ -89,7 +89,7 @@ input[type="number"] {
 #custom-table th {
     padding-top: 12px;
     padding-bottom: 12px;
-    background-color: #B08B4C;
+    background-color: #9bb664;
     color: white;
     font-weight: normal;
     font-size: 14px;
@@ -101,9 +101,13 @@ input[type="number"] {
 }
 
 input.search_input {
-    background-color: #46371e;
+    background-color: #486c00;
     border: none;
     width: 300px;
+    color: #fff;
+}
+
+.search_input::-moz-placeholder {
     color: #fff;
 }
 
@@ -138,17 +142,8 @@ input.search_input {
 
 .swiper-slide {
     background: #fff;
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: -webkit-flex;
     display: flex;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    -webkit-justify-content: center;
     justify-content: center;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    -webkit-align-items: center;
     align-items: center;
 }
 
@@ -156,7 +151,8 @@ input.search_input {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .swiper {
@@ -193,10 +189,11 @@ input.search_input {
     margin-bottom: 10px;
 }
 
-.img-preview>img {
+.img-preview > img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     border-radius: 50%;
 }
 
@@ -316,15 +313,17 @@ input.search_input {
     text-transform: initial;
 }
 
-input~.note-editor.note-airframe .note-editing-area .note-editable,
-input~.note-editor.note-frame .note-editing-area .note-editable {
+input ~ .note-editor.note-airframe .note-editing-area .note-editable,
+input ~ .note-editor.note-frame .note-editing-area .note-editable {
     white-space: nowrap !important;
     overflow: hidden !important;
     word-wrap: normal !important;
 }
 
-.note-editor .note-toolbar > .note-btn-group, .note-popover .popover-content > .note-btn-group,
-.note-editor .note-toolbar .note-para .note-dropdown-menu > div + div, .note-popover .popover-content .note-para .note-dropdown-menu > div + div {
+.note-editor .note-toolbar > .note-btn-group,
+.note-popover .popover-content > .note-btn-group,
+.note-editor .note-toolbar .note-para .note-dropdown-menu > div + div,
+.note-popover .popover-content .note-para .note-dropdown-menu > div + div {
     margin-right: 0 !important;
     margin-left: 0 !important;
 }
@@ -346,7 +345,7 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     justify-content: flex-end;
 }
 
-.btn-group>.btn {
+.btn-group > .btn {
     box-shadow: 0px 1px 3px #00000029;
     border-radius: 5px !important;
     background: #fff;
@@ -355,7 +354,7 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
 
 .btn-light:not(:disabled):not(.disabled):active,
 .btn-light:not(:disabled):not(.disabled).active,
-.show>.btn-light.dropdown-toggle {
+.show > .btn-light.dropdown-toggle {
     color: #212529;
     background-color: #dae0e5;
 }
@@ -377,8 +376,8 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     margin-right: 10px;
 }
 
-.note-editor .note-toolbar>.note-btn-group,
-.note-popover .popover-content>.note-btn-group {
+.note-editor .note-toolbar > .note-btn-group,
+.note-popover .popover-content > .note-btn-group {
     margin: 0;
 }
 
@@ -386,8 +385,8 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     margin-right: 0;
 }
 
-.note-editor .note-toolbar .note-para .note-dropdown-menu>div+div,
-.note-popover .popover-content .note-para .note-dropdown-menu>div+div {
+.note-editor .note-toolbar .note-para .note-dropdown-menu > div + div,
+.note-popover .popover-content .note-para .note-dropdown-menu > div + div {
     margin: 10px 0 0 0;
 }
 
@@ -395,7 +394,7 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     margin-right: 0;
 }
 
-.note-dropdown-menu .dropdown-item>* {
+.note-dropdown-menu .dropdown-item > * {
     line-height: 40px;
 }
 
@@ -409,13 +408,13 @@ input~.note-editor.note-frame .note-editing-area .note-editable {
     list-style: disc;
 }
 
-input~.note-editor .note-statusbar {
+input ~ .note-editor .note-statusbar {
     display: none;
 }
 
 /* ================Aside Navbar================ */
 .admin__login {
-    background: url("../img/kfezinho/admin_login_banner.jpg") no-repeat top;
+    background: url("../img/multigrama/banner_futebol.jpg") no-repeat top;
     background-size: cover;
     width: 100vw;
     height: 100vh;
@@ -441,7 +440,7 @@ input~.note-editor .note-statusbar {
 
 .admin__login__logo {
     margin-bottom: 80px;
-    height: 170px;
+    width: 270px;
 }
 
 .login__input__wrapper {
@@ -466,6 +465,10 @@ input~.note-editor .note-statusbar {
     border-bottom: 1px solid #000;
     font-size: var(--fs-text--small);
     line-height: 1.2rem;
+}
+
+.login__input::-moz-placeholder {
+    font-size: var(--fs-text--small);
 }
 
 .login__input::placeholder {
@@ -512,16 +515,12 @@ input~.note-editor .note-statusbar {
 }
 
 .admin__navbar:hover {
-    width: 230px;
-}
-
-.li__admin__logo {
-    color: #B08B4C;
+    width: 270px;
 }
 
 .admin__logo {
     margin: 0px 21px 10px 2px !important;
-    width: 34px;
+    width: 220px;
 }
 
 .admin__navbar__list {
@@ -565,7 +564,8 @@ input~.note-editor .note-statusbar {
     width: 40px;
     min-width: 40px;
     height: 40px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     border: 2px solid #fff;
     margin-left: 2px;
     margin-right: 18px;
@@ -581,8 +581,9 @@ input~.note-editor .note-statusbar {
     justify-content: space-between;
     width: 100%;
     margin-bottom: 30px;
+    height: -moz-fit-content;
     height: fit-content;
-    background: #46371e;
+    background: #486c00;
     box-shadow: 0px 0px 10px #00000029;
     z-index: 99;
 }
@@ -630,7 +631,8 @@ input~.note-editor .note-statusbar {
     grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-template-rows: auto 1fr 1.5fr;
     row-gap: 12px;
-    column-gap: 15px;
+    -moz-column-gap: 15px;
+         column-gap: 15px;
     padding-bottom: 30px;
 }
 
@@ -683,14 +685,15 @@ input~.note-editor .note-statusbar {
 }
 
 .dashboard__item:nth-child(4) .dashboard__item__price {
-    color: #B08B4C;
+    color: #9bb664;
 }
 
 .dashboard__item img {
     margin-bottom: 15px;
     height: 140px;
     width: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .dashboard__orders {
@@ -738,7 +741,7 @@ input~.note-editor .note-statusbar {
     grid-column: 1 / 4;
     grid-row: 3;
     width: 100%;
-    padding-left: 0px; 
+    padding-left: 0px;
     padding-right: 200px;
     border: 1px solid #bbb;
 }
@@ -769,7 +772,8 @@ input~.note-editor .note-statusbar {
 .banner-preview .item img {
     height: inherit;
     width: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     border-radius: 15px;
 }
 
@@ -790,7 +794,7 @@ input~.note-editor .note-statusbar {
 }
 
 .banner-preview .carousel__wrapper.variation1 .carousel__title {
-    max-width: 17ch;
+    max-width: 22ch;
 }
 
 .banner-preview .carousel__wrapper.variation2 {
@@ -808,15 +812,18 @@ input~.note-editor .note-statusbar {
 .banner-preview .carousel__title,
 .banner-preview .carousel__title h1,
 .banner-preview .carousel__title h1 * {
-    font-size: 17px;
+    font-size: 13px;
     color: #fff;
     margin-bottom: 8px;
+    text-transform: none;
 }
 
 .banner-preview .carousel__title > p {
     margin: 10px 0;
-    font-size: 6px;
+    font-size: 40px;
     color: #fff;
+    font-weight: bold;
+    line-height: 1;
 }
 
 .banner-preview .btn__banner {
@@ -920,29 +927,28 @@ input~.note-editor .note-statusbar {
     display: flex;
     color: #fff;
     align-items: center;
-  }
-  
-  /* Hide default HTML checkbox */
-  .switch input {
+}
+
+/* Hide default HTML checkbox */
+.switch input {
     opacity: 0;
     width: 0;
     height: 0;
-  }
-  
-  /* The slider */
-  .slider {
+}
+
+/* The slider */
+.slider {
     position: absolute;
     cursor: pointer;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(255,0,0,.6);
-    -webkit-transition: .4s;
-    transition: .4s;
-  }
-  
-  .slider:before {
+    background-color: rgba(255, 0, 0, 0.6);
+    transition: 0.4s;
+}
+
+.slider:before {
     position: absolute;
     content: "";
     height: 16px;
@@ -950,39 +956,36 @@ input~.note-editor .note-statusbar {
     left: 4px;
     bottom: 4px;
     background-color: #fff;
-    -webkit-transition: .4s;
-    transition: .4s;
-  }
-  
-  input:checked + .slider {
+    transition: 0.4s;
+}
+
+input:checked + .slider {
     background-color: #009555;
-  }
-  
-  input:focus + .slider {
-    box-shadow: 0 0 1px #2196F3;
-  }
-  
-  input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196f3;
+}
+
+input:checked + .slider:before {
     transform: translateX(26px);
-  }
-  
-  /* Rounded sliders */
-  .slider.round {
+}
+
+/* Rounded sliders */
+.slider.round {
     border-radius: 34px;
     width: 50px;
     height: 23px;
     position: relative;
     margin-right: 8px;
-  }
-  
-  .slider.round:before {
+}
+
+.slider.round:before {
     border-radius: 50%;
-  }
+}
 
 .add-product .swiper-slide {
-    margin-right: 10PX;
+    margin-right: 10px;
 }
 
 .add-product small {
@@ -1002,7 +1005,8 @@ input~.note-editor .note-statusbar {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .add-product .swiper-thumb {
@@ -1026,11 +1030,27 @@ input~.note-editor .note-statusbar {
     cursor: pointer;
 }
 
+.unidade-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unidade-separator {
+    font-size: 35px;
+    line-height: 35px;
+    color: black;
+}
+
+input.unidade-de-medida {
+    width: 60px !important;
+}
+
 .add-product img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border: 1px solid #000;
+    -o-object-fit: contain;
+       object-fit: contain;
 }
 
 .add-product .choose-file-label {
@@ -1113,7 +1133,7 @@ input~.note-editor .note-statusbar {
 
 .especificacoes-produto-wrapper .note-editor,
 .especificacoes-produto-wrapper .note-editing-area {
-    height: 445px;
+    height: 300px;
 }
 
 .especificacoes-produto-wrapper .note-statusbar,
@@ -1129,7 +1149,6 @@ input~.note-editor .note-statusbar {
     cursor: pointer;
     -webkit-user-select: none;
     -moz-user-select: none;
-    -ms-user-select: none;
     user-select: none;
 }
 
@@ -1150,7 +1169,7 @@ input~.note-editor .note-statusbar {
     border-radius: 0;
 }
 
-.categories__options__item:hover input~.checkmark {
+.categories__options__item:hover input ~ .checkmark {
     background-color: #f0f0f0;
 }
 
@@ -1160,7 +1179,7 @@ input~.note-editor .note-statusbar {
     display: none;
 }
 
-.categories__options__item input:checked~.checkmark:after {
+.categories__options__item input:checked ~ .checkmark:after {
     display: block;
 }
 
@@ -1184,11 +1203,11 @@ input~.note-editor .note-statusbar {
     color: #fff;
 }
 
-.product-variant td:not(:nth-last-child(-n+2)) {
+.product-variant td:not(:nth-last-child(-n + 2)) {
     padding-right: 15px;
 }
 
-.product-variant td>a>img {
+.product-variant td > a > img {
     filter: invert(1);
     width: 16px;
     height: 16px;
@@ -1207,8 +1226,8 @@ input~.note-editor .note-statusbar {
 
 .related-products .product,
 .add-related-product {
-    border: 1px dashed #21362D;
-    min-height: 275px
+    border: 1px dashed #21362d;
+    min-height: 275px;
 }
 
 .related-products .product,
@@ -1226,7 +1245,8 @@ input~.note-editor .note-statusbar {
 .product img {
     width: 100%;
     height: 140px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .product figcaption {
@@ -1256,7 +1276,7 @@ input~.note-editor .note-statusbar {
     display: flex;
     justify-content: center;
     padding: 1.5rem 1rem;
-    box-shadow: 1px 0px 10px rgba(0, 0, 0, .15);
+    box-shadow: 1px 0px 10px rgba(0, 0, 0, 0.15);
     z-index: 999;
 }
 
@@ -1294,8 +1314,10 @@ input~.note-editor .note-statusbar {
 .news__img {
     width: 100%;
     height: 200px;
-    object-fit: cover;
-    object-position: center;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: center;
+       object-position: center;
 }
 
 .news__item:hover .news__img {
@@ -1362,7 +1384,8 @@ input~.note-editor .note-statusbar {
 .admin__news__list {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    column-gap: 30px;
+    -moz-column-gap: 30px;
+         column-gap: 30px;
 }
 
 .admin__news__list .news__item:hover .news__img {
@@ -1401,7 +1424,8 @@ input~.note-editor .note-statusbar {
 .admin__blog__row__content img {
     width: 120px;
     height: 70px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .admin__blog__row__content i {
@@ -1462,6 +1486,7 @@ input~.note-editor .note-statusbar {
     color: #fff;
     font-size: 14px;
     border-radius: 0;
+    max-width: -moz-fit-content;
     max-width: fit-content;
     display: flex;
     align-items: center;
@@ -1499,7 +1524,7 @@ input~.note-editor .note-statusbar {
     font-size: 15px !important;
 }
 
-.sub-category tr>* {
+.sub-category tr > * {
     padding-left: 20px !important;
 }
 
@@ -1600,7 +1625,7 @@ input~.note-editor .note-statusbar {
     position: relative !important;
     width: 80px;
     height: 80px;
-    border-radius: 50%;    
+    border-radius: 50%;
 }
 
 .client-profile-image input {
@@ -1705,7 +1730,7 @@ input~.note-editor .note-statusbar {
 }
 
 .order-status-icon.active {
-    background: #B08B4C;
+    background: #9bb664;
     border: none;
 }
 
@@ -1738,7 +1763,7 @@ input~.note-editor .note-statusbar {
 }
 
 .order-status-text.active {
-    color: #B08B4C;
+    color: #9bb664;
 }
 
 .order-status-text.canceled {
@@ -1762,7 +1787,7 @@ input~.note-editor .note-statusbar {
 }
 
 .order-status-separator {
-    background: #B08B4C;
+    background: #9bb664;
 }
 
 .order-status-progress {
@@ -1805,11 +1830,11 @@ input~.note-editor .note-statusbar {
     margin-right: 5px;
 }
 
-.order-payment-list>* {
+.order-payment-list > * {
     margin-bottom: 20px;
 }
 
-.order-payment-list>*:last-child {
+.order-payment-list > *:last-child {
     margin: 0;
 }
 
@@ -1857,7 +1882,8 @@ input~.note-editor .note-statusbar {
 .orders-aside img {
     width: 72px;
     height: 72px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
 }
 
 .order-footer-information {
@@ -1883,7 +1909,8 @@ input~.note-editor .note-statusbar {
     width: 200px;
     height: 200px;
     border-radius: 100%;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     border: 4px solid #21362d;
     position: relative;
 }
@@ -1936,7 +1963,7 @@ input~.note-editor .note-statusbar {
 }
 
 .variables-tab-item.active {
-    border-bottom: 5px solid #B08B4C;
+    border-bottom: 5px solid #9bb664;
 }
 
 .table-color-selected {
@@ -1955,7 +1982,7 @@ input~.note-editor .note-statusbar {
     border: 3px solid #fff;
 }
 
-.variables-table tr>* {
+.variables-table tr > * {
     padding: 15px 15px 15px 15px;
     text-transform: initial;
 }
@@ -1964,7 +1991,7 @@ input~.note-editor .note-statusbar {
     border-bottom: 1px solid #bbb;
 }
 
-.variables-table-row input[type="file"]~label {
+.variables-table-row input[type="file"] ~ label {
     text-transform: initial !important;
     font-size: 11px;
 }
@@ -1974,7 +2001,7 @@ input~.note-editor .note-statusbar {
     color: #fff;
 }
 
-.variables-table-row i { 
+.variables-table-row i {
     font-size: 23px;
     color: #909090;
 }
@@ -1987,6 +2014,7 @@ input~.note-editor .note-statusbar {
     padding: 10px 15px;
     display: flex;
     align-items: center;
+    width: -moz-max-content;
     width: max-content;
     margin: 20px 0 0 auto;
 }
@@ -2026,3 +2054,4 @@ input~.note-editor .note-statusbar {
     width: 18px;
     height: 22px;
 }
+

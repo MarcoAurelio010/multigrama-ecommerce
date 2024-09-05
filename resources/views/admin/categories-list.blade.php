@@ -8,15 +8,17 @@
         <div class="d-flex justify-content-between align-items-center">
             <h1 class="admin__header__title">CATEGORIAS</h1>
             <div class="d-flex align-items-center">
-                <div class="search-box">
-                    <form action="{{route('admin.categories.index')}}" method="GET">
-                        <div>
-                            <input type="text" class="search_input" name="search" placeholder="Busque por categoria..." value="{{array_key_exists('search',request()->all()) ? request()->search : null}}">
-                            <button type="submit">
-                                <img src="{{asset('img/default-assets/busca_icn.svg')}}" width="25" height="25">
-                            </button>
-                        </div>
-                    </form>
+                <div class="search-box ml-5 mr-5">
+                    <div>
+                        <form action="{{route('admin.categories.index')}}" method="GET">
+                            <div>
+                                <input type="text" class="search_input" name="search" placeholder="Busque por categoria..." value="{{array_key_exists('search',request()->all()) ? request()->search : null}}">
+                                <button type="submit">
+                                    <img src="{{asset('img/default-assets/busca_icn.svg')}}" width="25" height="25">
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
 
                 <a href="{{route('admin.categories.create')}}" class="admin__header__cta-btn">
@@ -33,7 +35,7 @@
     <table id="custom-table">
         <tr class="table-beneath-header">
             <th title="Selecionar tudo" style="width:40px">
-                <input type="checkbox" onclick="toggleCheckbox(this)" id="checknoticias">
+                <input class="input-check-all" type="checkbox" id="checknoticias">
             </th>
             <th class="text-center" style="width:200px">DATA CRIAÇÃO</th>
             <th>NOME</th>

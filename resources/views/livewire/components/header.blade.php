@@ -3,7 +3,9 @@
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
 
-    <a href="{{route('site.index')}}" class="logo"><img src="{{asset('img/kfezinho/logo_colorido_2.svg')}}" alt="Kfezinho, icon"></a>
+    <a href="{{ route('site.index') }}" class="logo">
+        <img src="{{ asset('img/multigrama/header_logo.png') }}" alt="Multigrama">
+    </a>
 
     <nav id="nav">
         <button aria-label="Abrir Menu" id="btn-mobile" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
@@ -12,10 +14,17 @@
 
         <ul class="content__list" id="menu">
             @foreach ($categories as $category)
-                <li class="content__item"><a
-                        href="{{ route('site.porcategoria', $category->id) }}">{{ mb_strtoupper($category->nome, 'UTF-8') }}</a>
+                <li class="content__item">
+                    <a href="{{ route('site.porcategoria', $category->id) }}">{{ mb_strtoupper($category->nome, 'UTF-8') }}
+                    </a>
                 </li>
             @endforeach
+
+            <li class="content__item">
+                <a href="{{ route('site.contact') }}">
+                    CONTATO
+                </a>
+            </li>
         </ul>
     </nav>
 
@@ -33,19 +42,21 @@
             <form action="{{ route('logout') }}" id='form-logout' method="POST">
                 @csrf
                 <div class="dropdown show">
-                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
+                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <img src="@if (filled(Auth::user()->imagem)) {{ asset('img/uploads/profile/' . Auth::user()->imagem) }} @else {{ asset('img/default-assets/profile_placeholder.jpg') }} @endif"
                             width="35" height="35" alt="">
                         {{ Auth::user()->firstName() }}
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        @if(auth()->user()->isAdmin())
-                        <a class="dropdown-item" href="{{ route('admin.dashboard') }}">Painel Administrativo</a>
+                        @if (auth()->user()->isAdmin())
+                            <a class="dropdown-item" href="{{ route('admin.dashboard') }}">Painel
+                                Administrativo</a>
                         @else
-                        <a class="dropdown-item" href="{{ route('profile.data') }}">Minha conta</a>
-                        <a class="dropdown-item" href="{{ route('profile.orders') }}">Pedidos</a>
+                            <a class="dropdown-item" href="{{ route('profile.data') }}">Minha
+                                conta</a>
+                            <a class="dropdown-item" href="{{ route('profile.orders') }}">Pedidos</a>
                         @endif
                         <a class="dropdown-item" href="javascript:{}"
                             onclick="document.getElementById('form-logout').submit();">Sair</a>

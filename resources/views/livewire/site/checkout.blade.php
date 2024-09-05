@@ -266,60 +266,65 @@
             </div>
 
             <div class="col-lg-4 checkout-middle-column">
-                <div class="checkout-step d-flex align-items-center mb-5">
+                <div class="checkout-step d-flex align-items-center">
                     <span class="mr-3">2</span>
                     <h1 class="text-uppercase">Entrega</h1>
                 </div>
 
+                @if (count($optionShipping) === 0)
+                <div class=" d-flex align-items-center mb-2">
+                    <p>Preencha o CEP para calcular a entrega.</p>
+                </div>
+                @endif
+                @error('methodShippingSelected')
+                    <span class="error p-2" style="color: red">{{ $message }}</span>
+                @enderror
+                <div class="mb-5"></div>
+                @foreach ($optionShipping as $courrier => $services)
                 <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                     <i class="las la-truck mr-3"></i>
-                    <h2>Correios</h2>
+                    <h2> {{ $courrier }}</h2>
                 </div>
-
-                <div class="ml d-flex flex-column">
-                    @error('methodShippingSelected')
-                        <span class="error p-2" style="color: red">{{ $message }}</span>
-                    @enderror
-                    @if (count($optionShipping) === 0)
-                        <p>Preencha o CEP para calcular a entrega.</p>
-                    @endif
-                    @foreach ($optionShipping as $method => $shipping)
-                        <label for="shipping" class="mb-3">
-                            <input type="radio" name="shipping" id="{{ $method }}" value="{{ $method }}"
-                                wire:model="methodShippingSelected" class="mr-1">
-                            {{ config("translate.order.shipping.$method") }} - Em média
-                            {{ $shipping['deadline'] }}
-                            dia(s) ({{ formatPrice($shipping['value']) }})
-                        </label>
+                    @foreach ($services as $shipping)
+                        <div class="ml d-flex flex-column">
+                            <label for="shipping" class="mb-3">
+                                <input
+                                    type="radio" name="shipping" id="{{ $shipping['id'] }}" value="{{ $shipping['id'] }}"
+                                    wire:model="methodShippingSelected" class="mr-1">
+                                {{ $shipping['service'] }} - Em média
+                                {{ $shipping['deadline'] }}
+                                dia(s) ({{ formatPrice($shipping['value']) }})
+                            </label>
+                            </div>
                     @endforeach
-                </div>
-
+                @endforeach
                 <hr>
 
                 <form action="" id="formPayment">
                     <input type="hidden" name="hashPayment" id="hashPayment" wire:model="hashPayment">
                     <input type="hidden" name="tokenCreditCard" id="tokenCreditCard" wire:model="tokenCreditCard">
-                    <div class="checkout-step d-flex align-items-center mt-5 mb-5">
+                    <div class="checkout-step d-flex align-items-center mt-5">
                         <span class="mr-3">3</span>
                         <h1 class="text-uppercase">Pagamento</h1>
                     </div>
+                    @error('methodPayment')
+                        <span class="error p-2" style="color: red;">{{ $message }}</span>
+                    @enderror
+                    <div class="mb-5"></div>
                     <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                         <i class="las la-coins mr-3"></i>
                         <h2>Forma de pagamento</h2>
                     </div>
 
-                    <div class="ml">
-                        @error('methodPayment')
-                            <span class="error p-2" style="color: red;">{{ $message }}</span>
-                        @enderror
+                    {{-- <div class="ml">
                         <label for="pagamentoCartaoDebito" class="mb-3 d-flex align-items-center">
                             <i class="las la-credit-card mr-2"></i>
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggle mr-1"
                                 value="eft" wire:model="methodPayment" onchange="checkHasHash()">
                             PagSeguro - Débito online
                         </label>
-                    </div>
-                    <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
+                    </div> --}}
+                   {{--  <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
                         <div class="d-flex align-items-center row w-100">
                             @error('bankEft')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
@@ -338,14 +343,14 @@
                         </div>
                     </div>
 
-                    <hr>
+                    <hr> --}}
 
                     <div class="ml">
                         <label for="pagamentoBoleto" class="mb-3 d-flex align-items-center">
                             <img src="{{ asset('img/default-assets/boleto_icn.png') }}" class="mr-2"
                                 width="27" alt="">
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggleBoleto mr-1"
-                                value="boleto" wire:model="methodPayment" onchange="checkHasHash()">
+                                value="boleto" wire:model="methodPayment">
                             PagSeguro - Boleto
                         </label>
                     </div>
@@ -356,7 +361,7 @@
                         <label for="pagamentoCartaoCredito" class="mb-3 d-flex align-items-center">
                             <i class="las la-credit-card mr-2"></i>
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggle mr-1"
-                                value="creditCard" wire:model="methodPayment" onchange="checkHasHash()">
+                                value="creditCard" wire:model="methodPayment">
                             PagSeguro - Cartão de Crédito
                         </label>
                         <input type="hidden" name='brandCreditCard' id='brandCreditCard' wire:model="brandCreditCard">
@@ -385,7 +390,7 @@
                             @error('nameCard')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
                             @enderror
-                            <input type="text" class="form-control" placeholder="Nome impresso no cartão"
+                            <input type="text" class="form-control" id="nomeImpressoCartao" placeholder="Nome impresso no cartão"
                                 wire:model.lazy="nameCard">
                         </div>
                         <div class="row w-100 p-2">
@@ -526,21 +531,21 @@
                     </tr>
                 </table>
 
-                <button type="button" onclick="getTokenCreditCard()" class="checkout-submit-btn">Finalizar</button>
+                <button type="button" onclick="submitForm()" class="checkout-submit-btn">Finalizar</button>
             </div>
         </div>
     </div>
     <script>
-        window.addEventListener('load', event => {
+     /*    window.addEventListener('load', event => {
             // ----------- CONFIGURAR SESSION ID --------------
             PagSeguroDirectPayment.setSessionId('{{ $sessionId }}');
 
             // Busca os bancos disponíveis para eft
             getBanksEFTPagSeguro();
 
-        })
+        }) */
 
-        // ---------- VERIFICA SE A HASH JÁ FOI INSERIDA E PREENCHE SE NÃO FOI --------
+        /* // ---------- VERIFICA SE A HASH JÁ FOI INSERIDA E PREENCHE SE NÃO FOI --------
         function checkHasHash() {
             let hashElement = $('#hashPayment').val();
             if (!hashElement || hashElement === 'undefined' || hashElement === '') {
@@ -553,9 +558,9 @@
                     @this.set('hashPayment', hash);
                 });
             }
-        }
+        } */
 
-        // ----------- BUSCAR BANDEIRA DO CARTAO ----------
+        /* // ----------- BUSCAR BANDEIRA DO CARTAO ----------
         window.addEventListener('getBrandCard', (event) => {
             var numberCard = event.detail;
             PagSeguroDirectPayment.getBrand({
@@ -571,15 +576,15 @@
                 }
             });
         })
-
-        // ----------- BUSCAR PARCELAMENTOS COM BASE NA BANDEIRA ----------
-        window.addEventListener('updatedValueTotal', (event) => {
-            var brand = event.detail;
-            getInstalmentsPagSeguro(brand);
+ */
+        // ----------- BUSCAR PARCELAMENTOS ----------
+        /* window.addEventListener('updatedValueTotal', (event) => {
+            var cardNumber = event.detail;
+            getInstalmentsPagSeguro(cardNumber);
         })
         window.addEventListener('calculateInstallments', (event) => {
-            var brand = event.detail;
-            getInstalmentsPagSeguro(brand);
+            var cardNumber = event.detail;
+            getInstalmentsPagSeguro(cardNumber);
         })
 
         function getInstalmentsPagSeguro(brandCard) {
@@ -587,7 +592,7 @@
             // TODO: quantidade de parcelas sem juros, pode ser definida pela conta ou passado por param: maxInstallmentNoInterest MIN: 2
             PagSeguroDirectPayment.getInstallments({
                 amount: amountTotal,
-                maxInstallmentNoInterest: <?php echo config('pagseguro.min_installments_without_tax'); ?>,
+                maxInstallmentNoInterest: <?php echo config('pagseguro.max_installments_without_tax'); ?>,
                 brand: brandCard,
                 success: function(response) {
                     var installments = response.installments;
@@ -597,17 +602,37 @@
                     console.log('error', 'getInstallments', response);
                 }
             });
-        }
-
+        } */
         // ---------- CRIA UM TOKEN PARA O CARTAO DE CREDITO ------------
-        function getTokenCreditCard() {
-            let numberCard = $('#numCartao').val();
-            let brandCard = $('#brandCreditCard').val();
-            let cvvCard = $('#cvvCreditCard').val();
-            let expMonth = $('#expMonthCreditCard').val();
-            let expYear = $('#expYearCreditCard').val();
+        function encryptCreditCard() {
+            const nomeImpressoCartao = $('#nomeImpressoCartao').val();
+            const numberCard = $('#numCartao').val();
+            const expMonth = $('#expMonthCreditCard').val();
+            const expYear = $('#expYearCreditCard').val();
+            const cvvCard = $('#cvvCreditCard').val();
 
-            PagSeguroDirectPayment.createCardToken({
+            const card = PagSeguro.encryptCard({
+                publicKey: '{{ $pagseguroPublicKey }}',
+                holder: nomeImpressoCartao,
+                number: numberCard,
+                expMonth: expMonth,
+                expYear: expYear,
+                securityCode: cvvCard,
+            });
+
+            const encrypted = card.encryptedCard;
+            const hasErrors = card.hasErrors;
+            const errors = card.errors;
+
+            if (hasErrors) {
+                console.log('error', 'encryptCard', errors);
+                return null;
+            }
+
+            console.log('success', 'encryptCard', encrypted);
+            return encrypted;
+
+            /* PagSeguroDirectPayment.createCardToken({
                 cardNumber: numberCard,
                 brand: brandCard,
                 cvv: cvvCard,
@@ -623,10 +648,11 @@
                     @this.set('tokenCreditCard', null);
                     @this.finish();
                 },
-            });
+            }); */
+
         }
 
-        // ---------- BUSCAR BANCOS DISPONÍVEIS PARA EFT ------------
+        /* // ---------- BUSCAR BANCOS DISPONÍVEIS PARA EFT ------------
         window.addEventListener('getBanksEft', event => {
             getBanksEFTPagSeguro();
         })
@@ -643,6 +669,10 @@
                     console.log('error', 'getPaymentMethods', response);
                 }
             });
+        } */
+       function submitForm() {
+            @this.set('tokenCreditCard', encryptCreditCard());
+            @this.finish();
         }
     </script>
     <hr class="mt-0">

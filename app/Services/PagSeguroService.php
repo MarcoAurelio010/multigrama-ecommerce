@@ -2,21 +2,32 @@
 
 namespace App\Services;
 
+use App\Helpers\ExternalRequests;
 use App\Models\Pagamentos;
 use App\Models\Pedidos;
 use Carbon\Carbon;
+use DateTime;
 use DateTimeZone;
 use Exception;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PagSeguroService
 {
-    const BASE_URL          = 'https://ws.pagseguro.uol.com.br/';
-    const SANDBOX_BASE_URL  = 'https://ws.sandbox.pagseguro.uol.com.br/';
-    const JS_URL            = 'https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js';
-    const SANDBOX_JS_URL    = 'https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js';
-    const SESSION_ID        = 'sessionIdPagseguro';
-    const SESSION_TIME      = 'sessionTimePagseguro';
+    const BASE_URL          = 'https://api.pagseguro.com/';
+    const SANDBOX_BASE_URL  = 'https://sandbox.api.pagseguro.com/';
+
+    #Payment methods
+    const CREDIT_CARD = 'CREDIT_CARD';
+    const BOLETO = 'BOLETO';
+
+    # PAYMENT STATUS
+    const STATUS_AUTHORIZED = 'AUTHORIZED'; // indica que a cobrança está pré-autorizada.
+    const STATUS_PAID = 'PAID'; // indica que a cobrança está paga (capturada).
+    const STATUS_IN_ANALYSIS = 'IN_ANALYSIS'; // indica que o comprador optou por pagar com um Cartão de Crédito e o PagBank está analisando o risco da transação.
+    const STATUS_DECLINED = 'DECLINED'; // Indica que a cobrança foi negada pelo PagBank ou Emissor.
+    const STATUS_CANCELED = 'CANCELED'; //  indica que a cobrança foi cancelada.
+    const STATUS_WAITING = 'WAITING'; // Indica que a cobrança está aguardando pagamento.
 
     /** @var PedidoService */
     public $orderService;
@@ -38,65 +49,206 @@ class PagSeguroService
         $this->productCombinedService = $productCombinedService;
     }
 
+    private function getToken()
+    {
+        return config('pagseguro.token');
+    }
+
+    private function getBaseUrl()
+    {
+        if (config('pagseguro.sandbox')) {
+            return self::SANDBOX_BASE_URL;
+        }
+        return self::BASE_URL;
+    }
+
+    public function checkPaymentHasError($status)
+    {
+        return $status !== "20000";
+    }
+
+
     public function getSessionToken()
     {
-        $time = session()->get(self::SESSION_TIME, 0);
-        if (session()->has(self::SESSION_ID) && time() < $time) {
-            return session()->get(self::SESSION_ID);
-        }
-        $email = $this->getEmail();
-        $token = $this->getToken();
-
-        $url = $this->getBaseUrl() . "sessions";
-        $fields = "email=" . $email . "&token=" . $token;
-
-        $headers = array();
-        $headers[] = 'Content-Type: application/x-www-form-urlencoded';
-
-        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init();
-
-        curl_setopt($curl, CURLOPT_URL, $url);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $fields);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-
-        $retorno = curl_exec($curl);
-
-        if (curl_errno($curl)) {
-            Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno ERRO CURL: " . curl_error($curl));
-            return 'erro';
-        }
-
-        curl_close($curl);
-
-        if (
-            filled($retorno) &&
-            $retorno != 'Unauthorized'
-        ) {
-            $data = $this->xml_to_array($retorno);
-            if (isset($data['id'])) {
-                session()->put(self::SESSION_ID, $data['id']);
-                session()->put(self::SESSION_TIME, time() + 60 * 30);
-                return $data['id'];
-            }
-        }
-        Log::error("Erro ao buscar o session id com a pagseguro, erro: $retorno");
-
-        return 'erro';
+        return config('pagseguro.token');
     }
 
-    public function xml_to_array($xmlContent, $out = array())
+    private function criarPaymentMethodBody($data)
     {
-        if (substr($xmlContent, 0, 1) == '{') {
-            return json_decode($xmlContent, true);
+        switch ($data['method']) {
+            case Pagamentos::METHOD_CREDIT_CARD:
+                /*
+            {
+                type: 'CREDIT_CARD',
+                installments: int, //Quantidade de parcelas
+                //Transacao apenas pré-autorizada ou cobrada imediatamente:
+                // false para pré-autorização
+                // true para cobrança imediata
+                capture: boolean (true ?),
+                soft_descriptor: string, //Descrição que aparecerá na fatura do cartão
+                card: {
+                    id?: string, // Identificador PagBank do Cartão de Crédito salvo (Cartão Tokenizado pelo PagBank).
+                    encrypted?: string, // Criptograma do cartão criptografado.
+                    network_token ?: string //Número do token de bandeira
+                    number?: string, // Número do cartão de crédito.
+                    exp_month: int //Mês de expiração do cartão de crédito.
+                    exp_year: int //Ano de expiração do cartão de crédito.
+                    security_code ?: string //Código de segurança do cartão de crédito.
+                    store ?: boolean //Indica se o cartão deve ser salvo np pagseguro para futuras transações.
+                    holder?: {
+                        name?: string //Nome do titular do cartão de crédito.
+                        tax_id?: string //CPF do titular do cartão de crédito.
+                    }
+                    },
+                }
+            */
+                return [
+                    'type' => $this::CREDIT_CARD,
+                    'installments' => $data['parcelas'],
+                    'capture' => true, //Cobrança imediata
+                    'soft_descriptor' => config('pagseguro.nome_estabelecimento'),
+                    'card' => [
+                        'encrypted' => $data['tokenCartao'],
+                        'store' => false,
+                        // 'number' => $data['numeroCartao'],
+                        // 'security_code' => $data['codigoSeguranca'],
+                        // 'exp_month' => $data['mesVencimento'],
+                        // 'exp_year' => $data['anoVencimento'],
+                        // 'holder' => [
+                        //     'name' => $data['nomeCartao'],
+                        //     // 'tax_id' => $data['cpf'],
+                        // ],
+                    ],
+                ];
+            case Pagamentos::METHOD_BANK_SLIP:
+                /*
+            // payment_method: Boleto
+            {
+                type: 'BOLETO',
+                boleto: {
+                    due_date: string //Data de vencimento do boleto no formato yyyy-MM-dd
+                }
+                holder: {
+                    name: string,
+                    tax_id: string // CPF ou CNPJ
+                    email: string
+                    address: {
+                        street: string
+                        number: string
+                        locality: string //Bairro
+                        city: string
+                        region: string //Estado
+                        region_code: string //Sigla do estado ISO-3166-2
+                        country: string //País ISO-3166-1 alpha-3
+                        postal_code: string //CEP
+                    }
+                }
+            }
+        */
+                return [
+                    'type' => $this::BOLETO,
+                    'boleto' => [
+                        'due_date' => (new DateTime('tomorrow'))->format('Y-m-d'),
+                        'holder' => [
+                            'name' => $data['nome'],
+                            'tax_id' => $data['cpf'],
+                            'email' => $data['email'],
+                            'address' => [
+                                'street' => $data['cobranca']['endereco'],
+                                'number' => $data['cobranca']['numero'],
+                                'locality' => $data['cobranca']['bairro'],
+                                'city' => $data['cobranca']['cidade'],
+                                'region' => $data['cobranca']['estado'],
+                                'region_code' => $data['cobranca']['estado'],
+                                'country' => 'BRA',
+                                'postal_code' => $data['cobranca']['cep'],
+                            ],
+                        ],
+                    ],
+                ];
+            default:
+                return null;
         }
-        $xmlObject = is_object($xmlContent) ? $xmlContent : simplexml_load_string($xmlContent);
-        foreach ((array) $xmlObject as $index => $node)
-            $out[$index] = (is_object($node) || is_array($node)) ? $this->xml_to_array($node) : $node;
-        return $out;
     }
+
+    //TODO document this:
+    private function criarBodyPedido($data)
+    {
+        // https://developer.pagbank.com.br/reference/criar-pedido
+
+        $cpf = preg_replace('/[^0-9]/', '', $data['cpf']);
+        $data['cpf'] = $cpf;
+
+        $cleadedPhone = preg_replace('/[^0-9]/', '', $data['telefone']);
+        $phoneAreaCode = substr($cleadedPhone, 0, 2);
+        $phoneNumber = substr($cleadedPhone, 2);
+
+        $customer = [
+            'name' => $data['nome'],
+            'email' => $data['email'],
+            'tax_id' => $data['cpf'],
+            'phones' => [
+                [
+                    'type' => 'MOBILE',
+                    'country' => 55,
+                    'area' => $phoneAreaCode,
+                    'number' => $phoneNumber,
+                ]
+            ],
+        ];
+
+        $items = [];
+        foreach ($data['itens'] as $item) {
+            $items[] = [
+                'name' => $item['description'],
+                'quantity' => $item['quantity'],
+                'unit_amount' => number_format($item['amount'] * 100, 0, '.', ''),
+            ];
+        }
+        if ($data['entrega']['valor']) {
+            $items[] = [
+                'name' => 'Frete ' . $data['entrega']['tipo'],
+                'quantity' => 1,
+                'unit_amount' => number_format($data['entrega']['valor'] * 100, 0, '.', ''),
+            ];
+        }
+
+        $defaultAmountSemParcelas = [
+                'value' => number_format($data['amount'] * 100, 0, '.', ''),
+                'currency' => 'BRL',
+        ];
+
+        $charges = [
+            'amount' => $data['creditCardAmountObject'] ?? $defaultAmountSemParcelas,
+            'payment_method' => $this->criarPaymentMethodBody($data),
+        ];
+
+        $shipping = [
+            'address' => [
+                'street' => $data['entrega']['endereco'],
+                'number' => $data['entrega']['numero'],
+                'locality' => $data['entrega']['bairro'],
+                'city' => $data['entrega']['cidade'],
+                'region_code' => $data['entrega']['estado'],
+                'country' => 'BRA',
+                'postal_code' => $data['entrega']['cep'],
+            ]
+        ];
+        if ($data['entrega']['complemento']) {
+            $shipping['address']['complement'] = $data['entrega']['complemento'];
+        }
+
+        $body = [
+            // 'reference_id' => $data['reference_id'],
+            'customer' => $customer,
+            'items' => $items,
+            'charges' => [$charges],
+            'shipping' => $shipping,
+        ];
+
+        return $body;
+    }
+
 
     /**
      *
@@ -115,280 +267,233 @@ class PagSeguroService
      */
     public function pagamentoSimples($data)
     {
-        $data['cpf'] =      preg_replace('/[^0-9]/', '', $data['cpf']);
-        $data['telefone'] = preg_replace('/[^0-9]/', '', $data['telefone']);
+        $body = $this->criarBodyPedido($data);
 
-        $areaCode = substr($data['telefone'], 0, 2);
-        $phone = substr($data['telefone'], 2);
+        // throw new Exception('Pagamento simples não implementado');
 
-        $DadosArray['paymentMode'] = 'default';
-        $DadosArray['paymentMethod'] = $data['method']; //creditCard, boleto ou eft(debito online)
+        $response = ExternalRequests::makeRequest([
+            'url' => $this->getBaseUrl() . 'orders',
+            'body' => $body,
+            'headers' => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->getToken(),
+            ],
+            'method' => 'POST',
+        ]);
+        $data = $response['data'];
+        $http_code = $response['http_code'];
 
-        if ($DadosArray['paymentMethod'] == "creditCard") {
-            $DadosArray['creditCardToken'] = $data['tokenCartao'];
-            //parcelamento verificar integrações
-            if (filled($data['parcelas']) && filled($data['amountInstallments'])) {
-                $DadosArray['installmentQuantity'] = $data['parcelas'];
-                $DadosArray['installmentValue'] = number_format($data['amountInstallments'], 2, '.', '');
-                // Necessário se usar o valor max installment no interest ao consultar as parcelas
-                if (isset($data['qtdsemjuros'])) {
-                    $DadosArray['noInterestInstallmentQuantity'] = $data['qtdsemjuros'];
-                }
-            } else {
-                $DadosArray['installmentValue'] = $data['amount'];
-            }
-            $DadosArray['creditCardHolderName'] = $data['nomeCartao'];
-            $DadosArray['creditCardHolderCPF'] = $data['cpf'];
-            $DadosArray['creditCardHolderBirthDate'] = $data['birthday'];
-            $DadosArray['creditCardHolderAreaCode'] = $areaCode;
-            $DadosArray['creditCardHolderPhone'] = $phone;
-            //endereco de cobranca
-            $DadosArray['billingAddressStreet'] =  $data['cobranca']['endereco'];
-            $DadosArray['billingAddressNumber'] = $data['cobranca']['numero'];
-            $DadosArray['billingAddressComplement'] = $data['cobranca']['complemento'];
-            $DadosArray['billingAddressDistrict'] = $data['cobranca']['bairro'];
-            $DadosArray['billingAddressPostalCode'] = $data['cobranca']['cep'];
-            $DadosArray['billingAddressCity'] = $data['cobranca']['cidade'];
-            $DadosArray['billingAddressState'] = $data['cobranca']['estado'];
-            $DadosArray['billingAddressCountry'] = $data['cobranca']['pais'];
-        } elseif ($DadosArray['paymentMethod'] === "eft") {
-            $DadosArray['bankName'] = $data['bank'];
+        if ($http_code >= 200 && $http_code < 300) {
+            return $data;
         }
-
-        $DadosArray['receiverEmail'] = $this->getEmail();
-        $DadosArray['currency'] = "BRL";
-
-        $index = 1;
-        foreach ($data['itens'] as $item) {
-            $DadosArray["itemId" . $index] = $item['id'];
-            $DadosArray["itemDescription" . $index] = $item['description'];
-            $DadosArray["itemAmount" . $index] = number_format($item['amount'], 2);
-            $DadosArray["itemQuantity" . $index] = $item['quantity'];
-            $index++;
-        }
-
-        $DadosArray['notificationURL'] = route('pagseguro.notificacao');
-        $DadosArray['reference'] = $data['id_pagamento'];
-
-        $DadosArray['senderHash'] = $data['hashCartao'];
-        $DadosArray['senderName'] = $data['nome'];
-        $DadosArray['senderCPF'] = $data['cpf'];
-        $DadosArray['senderAreaCode'] = $areaCode;
-        $DadosArray['senderPhone'] = $phone;
-        $DadosArray['senderEmail'] = $data['email'];
-
-        $DadosArray['shippingAddressRequired'] = "true";
-        $DadosArray['shippingAddressStreet'] = $data['entrega']['endereco'];
-        $DadosArray['shippingAddressNumber'] = $data['entrega']['numero'];
-        $DadosArray['shippingAddressComplement'] = $data['entrega']['complemento'];
-        $DadosArray['shippingAddressDistrict'] = $data['entrega']['bairro'];
-        $DadosArray['shippingAddressPostalCode'] = $data['entrega']['cep'];
-        $DadosArray['shippingAddressCity'] = $data['entrega']['cidade'];
-        $DadosArray['shippingAddressState'] = $data['entrega']['estado'];
-        $DadosArray['shippingAddressCountry'] = $data['entrega']['pais'];
-        $DadosArray['shippingType'] = $data['entrega']['tipo'];
-        $DadosArray['shippingCost'] = number_format($data['entrega']['valor'], 2, '.', '');
-
-        $buildQuery = http_build_query($DadosArray);
-
-        $url = $this->getBaseUrl() . "v2/transactions?email=" . $this->getEmail() . "&token=" . $this->getToken();
-
-        \Log::info('Calling url pagamento' . $url);
-        \Log::info($buildQuery);
-
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array("Content-Type: application/x-www-form-urlencoded; charset=UTF-8"));
-        curl_setopt($curl, CURLOPT_POST, true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $buildQuery);
-        curl_setopt($curl, CURLOPT_POST, count($DadosArray));
-        $retorno = curl_exec($curl);
-        $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
-
-        \Log::info('Retorno pagamento:');
-        \Log::info($retorno);
-
-        if (isset($retorno) && $retorno != "Internal Server Error" && $http_status == '200') {
-            $xml = simplexml_load_string($retorno);
-            $json = json_encode($xml);
-            $dataResponse = json_decode($json, TRUE);
-            $erro = false;
+        if ($http_code >= 400 && $http_code < 500) {
+            $errorMessage = $data['error_messages'][0]['error'];
+            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $errorMessage);
+            throw new Exception('Erro ao processar pagamento. Cheque seus dados: ' . $errorMessage);
         } else {
-            $dataResponse = $retorno;
-            $erro = true;
+            Log::error('Erro ao criar pedido na pagseguro, erro: ' . $data);
+            throw new Exception('Erro ao processar pagamento. Tente novamente mais tarde.');
         }
-
-        return ['error' => $erro, 'response' => $dataResponse, 'DadosArray' => $DadosArray];
     }
 
-    // consulta notificacao de atualizacao de transacao
-    public function getTransacaoInfo($code)
+    public function cancelarPedido($idPedido)
     {
-        $email = $this->getEmail();
-        $token = $this->getToken();
+        $queryBuilder = $this->productOrderService->with('produto_combinado', true);
+        $productOrder = $this->productOrderService->where('id_pedido', '=', $idPedido, false, $queryBuilder);
+        $service = $this->productCombinedService;
+        $productOrder->map(function ($item, $key) use ($service) {
+            $quantity = $item->quantidade + $item->produto_combinado->qtd_estoque;
+            $data = ['qtd_estoque' => $quantity];
+            $productCombined = $item->produto_combinado;
+            $service->update($productCombined, $data);
+        });
+        $data = ['status' => Pedidos::STATUS_CANCELED];
+        $this->orderService->update($idPedido, $data);
+    }
 
-        $url = $this->getBaseUrl() . "v2/transactions/notifications/" . $code . "?email=" . $email . "&token=" . $token;
+    public function setPedidoStatusPago($orderId, $lastEvent)
+    {
+        $order = $this->orderService->find($orderId);
+        if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
+            return;
+        }
+        $data = ['pago_em' => $lastEvent, 'status' => Pedidos::STATUS_PAID_ORDER];
+        $order = $this->orderService->update($orderId, $data);
+    }
 
-        //http://br2.php.net/manual/pt_BR/function.curl-setopt.php
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_POST, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        $retorno = curl_exec($curl);
-        $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
+    public function parsePagseguroToLocalStatus($paymentStatus)
+    {
+        /*
+            Como a API do pagseguro alterou, os status tbm mudaram
+            Essa funçao é para mapear os status do pagseguro para os status do model Pagamentos.php
+        */
 
-        \Log::info('Retorno de consulta transacao: ' . $code);
-        \Log::info($retorno);
+        switch ($paymentStatus) {
+            case $this::STATUS_AUTHORIZED:
+                return Pagamentos::RETENÇÃO_TEMPORARIA;
+            case $this::STATUS_PAID:
+                return Pagamentos::PAGO;
+            case $this::STATUS_IN_ANALYSIS:
+                return Pagamentos::EM_ANALISE;
+            case $this::STATUS_DECLINED:
+                return Pagamentos::NEGADO;
+            case $this::STATUS_CANCELED:
+                return Pagamentos::CANCELADA;
+            case $this::STATUS_WAITING:
+                return Pagamentos::AGUARDANDO_PAGAMENTO;
+        }
+    }
 
-        if (isset($retorno) && $retorno != "Internal Server Error" && $http_status == '200') {
-            $xml = simplexml_load_string($retorno);
-            $json = json_encode($xml);
-            $pagseguroPayment = json_decode($json, TRUE);
-            return $this->updatePayment($pagseguroPayment);
+    private function updatePaymentStatus($idPagamento, $status, $lastEvent)
+    {
+        $data = [
+            'data_ultimo_evento' => $lastEvent,
+            'status' => $status,
+        ];
+        $this->paymentService->update($idPagamento, $data);
+    }
+
+    private function fetchChargeInfo($chargeId)
+    {
+        $url = $this->getBaseUrl() . 'charges/' . $chargeId;
+        $response = ExternalRequests::makeRequest([
+            'url' => $url,
+            'headers' => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->getToken(),
+                // 'Accept: application/json',
+            ],
+            'method' => 'GET',
+            'options' => [
+                CURLOPT_SSL_VERIFYPEER => false,
+            ],
+        ]);
+        $data = $response['data'];
+        $http_code = $response['http_code'];
+
+        if ($http_code >= 200 && $http_code < 300) {
+            return $data;
         } else {
-            return 'error';
+            Log::error('Erro JOB consultar cobrança pagseguro: ' . $url);
+            var_dump($response);
+            throw new Exception('Erro ao consultar cobrança na pagseguro. Resposta: ' . $url);
         }
     }
 
-    public function getDirectPaymentUrl()
+    public function handleChargeStatusUpdate($charge, $pagamento)
     {
-        if (config('pagseguro.sandbox')) {
-            return self::SANDBOX_JS_URL;
-        }
-        return self::JS_URL;
-    }
+        $paymentStatus = $charge['status'];
+        $paymentStatusNumber = $this->parsePagseguroToLocalStatus($paymentStatus);
+        $lastEvent = $charge['paid_at'] ?? Carbon::now(new DateTimeZone('America/Sao_Paulo'));
 
-    private function getEmail()
-    {
-        return config('pagseguro.email');
-    }
+        print('Pagamento ' . $pagamento->id . ' status: ' . $paymentStatus . ' - ' . $paymentStatusNumber . "<br>");
+        if ($paymentStatusNumber !== $pagamento->status) {
+            echo 'Atualizando status do pagamento ' . $pagamento->id . ' para ' . $paymentStatusNumber . PHP_EOL;
+            $this->updatePaymentStatus($pagamento->id, $paymentStatusNumber, $lastEvent);
 
-    private function getToken()
-    {
-        return config('pagseguro.token');
-    }
-
-    private function getBaseUrl()
-    {
-        if (config('pagseguro.sandbox')) {
-            return self::SANDBOX_BASE_URL;
-        }
-        return self::BASE_URL;
-    }
-
-    /**
-     * Updating payments.
-     * @param array $pagseguroPayments
-     * @return string $error/$success
-     */
-    public function updatePayment(array $pagseguroPayments)
-    {
-        try {
-            if (isset($pagseguroPayments['transactions'])) {
-                if ($pagseguroPayments['resultsInThisPage'] == 1) {
-                    $paymentsPS = collect([$pagseguroPayments['transactions']['transaction']]);
-                } else {
-                    $paymentsPS = collect($pagseguroPayments['transactions']['transaction']);
-                }
-            } else {
-                $paymentsPS = collect([$pagseguroPayments]);
+            print_r('boool' . in_array($paymentStatusNumber, Pagamentos::STATUS_CANCELED) . "<br>" . in_array($paymentStatusNumber, Pagamentos::STATUS_PAID));
+            print($paymentStatus . "<br>");
+            if (in_array($paymentStatusNumber, Pagamentos::STATUS_CANCELED)) {
+                echo 'Cancelando pedido ' . $pagamento->id_pedido . 'de ' . $pagamento->status . ' para cancelado' . PHP_EOL;
+                $this->cancelarPedido($pagamento->id_pedido);
+            } else if (in_array($paymentStatusNumber, Pagamentos::STATUS_PAID)) {
+                echo 'Atualizando status do pedido ' . $pagamento->id_pedido . 'de ' . $pagamento->status . ' para pago' . PHP_EOL;
+                $this->setPedidoStatusPago($pagamento->id_pedido, $lastEvent);
             }
-
-            if (count($paymentsPS) === 0) {
-                return 'success';
-            }
-
-            $pluckId = $paymentsPS->pluck('reference')->unique()->toArray();
-            $payments = $this->paymentService->whereIn('id', $pluckId);
-            $sortedPaymentPS = $paymentsPS->sortBy('date');
-
-            foreach ($sortedPaymentPS as $paymentPS) {
-                $payment = $payments->firstWhere('id', $paymentPS['reference']);
-                $lastEvent = Carbon::parse($paymentPS['lastEventDate'])->format('Y-m-d H:i:s');
-
-                if (blank($payment)) {
-                    Log::error('Pagamento não encontrado para atualização, pagamento pagseguro:', $paymentPS);
-                    continue;
-                }
-                if ($lastEvent > $payment['data_ultimo_evento'] && $paymentPS['status'] !== $payment['status']) {
-                    $data = [
-                        'data_ultimo_evento' => $lastEvent,
-                        'status' => $paymentPS['status'],
-                    ];
-                    $payment = $this->paymentService->update($payment, $data);
-
-                    $order = $this->orderService->find($payment->id_pedido);
-                    if (blank($order)) {
-                        Log::error('Erro ao processar pagamento, pedido não encontrado. Reposta consulta: ', $paymentPS);
-                        continue;
-                    }
-
-                    if (in_array($paymentPS['status'], Pagamentos::STATUS_CANCELED)) {
-                        $queryBuilder = $this->productOrderService->with('produto_combinado', true);
-                        $productOrder = $this->productOrderService->where('id_pedido', '=', $payment->id_pedido, false, $queryBuilder);
-                        $service = $this->productCombinedService;
-                        $productOrder->map(function ($item, $key) use ($service) {
-                            $quantity = $item->quantidade + $item->produto_combinado->qtd_estoque;
-                            $data = ['qtd_estoque' => $quantity];
-                            $productCombined = $item->produto_combinado;
-                            $service->update($productCombined, $data);
-                        });
-                        $data = ['status' => Pedidos::STATUS_CANCELED];
-                        $order = $this->orderService->update($payment->id_pedido, $data);
-                    }
-                    if (in_array($paymentPS['status'], Pagamentos::STATUS_PAID)) {
-                        if (filled($order->pago_em) && $order->status === Pedidos::STATUS_PAID_ORDER) {
-                            continue;
-                        }
-                        $data = ['pago_em' => $lastEvent, 'status' => Pedidos::STATUS_PAID_ORDER];
-                        $order = $this->orderService->update($payment->id_pedido, $data);
-                    }
-                }
-            }
-
-            return 'success';
-        } catch (Exception $e) {
-            Log::error('Erro ao atualizar os pagamentos. Erro: '.$e->getMessage().'. Pagamentos: ',$pagseguroPayments);
-            return 'error';
         }
     }
 
-    /**
-     * Get all payments at the last hour on pagseguro.
-     * @param int $lasHours
-     * @return array|string $paymentsPagSeguro
-     */
-    public function getPaymentsPagSeguro($lastHours = 1)
+    public function updatePaymentJob($lastHours)
     {
-        try {
-            $initialDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->subHours($lastHours)->isoFormat('YYYY-MM-DDTHH:mm');
-            $finalDate = Carbon::now(new DateTimeZone('America/Sao_Paulo'))->isoFormat('YYYY-MM-DDTHH:mm');
-            $email = $this->getEmail();
-            $token = $this->getToken();
-            $url = $this->getBaseUrl() . "v2/transactions?email=$email&token=$token&initialDate=$initialDate&finalDate=$finalDate";
+        $initialDate = Carbon::now()->subHours($lastHours)->isoFormat('YYYY-MM-DDTHH:mm');
+        $finalDate = Carbon::now()->isoFormat('YYYY-MM-DDTHH:mm');
 
-            $curl = curl_init($url);
-            curl_setopt($curl, CURLOPT_POST, false);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-            $response = curl_exec($curl);
-            $http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
+        $pagamentos = $this->paymentService->createdBetween($initialDate, $finalDate);
+        echo "datas " . $initialDate . ' - ' . $finalDate . PHP_EOL;
+        print('qtty pagamentos ' . count($pagamentos->toArray()) . PHP_EOL);
 
-            if (isset($response) && $response !== "Internal Server Error" && $http_status === 200) {
-                $xml = simplexml_load_string($response);
-                $json = json_encode($xml);
-                $pagseguroPayments = json_decode($json, TRUE);
-                return $pagseguroPayments;
-            } else {
-                throw new Exception('Erro ao consultar pagamentos na pagseguro durante a busca de pagamento no pagseguro. resposta: ' . json_encode($response));
+        foreach ($pagamentos as $pagamento) {
+            try {
+                DB::beginTransaction();
+
+                $charge = $this->fetchChargeInfo($pagamento->id_transacao);
+                $this->handleChargeStatusUpdate($charge, $pagamento);
+
+                DB::commit();
+                sleep(1);
+            } catch (\Throwable $th) {
+                DB::rollBack();
             }
-        } catch (Exception $e) {
-            Log::error($e->getMessage());
-            return 'error';
         }
+    }
+
+    public function getParcelas($numero_cartao, $value)
+    {
+        $params = [
+            "payment_methods" => $this::CREDIT_CARD,
+            "value" => number_format($value * 100, 0, '.', ''),
+            "max_installments" => config('pagseguro.max_installments_allowed'),
+            "max_installments_no_interest" => config('pagseguro.max_installments_without_tax'),
+            "credit_card_bin" => substr($numero_cartao, 0, 6),
+        ];
+
+        $response = ExternalRequests::makeRequest([
+            'url' => $this->getBaseUrl() . 'charges/fees/calculate?' . http_build_query($params),
+            'headers' => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $this->getToken(),
+            ],
+            'method' => 'GET',
+        ]);
+        $data = $response['data'];
+
+        /* "payment_methods": {
+		"credit_card": {
+			"mastercard": {
+				"installment_plans": [
+					{
+						"installments": 1,
+						"installment_value": 60000,
+						"interest_free": true,
+						"amount": {
+							"value": 60000,
+							"currency": "BRL"
+						}
+					},
+                    ...
+                    {
+						"installments": 5,
+						"installment_value": 12631,
+						"interest_free": false,
+						"amount": {
+							"value": 63156,
+							"fees": {
+								"buyer": {
+									"interest": {
+										"total": 3156,
+										"installments": 2
+									}
+								}
+							},
+							"currency": "BRL"
+						}
+					},
+                ] */
+        $parcelaPorBandeira = $data['payment_methods']['credit_card'];
+        $parcelasResponse = [];
+
+        foreach ($parcelaPorBandeira as $bandeira => $value) {
+            $parcelas = $value['installment_plans'];
+            foreach ($parcelas as $parcela) {
+                $parcelasResponse[] = [
+                    'quantity' => $parcela['installments'],
+                    'installmentAmount' => $parcela['installment_value'] / 100,
+                    'interestFree' => $parcela['interest_free'],
+                    'amountObject' => $parcela['amount']
+                ];
+            }
+        }
+
+        return $parcelasResponse;
     }
 }

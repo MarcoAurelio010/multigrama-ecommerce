@@ -153,8 +153,8 @@
             <tr>
                 <td style="padding: 10px 20px;" 
 align="center" colspan="2">
-                    <img src="{{ asset('img/kfezinho/logo_colorido.svg') }}"
-                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Kfezinho, logo">
+                    <img src="{{ asset('img/multigrama/header_logo.png') }}"
+                        style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
                 </td>
             </tr>
         </table>
@@ -197,8 +197,8 @@ align="center" colspan="2">
             <td style="padding: 40px 30px 40px 40px; font-family: 'Montserrat'; line-height: 30px; color: #1D1D1D; font-size: 18px; font-weight: normal;"
                 colspan="4">
                 Quaisquer dúvidas, contate-nos pelo email<br>
-                <a href="mailto:jrss@kfezinho.com.br"
-                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">jrss@kfezinho.com.br</a>, pelo
+                <a href="mailto:vendas@multigrama.com.br"
+                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigrama.com.br</a>, pelo
                 telefone/whatsapp:<br>
                 <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
                 Horário de Atendimento: Segunda a sábado das<br>
@@ -212,7 +212,7 @@ align="center" colspan="2">
                 <td colspan="6"
                     style="padding:20px 20px 20px;text-align: center; font-size: 16px; font-family: 'Montserrat';">
                     <p style="text-align: center; color: #fff; margin-top: 12px; margin-bottom:12px">
-                        Agradecemos mais uma vez pela preferência! <b>Equipe Kfezinho</b>
+                        Agradecemos mais uma vez pela preferência! <b>Equipe Multigrama</b>
                     </p>
                 </td>
             </tr>
