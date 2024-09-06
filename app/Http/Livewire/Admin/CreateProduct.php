@@ -32,7 +32,7 @@ class CreateProduct extends Component
 
     /** @var TemporaryUploadedFile|null */
     public $tempPhoto = null;
-    
+
     /** @var TemporaryUploadedFile[] */
     public $tempPhotos = [];
 
@@ -94,7 +94,7 @@ class CreateProduct extends Component
         'produto.qtd_estoque' => '',
         'produto.especificacao' => 'required',
         'produto.preco' => 'required|string|min_money',
-        'produto.unidade_de_medida' => 'required|string',
+        'produto.unidade_de_medida' => '',
         'produto.altura' => 'max:20',
         'produto.largura' => 'max:20',
         'produto.comprimento' => 'max:20',
@@ -126,7 +126,7 @@ class CreateProduct extends Component
             $this->produto = new Produtos();
             $this->produto->status = Produtos::STATUS_ACTIVE;
             $this->produto->tem_atributos = 0;
-            $this->produto->unidade_de_medida = 'm2';
+            $this->produto->qtd_estoque = 99999;
             return;
         }
 
@@ -293,7 +293,7 @@ class CreateProduct extends Component
         $produtosCombinadosIds = [];
 
         foreach ($this->produtosCombinados as $index => $produtoCombinado) {
-            if(is_string($produtoCombinado['preco'])){
+            if (is_string($produtoCombinado['preco'])) {
                 $produtoCombinado['preco'] = parseNumber($produtoCombinado['preco']);
             }
             $produtoCombinado['id_produto'] = $this->produto->id;
@@ -376,7 +376,7 @@ class CreateProduct extends Component
 
     private function storeTempPhotos()
     {
-        foreach($this->tempPhotos as $photo){
+        foreach ($this->tempPhotos as $photo) {
             $path = $this->produto::DIR_UPLOADS_IMAGES;
             $filename = md5($photo->getFilename() . time()) . '.' . $photo->guessExtension();
             $tempPath = $photo->store('temp');
@@ -400,11 +400,11 @@ class CreateProduct extends Component
     public function removeTempPhoto(string $filename)
     {
         $this->tempPhotos = collect($this->tempPhotos)->filter(
-            function($photo) use ($filename){
+            function ($photo) use ($filename) {
                 return $photo->getFileName() !== $filename;
             }
         )
-        ->toArray();
+            ->toArray();
         $this->reloadImages('imagens');
     }
 
@@ -417,23 +417,23 @@ class CreateProduct extends Component
 
     public function removeTempCombinadoImagens(string $filename, int $index)
     {
-        $this->combinadosImagens = collect($this->combinadosImagens)->map(function($combinadoImagens) use ($filename){
-            $combinadoImagens = collect($combinadoImagens)->filter(function($imagem) use ($filename){
+        $this->combinadosImagens = collect($this->combinadosImagens)->map(function ($combinadoImagens) use ($filename) {
+            $combinadoImagens = collect($combinadoImagens)->filter(function ($imagem) use ($filename) {
                 return $imagem->getFileName() !== $filename;
             })
-            ->values()
-            ->toArray();
+                ->values()
+                ->toArray();
 
             return count($combinadoImagens) > 0 ? $combinadoImagens : [];
         })
-        ->toArray();
+            ->toArray();
         $this->reloadImages('combinadosImagens', $index);
     }
 
     private function storeCombinadoImagens(int $index, int $combinadoId)
     {
-        if(array_key_exists($index, $this->combinadosImagens)){
-            foreach($this->combinadosImagens[$index] as $imagem){
+        if (array_key_exists($index, $this->combinadosImagens)) {
+            foreach ($this->combinadosImagens[$index] as $imagem) {
                 $path = $this->produto::DIR_UPLOADS_IMAGES;
                 $filename = md5(time() . $imagem->getFileName()) . '.' . $imagem->guessExtension();
                 $tempPath = $imagem->store('temp');
@@ -468,8 +468,8 @@ class CreateProduct extends Component
                     ->values()
                     ->toArray();
             })
-            ->values()
-            ->toArray();
+                ->values()
+                ->toArray();
         } else {
             $this->{$target} = collect($this->{$target})
                 ->filter(function ($image) use ($imageId) {
@@ -494,7 +494,7 @@ class CreateProduct extends Component
         $index = $target === 'imagens'
             ? count($this->imagens) + count($this->tempPhotos)
             : count($this->imagensProdutos) + count($this->combinadosImagens);
-        
+
         $this->dispatchBrowserEvent('product-image-updated', [
             'target' => $target,
             'thumbId' => $thumbId,

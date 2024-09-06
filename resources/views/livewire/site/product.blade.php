@@ -67,8 +67,10 @@
                             </div>
                             <div class="product__price product__price__medida">
                                 <p>{{ formatPrice($product->preco) }}</p>
-                                <div>/</div>
-                                <p>{{ $product->unidade_de_medida }}</p>
+                                @if (!empty($product->unidade_de_medida))
+                                    <div>/</div>
+                                    <p>{{ $product->unidade_de_medida }}</p>
+                                @endif
                             </div>
                         @else
                             <div class="product__name">
@@ -79,8 +81,10 @@
                             </div>
                             <div class="product__price product__price__medida">
                                 <p>{{ formatPrice($productCombined->preco) }}</p>
-                                <div>/</div>
-                                <p>{{ $product->unidade_de_medida }}</p>
+                                @if (!empty($product->unidade_de_medida))
+                                    <div>/</div>
+                                    <p>{{ $product->unidade_de_medida }}</p>
+                                @endif
                             </div>
                         @endif
                         {{-- List all attributes for product --}}
@@ -109,7 +113,7 @@
                             </div>
                         @endforeach
                         <div>
-                            @if (!$attrNotSelected && !$prodCombNotFound && $productCombined->qtd_estoque > 0)
+                            {{-- @if (!$attrNotSelected && !$prodCombNotFound && $productCombined->qtd_estoque > 0)
                                 <p class="stock__status positive">Restam apenas
                                     <strong>{{ $productCombined->qtd_estoque }}
                                         no
@@ -117,7 +121,7 @@
                                 </p>
                             @elseif(!$attrNotSelected || (isset($productCombined) && $productCombined->qtd_estoque <= 0))
                                 <p class="stock__status negative">Produto fora de estoque</p>
-                            @endif
+                            @endif --}}
                             <div class="product__quantity">
                                 <p>Quantidade:</p>
                                 <div class="product__quantity__wrapper">

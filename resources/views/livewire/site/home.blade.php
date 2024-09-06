@@ -1,7 +1,4 @@
 <div>
-    <a class="btn--whatsapp" href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank" rel="noopener noreferrer"><img
-            src="{{ asset('img/default-assets/rodape_whatsapp_icn.svg') }}" alt="Whatsapp"></a>
-
     <section class="hero-banner-wrapper">
         <div class="pre-slider">
             @livewire('components.benefits-slider.benefits')
@@ -73,15 +70,15 @@
             </h3>
 
             <div class="social-media-wrapper">
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.instagram.com/multigramasintetica/" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_insta.svg') }}" alt="">
                 </a>
 
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.facebook.com/multigramasintetica/" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_face.svg') }}" alt="">
                 </a>
 
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.youtube.com/watch?v=mRC78MogErc" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_youtube.svg') }}" alt="">
                 </a>
             </div>
