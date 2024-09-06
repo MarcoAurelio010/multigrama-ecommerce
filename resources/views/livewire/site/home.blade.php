@@ -1,7 +1,4 @@
 <div>
-    <a class="btn--whatsapp" href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank" rel="noopener noreferrer"><img
-            src="{{ asset('img/default-assets/rodape_whatsapp_icn.svg') }}" alt="Whatsapp"></a>
-
     <section class="hero-banner-wrapper">
         <div class="pre-slider">
             @livewire('components.benefits-slider.benefits')

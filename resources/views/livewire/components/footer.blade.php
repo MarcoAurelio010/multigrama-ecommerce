@@ -52,8 +52,8 @@
                     <p class="footer-title">Institucional</p>
                     <ul class="footer-list">
                         <li><a href="{{ route('site.about') }}">Quem Somos</a></li>
-                        <li><a href="{{ route('site.terms') }}">Termos e Condições</a></li>
-                        <li><a href="{{ route('site.privacy') }}">Política de Privacidade</a></li>
+                        {{-- <li><a href="{{ route('site.terms') }}">Termos e Condições</a></li> --}}
+                        {{-- <li><a href="{{ route('site.privacy') }}">Política de Privacidade</a></li> --}}
                     </ul>
                 </div>
                 <div class="footer-navigation__section">
