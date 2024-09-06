@@ -1,9 +1,17 @@
 <div>
-    Contato recebido de {{$name}}<br><br>
-
-    Email: {{$email}}<br>
-    Telefone: {{$phone}}<br>
-    Forma de contato: {{$contact}}<br><br>
-    
-    Mensagem: {{$message}}<br>
+    @isset($name)
+        <b>Nome</b>: {{ $name }} <br>
+    @endisset
+    @isset($email)
+        <b>E-mail</b>: {{ $email }} <br>
+    @endisset
+    @isset($phone)
+        <b>Telefone ou Celular</b>: {{ $phone }} <br>
+    @endisset
+    @isset($contact)
+        <b>Forma de Contato</b>: {{ $contact }} <br>
+    @endisset
+    @isset($userMessage)
+        <b>Mensagem</b>: {{ $userMessage }} <br>
+    @endisset
 </div>

@@ -419,6 +419,31 @@ input[type="number"] {
     border: none;
 }
 
+#confirmation .modal-header {
+    padding-bottom: 0;
+}
+
+#confirmation .modal-body {
+    padding: 1rem 3rem 2rem 3rem;
+}
+
+#confirmation .modal-header button {
+    padding: 0;
+    width: 35px;
+    height: 35px;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#confirmation .modal-body span {
+    font-weight: bold;
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
 .modal-content {
     border-radius: 14px;
     margin-top: 100px;

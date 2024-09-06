@@ -5,29 +5,37 @@
                 <div class="col-lg-4 contact-text">
                     <h1>Fale conosco</h1>
                     <p>
-                        Preencha as informações corretas, com isso podemos planejar todo seu projeto e fornecer os melhor produtos com os melhores preços.
+                        Preencha as informações corretas, com isso podemos planejar todo seu projeto e fornecer os
+                        melhor produtos com os melhores preços.
                     </p>
-                    <a href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank" class="contact-social-media"><i class="lab la-whatsapp mr-2"></i>(11) 98135-9366</a>
+                    <a href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank"
+                        class="contact-social-media"><i class="lab la-whatsapp mr-2"></i>(11) 98135-9366</a>
                 </div>
-                <form class="col-lg-8" wire:submit.prevent="send">
+                <form class="col-lg-8" wire:submit.prevent="contactFormSubmit">
                     <div class="row">
-                        <div class="col-md-6 py-2 py-lg-0">
+                        <div class="col-md-6 py-lg-0 py-2">
                             <label for="nome">Nome Completo*</label>
-                            <input type="text" name="nome" id="nome" class="form-control" value="{{!empty(auth()->user()->nome) ? auth()->user()->nome : ''}}" placeholder="Nome Completo" required wire:model.lazy='name'>
+                            <input type="text" name="nome" id="nome" class="form-control"
+                                value="{{ !empty(auth()->user()->nome) ? auth()->user()->nome : '' }}"
+                                placeholder="Nome Completo" required wire:model.lazy='name'>
                         </div>
-                        <div class="col-md-6 py-2 py-lg-0">
+                        <div class="col-md-6 py-lg-0 py-2">
                             <label for="email">E-mail*</label>
-                            <input type="text" name="email" id="email" class="form-control" value="{{!empty(auth()->user()->email) ? auth()->user()->email : ''}}" placeholder="E-mail" required wire:model.lazy='email'>
+                            <input type="text" name="email" id="email" class="form-control"
+                                value="{{ !empty(auth()->user()->email) ? auth()->user()->email : '' }}"
+                                placeholder="E-mail" required wire:model.lazy='email'>
                         </div>
                     </div>
-                    <div class="row py-1 py-lg-4">
-                        <div class="col-md-6 py-2 py-lg-0">
+                    <div class="row py-lg-4 py-1">
+                        <div class="col-md-6 py-lg-0 py-2">
                             <label for="telefone">Telefone ou Celular*</label>
-                            <input type="text" name="telefone" id="telefone" class="form-control phone_with_ddd" value="{{!empty(auth()->user()->telefone) ? auth()->user()->telefone : ''}}" placeholder="Telefone ou Celular" required wire:model.lazy='phone'>
+                            <input type="text" name="telefone" id="telefone" class="form-control phone_with_ddd"
+                                value="{{ !empty(auth()->user()->telefone) ? auth()->user()->telefone : '' }}"
+                                placeholder="Telefone ou Celular" required wire:model.lazy='phone'>
                         </div>
-                        <div class="col-md-6 py-2 py-lg-0">
+                        <div class="col-md-6 py-lg-0 py-2">
                             <label for="contato">Qual é a melhor forma de contato?</label>
-                            <select name="contato" id="contato" class="form-control" wire:model='contact' required>
+                            <select name="contato" id="contato" class="form-control" wire:model='contact'>
                                 <option value="" selected disabled>Escolher</option>
                                 <option value="E-Mail">E-Mail</option>
                                 <option value="WhatsApp">WhatsApp</option>
@@ -36,9 +44,10 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12 py-2 py-lg-0">
-                            <label for="message">O que você precisa?</label>
-                            <textarea name="message" id="message" class="form-control" placeholder="Digite sua mensagem aqui" wire:model.lazy='message' required></textarea>
+                        <div class="col-md-12 py-lg-0 py-2">
+                            <label for="userMessage">O que você precisa?</label>
+                            <textarea name="userMessage" id="userMessage" class="form-control" placeholder="Digite sua mensagem aqui"
+                                wire:model.lazy='userMessage'></textarea>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between mt-4">
@@ -53,7 +62,7 @@
             <h3 class="title">
                 SIGA-NOS E <span>SAIBA MAIS</span>
             </h3>
-    
+
             <div class="social-media-wrapper">
                 <a href="https://www.instagram.com/multigramasintetica/" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_insta.svg') }}" alt="">
@@ -71,17 +80,19 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="confirmation" tabindex="-1" role="dialog" aria-labelledby="confirmationLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm" role="document">
+    <div class="modal fade" id="confirmation" tabindex="-1" role="dialog" aria-labelledby="confirmationLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="confirmationLabel"></h5>
                     <button type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <i class="las la-times"></i>
                     </button>
                 </div>
                 <div class="modal-body">
-                    Obrigado! Responderemos seu contato em breve.
+                    <span>Obrigado! </span>
+                    Responderemos seu contato em breve.
                 </div>
             </div>
         </div>
