@@ -19,8 +19,8 @@
             </div>
             <figcaption class="product__description">
                 <p class="product__description__name">{{$product['nome']}}</p>
-                <p>{{formatPrice($product['preco'])}}</p>
-                <p><strong>10x {{formatPrice($product['preco']/10)}}</strong> sem juros</p>
+                <p><strong>{{formatPrice($product['preco'])}}</strong></p>
+                {{-- <p><strong>10x {{formatPrice($product['preco']/10)}}</strong> sem juros</p> --}}
             </figcaption>
         </figure>
     </a>

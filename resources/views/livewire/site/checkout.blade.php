@@ -2,7 +2,7 @@
     <span class="loading_class" wire:loading.delay>
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
-    <div class="checkout container separator">
+    <div class="checkout separator container">
         <div class="row mb-5">
             <div class="col-lg-4">
                 <div class="checkout-step checkout-first-column d-flex align-items-center">
@@ -13,7 +13,7 @@
                     </div>
                 </div>
 
-                <div class="mb-4 my-5">
+                <div class="my-5 mb-4">
                     <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                         <i class="las la-user mr-3"></i>
                         <h2>Dados Pessoais</h2>
@@ -69,13 +69,13 @@
                     <div class="ml">
                         <div class="row w-100">
                             @error('billingAddress.cep')
-                                <span class="error p-2 col-md-12" style="color: red">{{ $message }}</span>
+                                <span class="error col-md-12 p-2" style="color: red">{{ $message }}</span>
                             @enderror
                             <div class="col-md-6 p-2">
                                 <input type="text" class="form-control cep" placeholder="CEP*" name="cep"
                                     wire:model.lazy="billingAddress.cep">
                             </div>
-                            <div class="col-md-6 p-2 d-flex align-items-center justify-content-center">
+                            <div class="col-md-6 d-flex align-items-center justify-content-center p-2">
                                 <a href="https://buscacepinter.correios.com.br/app/localidade_logradouro/index.php"
                                     target="blank" class="checkout-cep-input">Não sei meu CEP</a>
                             </div>
@@ -159,7 +159,7 @@
                     </div>
                 </div>
 
-                <div>
+                {{-- <div>
                     <div class="checkout-step-subtitle d-flex align-items-center mb-2">
                         <i class="las la-map-marker mr-3"></i>
                         <h2>Endereço de entrega</h2>
@@ -262,7 +262,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <div class="col-lg-4 checkout-middle-column">
@@ -271,7 +271,20 @@
                     <h1 class="text-uppercase">Entrega</h1>
                 </div>
 
-                @if (count($optionShipping) === 0)
+                <div class="checkout-step-subtitle d-flex align-items-center mb-2 mt-4">
+                    <i class="las la-truck mr-3"></i>
+                    <h2>Dados Pessoais</h2>
+                </div>
+
+
+                <div class="ml mb-2">
+                    <p class="mb-2">A Combinar</p>
+                    <p>
+                        Assim que concluir a compra entregaremos em contato para orçarmos sua entrega.
+                    </p>
+                </div>
+
+                {{-- @if (count($optionShipping) === 0)
                 <div class=" d-flex align-items-center mb-2">
                     <p>Preencha o CEP para calcular a entrega.</p>
                 </div>
@@ -297,7 +310,7 @@
                             </label>
                             </div>
                     @endforeach
-                @endforeach
+                @endforeach --}}
                 <hr>
 
                 <form action="" id="formPayment">
@@ -324,7 +337,7 @@
                             PagSeguro - Débito online
                         </label>
                     </div> --}}
-                   {{--  <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
+                    {{--  <div class="input-toggle-content @if ($methodPayment === 'eft') active @endif ml">
                         <div class="d-flex align-items-center row w-100">
                             @error('bankEft')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
@@ -346,11 +359,11 @@
                     <hr> --}}
 
                     <div class="ml">
-                        <label for="pagamentoBoleto" class="mb-3 d-flex align-items-center">
+                        <label for="pagamentoBoleto" class="d-flex align-items-center mb-3">
                             <img src="{{ asset('img/default-assets/boleto_icn.png') }}" class="mr-2"
                                 width="27" alt="">
-                            <input type="radio" name="methodPayment" id="methodPayment" class="inputToggleBoleto mr-1"
-                                value="boleto" wire:model="methodPayment">
+                            <input type="radio" name="methodPayment" id="methodPayment"
+                                class="inputToggleBoleto mr-1" value="boleto" wire:model="methodPayment">
                             PagSeguro - Boleto
                         </label>
                     </div>
@@ -358,13 +371,14 @@
                     <hr>
 
                     <div class="ml">
-                        <label for="pagamentoCartaoCredito" class="mb-3 d-flex align-items-center">
+                        <label for="pagamentoCartaoCredito" class="d-flex align-items-center mb-3">
                             <i class="las la-credit-card mr-2"></i>
                             <input type="radio" name="methodPayment" id="methodPayment" class="inputToggle mr-1"
                                 value="creditCard" wire:model="methodPayment">
                             PagSeguro - Cartão de Crédito
                         </label>
-                        <input type="hidden" name='brandCreditCard' id='brandCreditCard' wire:model="brandCreditCard">
+                        <input type="hidden" name='brandCreditCard' id='brandCreditCard'
+                            wire:model="brandCreditCard">
                     </div>
                     <div class="input-toggle-content @if ($methodPayment === 'creditCard') active @endif ml">
                         <div class="row w-100 p-2">
@@ -390,15 +404,15 @@
                             @error('nameCard')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
                             @enderror
-                            <input type="text" class="form-control" id="nomeImpressoCartao" placeholder="Nome impresso no cartão"
-                                wire:model.lazy="nameCard">
+                            <input type="text" class="form-control" id="nomeImpressoCartao"
+                                placeholder="Nome impresso no cartão" wire:model.lazy="nameCard">
                         </div>
                         <div class="row w-100 p-2">
                             @error('documentIdCard')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
                             @enderror
-                            <input type="text" class="form-control cpf" placeholder="CPF/CNPJ do titular do cartão"
-                                wire:model.lazy="documentIdCard">
+                            <input type="text" class="form-control cpf"
+                                placeholder="CPF/CNPJ do titular do cartão" wire:model.lazy="documentIdCard">
                         </div>
 
                         <div class="d-flex align-items-center row w-100">
@@ -432,8 +446,8 @@
                                 <select name="" id="expYearCreditCard" class="form-control"
                                     wire:model.lazy="expirationYearCard">
                                     <option value="null" disabled>Ano</option>
-                                    @for ($i=date('Y');$i <= date('Y')+12;$i++)
-                                        <option value="{{$i}}">{{$i}}</option>
+                                    @for ($i = date('Y'); $i <= date('Y') + 12; $i++)
+                                        <option value="{{ $i }}">{{ $i }}</option>
                                     @endfor
                                 </select>
                             </div>
@@ -442,7 +456,7 @@
                             @error('cvv')
                                 <span class="error p-2" style="color: red;">{{ $message }}</span>
                             @enderror
-                            <div class="col-md-8 p-1 d-flex align-items-center">
+                            <div class="col-md-8 d-flex align-items-center p-1">
                                 <label for="cvv_credit" class="m-0">Código de segurança</label>
                             </div>
                             <div class="col-md-4 p-1">
@@ -465,7 +479,7 @@
                                 <option value="null" disabled>Parcelamento</option>
                                 @foreach ($optionsInstallments as $optionInstallment)
                                     <option value="{{ $optionInstallment['quantity'] }}">
-                                        {{ $optionInstallment['quantity'] .'x de ' .formatPrice($optionInstallment['installmentAmount']) .($optionInstallment['interestFree'] ? ' Sem juros' : ' Com juros') }}
+                                        {{ $optionInstallment['quantity'] . 'x de ' . formatPrice($optionInstallment['installmentAmount']) . ($optionInstallment['interestFree'] ? ' Sem juros' : ' Com juros') }}
                                     </option>
                                 @endforeach
                             </select>
@@ -491,15 +505,19 @@
                     @foreach ($products as $product)
                         <tr>
                             <td>
-                                @if (isset($product['product_combined']['imagens'][0]) && isset($product['product_combined']['imagens'][0]['source']) && !blank($product['product_combined']['imagens'][0]['source']))
+                                @if (isset($product['product_combined']['imagens'][0]) &&
+                                        isset($product['product_combined']['imagens'][0]['source']) &&
+                                        !blank($product['product_combined']['imagens'][0]['source']))
                                     <img src="{{ asset('img/uploads/products/' . $product['product_combined']['imagens'][0]['source']) }}"
                                         width="60" height="60" alt="Imagem em miniatura do produto">
-                                @elseif(isset($product['product_combined']['produto']['imagens'][0]) && isset($product['product_combined']['produto']['imagens'][0]['source']) && !blank($product['product_combined']['produto']['imagens'][0]['source']))
+                                @elseif(isset($product['product_combined']['produto']['imagens'][0]) &&
+                                        isset($product['product_combined']['produto']['imagens'][0]['source']) &&
+                                        !blank($product['product_combined']['produto']['imagens'][0]['source']))
                                     <img src="{{ asset('img/uploads/products/' . $product['product_combined']['produto']['imagens'][0]['source']) }}"
                                         width="60" height="60" alt="Imagem em miniatura do produto">
                                 @else
-                                    <img src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}" width="60"
-                                        height="60" alt="Imagem em miniatura do produto">
+                                    <img src="{{ asset('img/uploads/products/produto_placeholder.jpg') }}"
+                                        width="60" height="60" alt="Imagem em miniatura do produto">
                                 @endif
                             </td>
                             <td><strong>{{ $product['product_combined']['nome'] }}</strong></td>
@@ -536,14 +554,14 @@
         </div>
     </div>
     <script>
-     /*    window.addEventListener('load', event => {
-            // ----------- CONFIGURAR SESSION ID --------------
-            PagSeguroDirectPayment.setSessionId('{{ $sessionId }}');
+        /*    window.addEventListener('load', event => {
+                // ----------- CONFIGURAR SESSION ID --------------
+                PagSeguroDirectPayment.setSessionId('{{ $sessionId }}');
 
-            // Busca os bancos disponíveis para eft
-            getBanksEFTPagSeguro();
+                // Busca os bancos disponíveis para eft
+                getBanksEFTPagSeguro();
 
-        }) */
+            }) */
 
         /* // ---------- VERIFICA SE A HASH JÁ FOI INSERIDA E PREENCHE SE NÃO FOI --------
         function checkHasHash() {
@@ -561,22 +579,22 @@
         } */
 
         /* // ----------- BUSCAR BANDEIRA DO CARTAO ----------
-        window.addEventListener('getBrandCard', (event) => {
-            var numberCard = event.detail;
-            PagSeguroDirectPayment.getBrand({
-                cardBin: numberCard,
-                success: function(response) {
-                    var nameBrand = response.brand.name;
-                    @this.set('brandCreditCard', nameBrand);
-                },
-                error: function(response) {
-                    @this.set('brandCreditCard', null);
-                    console.log('error', 'getBrand', response);
-                    return false;
-                }
-            });
-        })
- */
+            window.addEventListener('getBrandCard', (event) => {
+                var numberCard = event.detail;
+                PagSeguroDirectPayment.getBrand({
+                    cardBin: numberCard,
+                    success: function(response) {
+                        var nameBrand = response.brand.name;
+                        @this.set('brandCreditCard', nameBrand);
+                    },
+                    error: function(response) {
+                        @this.set('brandCreditCard', null);
+                        console.log('error', 'getBrand', response);
+                        return false;
+                    }
+                });
+            })
+     */
         // ----------- BUSCAR PARCELAMENTOS ----------
         /* window.addEventListener('updatedValueTotal', (event) => {
             var cardNumber = event.detail;
@@ -670,7 +688,7 @@
                 }
             });
         } */
-       function submitForm() {
+        function submitForm() {
             @this.set('tokenCreditCard', encryptCreditCard());
             @this.finish();
         }

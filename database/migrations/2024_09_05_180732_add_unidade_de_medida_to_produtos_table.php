@@ -14,7 +14,7 @@ class AddUnidadeDeMedidaToProdutosTable extends Migration
     public function up()
     {
         Schema::table('produtos', function (Blueprint $table) {
-            $table->string('unidade_de_medida', 10)->default('m2')->after('preco');
+            $table->string('unidade_de_medida', 10)->default('')->after('preco');
         });
     }
 

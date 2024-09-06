@@ -862,7 +862,7 @@ header {
     position: absolute;
     top: 0;
     left: 0;
-    transform: translateY(-100%);
+    transform: translateY(-99%);
     background-image: url(../img/multigrama/elemento_footer_verde_escuro.svg);
     background-size: cover;
     width: 100%;
