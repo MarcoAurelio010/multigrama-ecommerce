@@ -55,13 +55,15 @@
             </h3>
     
             <div class="social-media-wrapper">
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.instagram.com/multigramasintetica/" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_insta.svg') }}" alt="">
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer">
+
+                <a href="https://www.facebook.com/multigramasintetica/" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_face.svg') }}" alt="">
                 </a>
-                <a href="#" target="_blank" rel="noopener noreferrer">
+
+                <a href="https://www.youtube.com/watch?v=mRC78MogErc" target="_blank" rel="noopener noreferrer">
                     <img src="{{ asset('img/multigrama/socialmedia_youtube.svg') }}" alt="">
                 </a>
             </div>
