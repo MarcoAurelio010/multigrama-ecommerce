@@ -3,6 +3,8 @@
         <i class="las la-spinner la-5x la-spin"></i>
     </span>
     <form action="" class="create-product">
+        @csrf
+
         <header class="admin__header">
             <div class="container-fluid">
                 <div class="d-flex justify-content-between align-items-center">
