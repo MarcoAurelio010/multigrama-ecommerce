@@ -211,6 +211,7 @@ input[type="number"] {
     width: 100%;
     aspect-ratio: 1920/170;
     max-height: 170px;
+    margin-top: -1px;
 }
 
 .separator {
@@ -659,4 +660,10 @@ input[type="number"] {
 }
 .loading_class i {
     color: #fff;
+}
+
+@media (max-width: 900px) {
+    .title-alternative {
+        margin-bottom: 0;
+    }
 }
