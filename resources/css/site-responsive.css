@@ -323,6 +323,10 @@
     }
 
     /* ================FIRST SECTION================ */
+    .hero-banner-wrapper {
+        min-height: 80svh;
+    }
+
     .carousel__banner {
         height: calc(100vh - 175px) !important;
         min-height: calc(100vh - 175px);
