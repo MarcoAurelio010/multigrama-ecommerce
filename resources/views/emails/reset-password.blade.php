@@ -192,7 +192,7 @@ align="center" colspan="2">
                                 text-decoration: none;
                                 border: 1px solid transparent;
                                 display: block;
-                                background: #b40505 0% 0% no-repeat padding-box;
+                                background: #9bb664 0% 0% no-repeat padding-box;
                                 font: normal normal normal 15px Montserrat;
                                 color: #ffffff !important; padding: 5%;">
                         CRIAR NOVA SENHA
