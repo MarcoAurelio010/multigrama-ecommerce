@@ -145,7 +145,6 @@
                             <div class="unidade-wrapper">
                                 <input wire:model="produto.preco" name="valor-produto" id="valor-produto"
                                     class="form-control money px-1 text-center" type="text" />
-                                <span class="unidade-separator">/</span>
                                 <input wire:model="produto.unidade_de_medida" name="unidade_de_medida" id="unidade_de_medida"
                                 class="form-control unidade-de-medida px-1 text-center" type="text" />
                             </div>

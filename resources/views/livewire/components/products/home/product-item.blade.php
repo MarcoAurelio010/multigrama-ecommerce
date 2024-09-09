@@ -18,7 +18,6 @@
                 <div class="product__price__medida">
                     <p><strong>{{ formatPrice($product['preco']) }}</strong></p>
                     @if (!empty($product->unidade_de_medida))
-                        <div>/</div>
                         <p>{{ $product->unidade_de_medida }}</p>
                     @endif
                 </div>
