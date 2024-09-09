@@ -1175,7 +1175,7 @@ header {
 .product__price__medida {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0px;
     font-size: 1.5rem;
 }
 
