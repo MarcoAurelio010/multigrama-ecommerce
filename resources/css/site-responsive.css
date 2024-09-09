@@ -337,6 +337,10 @@
         grid-template-columns: 1fr 1fr;
     }
 
+    .product__price__medida {
+        font-size: 1rem;
+    }
+
     /* ================PARALLAX SEPARATOR================ */
     .parallax__separator {
         display: none;

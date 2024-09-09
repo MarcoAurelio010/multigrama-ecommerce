@@ -58,7 +58,7 @@
                     </div>
                 @endif
                 @foreach ($products as $product)
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-lg-4 col-md-6 col-6">
                         <livewire:components.products.home.product-item :product="$product" :key="'show_product_'.$product['id']" />
                     </div>
                 @endforeach
