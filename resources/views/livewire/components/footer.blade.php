@@ -18,7 +18,7 @@
                                 <a href="tel:(11) 4031-3496">(11) 4031-3496</a>
                             </li>
                             <li>
-                                <a href="mailto:vendas@multigrama.com.br">vendas@multigrama.com.br</a>
+                                <a href="mailto:vendas@multigramadecor.com.br">vendas@multigramadecor.com.br</a>
                             </li>
                         </ul>
                     </div>
