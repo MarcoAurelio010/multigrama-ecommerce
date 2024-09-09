@@ -212,8 +212,8 @@ align="center" colspan="2">
             <tr>
                 <td style="padding: 20px 30px 10px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 15px; font-weight: bold;"
                     colspan="4">
-                    Email: <a href="mailto:vendas@multigrama.com.br"
-                        style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigrama.com.br</a><br>
+                    Email: <a href="mailto:vendas@multigramadecor.com.br"
+                        style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigramadecor.com.br</a><br>
                     Telefone: Central de Atendimento ao Cliente:
                 </td>
             </tr>
@@ -358,8 +358,8 @@ align="center" colspan="2">
             <td style="padding: 20px 30px 40px 40px; font-family: 'Montserrat'; line-height: 27px; color: #1D1D1D; font-size: 15px; font-weight: normal;"
                 colspan="4">
                 Quaisquer dúvidas, contate-nos pelo email<br>
-                <a href="mailto:vendas@multigrama.com.br"
-                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigrama.com.br</a>, pelo
+                <a href="mailto:vendas@multigramadecor.com.br"
+                    style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigramadecor.com.br</a>, pelo
                 telefone/whatsapp:<br>
                 <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
                 Horário de Atendimento: Segunda a sábado das<br>
