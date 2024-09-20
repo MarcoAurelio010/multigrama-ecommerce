@@ -191,16 +191,16 @@ class Checkout extends Component
             'billingAddress.complemento' => 'sometimes',
 
             // Delivery address rules
-            'deliveryAddress.cep' => 'required',
+            /* 'deliveryAddress.cep' => 'required',
             'deliveryAddress.endereco' => 'required',
             'deliveryAddress.numero' => 'required',
             'deliveryAddress.bairro' => 'required',
             'deliveryAddress.cidade' => 'required',
             'deliveryAddress.estado' => 'required',
-            'deliveryAddress.complemento' => 'sometimes',
+            'deliveryAddress.complemento' => 'sometimes', */
 
             // Payment
-            'methodShippingSelected' => 'required',
+            /* 'methodShippingSelected' => 'required', */
             'methodPayment' => 'required',
 
             // Credit card rules
@@ -251,7 +251,7 @@ class Checkout extends Component
 
     public function render()
     {
-        $this->generateShipping();
+        // $this->generateShipping();
         $this->calculateValueTotal();
         return view('livewire..site.checkout');
     }
@@ -502,11 +502,11 @@ class Checkout extends Component
             $dataOrder = [
                 'id_cliente' => Auth::user()->id,
                 'preco_produtos' => $this->subTotal,
-                'opcao_frete' => $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
-                'preco_frete' => $this->shippingSelected['value'],
+                'opcao_frete' => is_null($this->shippingSelected) ? "" : $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
+                'preco_frete' => is_null($this->shippingSelected) ? 0 : $this->shippingSelected['value'],
                 'descontos' => 0,
                 'preco_total' => $this->valueTotal,
-                'previsao_entrega' => $this->shippingSelected['deadline'],
+                'previsao_entrega' => is_null($this->shippingSelected) ? "0" : $this->shippingSelected['deadline'],
                 'id_endereco_entrega' => $deliveryAddress->id,
                 'status' => Pedidos::STATUS_ORDER_MADE,
                 'endereco_cobranca_id' => $billingAddress->id,
@@ -570,8 +570,8 @@ class Checkout extends Component
                     'cidade' => $deliveryAddress->cidade,
                     'estado' => $deliveryAddress->estado,
                     'pais' => 'Brasil',
-                    'valor' => $this->shippingSelected['value'],
-                    'tipo' => $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
+                    'valor' => is_null($this->shippingSelected) ? 0 : $this->shippingSelected['value'],
+                    'tipo' => is_null($this->shippingSelected) ? "" : $this->shippingSelected['company'] . ' ' . $this->shippingSelected['service'],
                 ],
             ];
 
