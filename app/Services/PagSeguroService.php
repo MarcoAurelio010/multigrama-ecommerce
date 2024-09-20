@@ -223,28 +223,29 @@ class PagSeguroService
             'payment_method' => $this->criarPaymentMethodBody($data),
         ];
 
-        $shipping = [
-            'address' => [
-                'street' => $data['entrega']['endereco'],
-                'number' => $data['entrega']['numero'],
-                'locality' => $data['entrega']['bairro'],
-                'city' => $data['entrega']['cidade'],
-                'region_code' => $data['entrega']['estado'],
-                'country' => 'BRA',
-                'postal_code' => $data['entrega']['cep'],
-            ]
-        ];
-        if ($data['entrega']['complemento']) {
-            $shipping['address']['complement'] = $data['entrega']['complemento'];
-        }
-
         $body = [
             // 'reference_id' => $data['reference_id'],
             'customer' => $customer,
             'items' => $items,
             'charges' => [$charges],
-            'shipping' => $shipping,
         ];
+
+        if (!is_null($data['entrega'])) {
+            $shipping = [
+                'address' => [
+                    'street' => $data['entrega']['endereco'],
+                    'number' => $data['entrega']['numero'],
+                    'locality' => $data['entrega']['bairro'],
+                    'city' => $data['entrega']['cidade'],
+                    'region_code' => $data['entrega']['estado'],
+                    'country' => 'BRA',
+                    'postal_code' => $data['entrega']['cep'],
+                ]
+            ];
+            if ($data['entrega']['complemento']) {
+                $shipping['address']['complement'] = $data['entrega']['complemento'];
+            }
+        }
 
         return $body;
     }
