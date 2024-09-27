@@ -12,7 +12,7 @@ class GetAndUpdatePaymentsPagSeguro extends Command
      *
      * @var string
      */
-    protected $signature = 'pagseguro:update-payment {--lastHours=1}';
+    protected $signature = 'pagseguro:update-payment';
 
     /**
      * The console command description.
@@ -37,16 +37,15 @@ class GetAndUpdatePaymentsPagSeguro extends Command
      *
      * @return int
      */
-    public function handle($lastHoursProp = 1)
+    public function handle()
     {
         echo "Iniciando atualização de pagamentos do PagSeguro\n";
 
         $service = app()->make(PagSeguroService::class);
 
         try {
-            // $lastHours = $this->option('lastHours') ?? $lastHoursProp;
-            $lastHours = $lastHoursProp;
-            $service->updatePaymentJob($lastHours);
+            $hoursToCheck = (((int) config('pagseguro.boleto_days_to_expire')) * 24) + 1;
+            $service->updatePaymentJob($hoursToCheck);
             return 1;
         } catch (\Throwable $th) {
             throw $th;

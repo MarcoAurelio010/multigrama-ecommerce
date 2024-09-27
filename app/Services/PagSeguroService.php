@@ -6,7 +6,6 @@ use App\Helpers\ExternalRequests;
 use App\Models\Pagamentos;
 use App\Models\Pedidos;
 use Carbon\Carbon;
-use DateTime;
 use DateTimeZone;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -145,10 +144,11 @@ class PagSeguroService
                 }
             }
         */
+                $dueDate = (new \DateTime())->modify('+' . trim(config('pagseguro.boleto_days_to_expire')) . ' day');
                 return [
                     'type' => $this::BOLETO,
                     'boleto' => [
-                        'due_date' => (new DateTime('tomorrow'))->format('Y-m-d'),
+                        'due_date' => $dueDate->format('Y-m-d'),
                         'holder' => [
                             'name' => $data['nome'],
                             'tax_id' => $data['cpf'],
