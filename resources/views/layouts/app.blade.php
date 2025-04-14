@@ -12,9 +12,7 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
     <meta name="title" content="{{ config('app.name', 'Laravel') }}">
     <meta name="description"
-        content='Uma equipe voltada ao "mundo do café" e seus encantos. Direcionada à arte de
-        preparar, beber e difundir o café em seus atraentes detalhes. Tanto aos "profissionais" quanto aos "iniciantes"
-        . A oferecer-lhes produtos exclusivos, de alta qualidade e requinte.'>
+        content='Líder em vendas de grama sintética no Brasil!'>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -68,7 +66,7 @@
 <body>
     <a class="btn--whatsapp" href="https://api.whatsapp.com/send/?phone=5511981359366" target="_blank" rel="noopener noreferrer"><img
         src="{{ asset('img/default-assets/rodape_whatsapp_icn.svg') }}" alt="Whatsapp"></a>
-        
+
     <header>
         @livewire('components.header', ['updateCart' => request()->updateCart ? true : false])
     </header>
