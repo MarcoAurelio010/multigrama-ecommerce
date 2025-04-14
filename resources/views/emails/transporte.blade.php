@@ -234,7 +234,7 @@
                 <a href="mailto:vendas@multigramadecor.com.br"
                     style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigramadecor.com.br</a>, pelo
                 telefone/whatsapp:<br>
-                <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
+                <b><a href="tel:+5511981359366" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
                 Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
             </td>

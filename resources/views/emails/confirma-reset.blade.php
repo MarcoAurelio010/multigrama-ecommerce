@@ -152,7 +152,7 @@
         <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             style="margin-top: 40px !important;" class="email-container">
             <tr>
-                <td style="padding: 10px 20px;" 
+                <td style="padding: 10px 20px;"
 align="center" colspan="2">
                     <img src="{{ asset('img/multigrama/header_logo.png') }}"
                         style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
@@ -182,7 +182,7 @@ align="center" colspan="2">
             <td style="padding: 30px 50px 0px 40px; font-family: 'Montserrat'; line-height: 25px; color: #1D1D1D; font-size: 16px; font-weight: normal; padding-bottom: 150px;"
                 colspan="4">
                 Se precisar de ajuda, ligue para a nossa centra de atendimento a<br>
-                usuários: <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19)
+                usuários: <b><a href="tel:+5511981359366" style="color:#000000;text-decoration:none;">(19)
                         99966-9950</a></b>
             </td>
         </table>

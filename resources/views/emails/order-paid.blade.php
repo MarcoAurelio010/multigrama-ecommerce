@@ -151,7 +151,7 @@
         <table id="titulo" role="presentation" cellspacing="0" cellpadding="0" border="0" width="650px"
             style="margin-top: 40px !important;" class="email-container">
             <tr>
-                <td style="padding: 10px 20px;" 
+                <td style="padding: 10px 20px;"
 align="center" colspan="2">
                     <img src="{{ asset('img/multigrama/header_logo.png') }}"
                         style="object-fit: cover;max-width:120px;padding:10px 0px;" alt="Multigrama">
@@ -200,7 +200,7 @@ align="center" colspan="2">
                 <a href="mailto:vendas@multigramadecor.com.br"
                     style="color: #1D1D1D; font-weight: bold; text-decoration: none;">vendas@multigramadecor.com.br</a>, pelo
                 telefone/whatsapp:<br>
-                <b><a href="tel:+5519999669950" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
+                <b><a href="tel:+5511981359366" style="color:#000000;text-decoration:none;">(19) 99966-9950</a></b>.
                 Horário de Atendimento: Segunda a sábado das<br>
                 10h às 22h e Domingo e Feriados das 13h às 20h.<br>
             </td>
