@@ -49,7 +49,7 @@ Route::as('site.')->group(function () {
     Route::get('/posts', Blog::class)->name('post.list');
     Route::get('/contact', Contact::class)->name('contact');
     Route::get('/about', About::class)->name('about');
-    Route::get('/exchange', Exchange::class)->name('exchange');
+    Route::get('/trocas-e-devolucoes', Exchange::class)->name('exchange');
     Route::get('/terms', Terms::class)->name('terms');
     Route::get('/privacy', Privacy::class)->name('privacy');
     Route::get('/product/category/{categoryId?}', \App\Http\Livewire\Site\Products::class)->name('porcategoria');
@@ -83,7 +83,7 @@ Route::middleware(['admin', 'auth'])->group(function () {
 
         // Rotas de posts
         Route::resource('/admin/posts', PostController::class);
-        
+
         // Rotas de pedidos
         Route::resource('/admin/orders', AdminPedidosController::class);
 
@@ -91,13 +91,13 @@ Route::middleware(['admin', 'auth'])->group(function () {
         Route::resource('/admin/attributes', AtributosController::class);
         Route::resource('/admin/attribute-values', AtributosValuesController::class);
 
-        
+
         // Rotas de categoria
         Route::resource('/admin/categories', CategoriasController::class);
         Route::post('/admin/sub-categories', [CategoriasController::class, 'storeSubCategory'])->name('sub-categories.store');
         Route::delete('/admin/sub-categories/{subCategory}', [CategoriasController::class, 'destroySubCategory'])->name('sub-categories.destroy');
         Route::delete('/admin/categories/multiples/delete', [CategoriasController::class, 'multipleDestroy'])->name('categories.multiple.destroy');
-        
+
         // Rotas de banners
         Route::get('/admin/banners', [BannersController::class, 'index'])->name('banners.index');
         Route::get('/admin/banners/create', [BannersController::class, 'create'])->name('banners.create');
@@ -110,7 +110,7 @@ Route::middleware(['admin', 'auth'])->group(function () {
 
         // Rotas de clientes
         Route::get('/admin/clients', ClienteList::class)->name('clients.index');
-        Route::get('/admin/clients/{id}', ClienteEdit::class)->name('clients.edit');        
+        Route::get('/admin/clients/{id}', ClienteEdit::class)->name('clients.edit');
     });
 });
 

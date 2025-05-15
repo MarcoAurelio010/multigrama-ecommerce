@@ -39,7 +39,7 @@
             </div>
 
             <div class="footer-images">
-                {{-- <div class="footer-navigation">
+                <div class="footer-navigation">
                     <div class="footer-navigation__section">
                         <p class="footer-title">Dúvidas</p>
                         <ul class="footer-list">
@@ -47,7 +47,7 @@
                             <li><a href="{{ route('site.exchange') }}">Troca e Devolução</a></li>
                         </ul>
                     </div>
-                </div> --}}
+                </div>
                 <div class="footer-navigation__section">
                     <p class="footer-title">Institucional</p>
                     <ul class="footer-list">
