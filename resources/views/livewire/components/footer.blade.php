@@ -44,7 +44,7 @@
                         <p class="footer-title">Dúvidas</p>
                         <ul class="footer-list">
                             <li><a href="{{ route('site.contact') }}">Contato</a></li>
-                            <li><a href="{{ route('site.exchange') }}">Troca e Devolução</a></li>
+                            <li><a href="{{ route('site.exchange') }}">Trocas e Devoluções</a></li>
                         </ul>
                     </div>
                 </div>
