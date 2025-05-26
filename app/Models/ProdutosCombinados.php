@@ -32,6 +32,7 @@ class ProdutosCombinados extends Model
         'qtd_estoque',
         'combinacao_atributos',
         'status',
+        'google_product_id',
     ];
 
     public static function updateProdutoCombinado(self $produto = null, $data = [])
