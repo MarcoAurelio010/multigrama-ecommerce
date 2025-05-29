@@ -17,3 +17,7 @@ yarn-error.log
 *.DS_Store
 
 /public/img/uploads/
+
+# Google shopping API
+/storage/keys/*
+!/storage/keys/.gitkeep
