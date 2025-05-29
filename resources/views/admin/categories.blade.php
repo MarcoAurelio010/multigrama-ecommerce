@@ -25,14 +25,35 @@
         </header>
 
         <div class="container">
-            <div class="category-input-wrapper">
-                <div class="category-input-name">
+            <div class="d-flex align-items-start category-input-wrapper" style="gap: 32px;">
+                <div class="category-input-name" style="min-width: 300px;">
                     <label for="nome">Nome da Categoria</label>
                     <input name="nome" class="form-control mb-2" type="text" placeholder="Nome..."
                         value="{{ isset($category) ? $category->nome : null }}">
-                    <small>*Tamanho do nome: <strong>20</strong> Caracteres</small>
+                    <small style="margin-top:2px; display:block;">*Tamanho do nome: <strong>20</strong> Caracteres</small>
                 </div>
-                <div class="d-flex ml-5">
+                <div class="category-input-google-category-id" style="min-width: 300px; margin-top: 2px;">
+                    <label for="google_category_id" style="margin-bottom: 7px;">Categoria Google</label>
+                    <select name="google_category_id" class="form-control" required>
+                        <option value="3405" {{ (isset($category) && $category->google_category_id == 3405) ? 'selected' : '' }}>Grama (padrão)
+                        </option>
+                        <option value="1043" {{ (isset($category) && $category->google_category_id == 1043) ? 'selected' : '' }}>Grama para Golf
+                        </option>
+                        <option value="1111" {{ (isset($category) && $category->google_category_id == 1111) ? 'selected' : '' }}>
+                            Grama para Futebol</option>
+                        <option value="1065" {{ (isset($category) && $category->google_category_id == 1065) ? 'selected' : '' }}>
+                            Grama para Tênis</option>
+                        <option value="703" {{ (isset($category) && $category->google_category_id == 703) ? 'selected' : '' }}>
+                            Grama Decorativa/Jardim</option>
+                        <option value="6348" {{ (isset($category) && $category->google_category_id == 6348) ? 'selected' : '' }}>
+                            Grama para Clubes/Condomínios</option>
+                        <option value="2962" {{ (isset($category) && $category->google_category_id == 2962) ? 'selected' : '' }}>Jardinagem </option>
+                        <option value="3173" {{ (isset($category) && $category->google_category_id == 3173) ? 'selected' : '' }}>Ferramentas para Jardinagem</option>
+                        <option value="543560" {{ (isset($category) && $category->google_category_id == 543560) ? 'selected' : '' }}>Plantas para Jardim</option>
+                        <option value="543559" {{ (isset($category) && $category->google_category_id == 543559) ? 'selected' : '' }}>Arbustos e Cercas Vivas</option>
+                    </select>
+                </div>
+                <div class="d-flex flex-column align-items-center" style="min-width: 220px;">
                     <label for="imagem_thumb">Imagem da Categoria:</label>
                     <div class="category-input-image">
                         <div class="drag-image">

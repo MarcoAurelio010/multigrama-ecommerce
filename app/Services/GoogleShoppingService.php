@@ -9,6 +9,7 @@ use Google\Service\ShoppingContent as Google_Service_ShoppingContent;
 use Google\Service\ShoppingContent\Price as Google_Price;
 use Google\Service\ShoppingContent\Product as Google_Product;
 use App\Models\ProdutosCombinados;
+
 class GoogleShoppingService
 {
     protected $client;
@@ -63,17 +64,6 @@ class GoogleShoppingService
         }
     }
 
-    public function updateProduct(string $productId, ProdutosCombinados $product)
-    {
-        try {
-            $product = $this->mapToGoogleProduct($product);
-            $response = $this->service->products->insert($this->merchantId, $product);
-            return $response;
-        } catch (Exception $e) {
-            throw new Exception("Erro ao atualizar produto no Google Shopping: " . $e->getMessage());
-        }
-    }
-
     public function deleteProduct(string $productId)
     {
         try {
@@ -82,17 +72,6 @@ class GoogleShoppingService
             throw new Exception("Erro ao deletar produto no Google Shopping: " . $e->getMessage());
         }
     }
-
-    /* public function getProduct(string $sku)
-    {
-        try {
-            $productId = "online:pt-BR:BR:$sku";
-            $response = $this->service->products->get($this->merchantId, $productId);
-            return $response;
-        } catch (Exception $e) {
-            throw new Exception("Erro ao buscar produto no Google Shopping: " . $e->getMessage());
-        }
-    } */
 
     private function mapToGoogleProduct(ProdutosCombinados $product): Google_Product
     {
@@ -158,23 +137,6 @@ class GoogleShoppingService
         return $imageUrl;
     }
 
-    public function listProducts()
-    {
-        try {
-            $parameters = ['maxResults' => 10];
-            $products = $this->service->products->listProducts($this->merchantId, $parameters);
-
-            if (!empty($products->getResources())) {
-                foreach ($products->getResources() as $product) {
-                    echo "Produto encontrado: {$product->getId()} - {$product->getTitle()}\n";
-                }
-            } else {
-                echo "Nenhum produto encontrado no Google Shopping.\n";
-            }
-        } catch (Exception $e) {
-            echo "Erro ao listar produtos: {$e->getMessage()}\n";
-        }
-    }
 
     public function syncProductsToGoogle()
     {
