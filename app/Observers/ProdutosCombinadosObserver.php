@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\ProdutosCombinados;
+use App\Services\GoogleShoppingService;
+
+class ProdutosCombinadosObserver
+{
+    protected GoogleShoppingService $googleShoppingService;
+
+    public function __construct(GoogleShoppingService $googleShoppingService)
+    {
+        $this->googleShoppingService = $googleShoppingService;
+    }
+
+    public function created(ProdutosCombinados $product): void
+    {
+        $this->googleShoppingService->createProductAndSaveId($product);
+    }
+
+    public function updated(ProdutosCombinados $product): void
+    {
+        if ($this->onlyGoogleProductIdChanged($product)) {
+            return;
+        }
+
+        if (!empty($product->google_product_id)) {
+            $this->googleShoppingService->updateProduct($product->google_product_id, $product);
+        }
+    }
+
+    public function deleted(ProdutosCombinados $product): void
+    {
+        if (!empty($product->google_product_id)) {
+            $this->googleShoppingService->deleteProduct($product->google_product_id);
+        }
+    }
+
+
+    private function onlyGoogleProductIdChanged(ProdutosCombinados $product): bool
+    {
+        $changes = $product->getChanges();
+        return count($changes) === 1 && array_key_exists('google_product_id', $changes);
+    }
+}
