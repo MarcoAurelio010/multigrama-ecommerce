@@ -18,7 +18,7 @@ class GoogleShoppingService
 
     public function __construct()
     {
-        $keysFilePath = storage_path('keys/google_shopping_credentials.json');
+        $keysFilePath = storage_path('keys/google-shopping-credentials.json');
         if (!file_exists($keysFilePath)) {
             throw new Exception("Arquivo de credenciais do Google Shopping não encontrado: $keysFilePath");
         }
