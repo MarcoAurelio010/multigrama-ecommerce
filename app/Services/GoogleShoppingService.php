@@ -49,6 +49,7 @@ class GoogleShoppingService
     {
         $response = $this->createProduct($produto);
         $produto->google_product_id = $response->getId();
+
         $produto->save();
     }
 

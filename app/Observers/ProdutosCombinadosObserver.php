@@ -27,6 +27,8 @@ class ProdutosCombinadosObserver
 
         if (!empty($product->google_product_id)) {
             $this->googleShoppingService->createProduct($product->google_product_id, $product);
+        } else {
+            $this->googleShoppingService->createProductAndSaveId($product);
         }
     }
 
