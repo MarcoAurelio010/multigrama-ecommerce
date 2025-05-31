@@ -26,7 +26,7 @@ class GoogleShoppingService
         $credentials = json_decode(file_get_contents($keysFilePath), $isAssociativeFile);
 
         $this->merchantId = config('google_shopping.merchant_id');
-        if (empty($merchantId)) {
+        if (empty($this->merchantId)) {
             throw new Exception("Merchant ID não configurado no arquivo de configuração.");
         }
 
