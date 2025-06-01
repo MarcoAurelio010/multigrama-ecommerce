@@ -11,16 +11,26 @@ class ProdutosCombinadosObserver
 
     public function __construct(GoogleShoppingService $googleShoppingService)
     {
-        $this->googleShoppingService = $googleShoppingService;
+        if (config('google_shopping.is_enabled')) {
+            $this->googleShoppingService = $googleShoppingService;
+        }
     }
 
     public function created(ProdutosCombinados $product): void
     {
+        if (!config('google_shopping.is_enabled')) {
+            return;
+        }
+
         $this->googleShoppingService->createProductAndSaveId($product);
     }
 
     public function updated(ProdutosCombinados $product): void
     {
+        if (!config('google_shopping.is_enabled')) {
+            return;
+        }
+
         if ($this->onlyGoogleProductIdChanged($product)) {
             return;
         }
@@ -34,6 +44,10 @@ class ProdutosCombinadosObserver
 
     public function deleted(ProdutosCombinados $product): void
     {
+        if (!config('google_shopping.is_enabled')) {
+            return;
+        }
+
         if (!empty($product->google_product_id)) {
             $this->googleShoppingService->deleteProduct($product->google_product_id);
         }
