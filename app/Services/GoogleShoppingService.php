@@ -52,6 +52,7 @@ class GoogleShoppingService
         $produto->google_product_id = $response->getId();
 
         $produto->save();
+        // dd($response., $response->getId();)
     }
 
     public function createProduct(ProdutosCombinados $productData)
@@ -63,6 +64,23 @@ class GoogleShoppingService
             return $response;
         } catch (Exception $e) {
             throw new Exception("Erro ao criar produto no Google Shopping: " . $e->getMessage());
+        }
+    }
+
+    public function updateProduct(ProdutosCombinados $productData)
+    {
+        try {
+            $googleProduct = $this->mapToGoogleProduct($productData);
+            $googleProduct->setId($productData->google_product_id);
+
+            $response = $this->service->products->update(
+                $this->merchantId,
+                $productData->google_product_id,
+                $googleProduct
+            );
+            return $response;
+        } catch (Exception $e) {
+            throw new Exception("Erro ao atualizar produto no Google Shopping: " . $e->getMessage());
         }
     }
 

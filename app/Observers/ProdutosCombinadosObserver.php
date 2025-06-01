@@ -25,10 +25,10 @@ class ProdutosCombinadosObserver
             return;
         }
 
-        if (!empty($product->google_product_id)) {
-            $this->googleShoppingService->createProduct($product->google_product_id, $product);
-        } else {
+        if (empty($product->google_product_id)) {
             $this->googleShoppingService->createProductAndSaveId($product);
+        } else {
+            $this->googleShoppingService->updateProduct($product);
         }
     }
 
