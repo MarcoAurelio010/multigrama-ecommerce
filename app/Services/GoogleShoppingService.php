@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Produtos;
 use Exception;
 
 use Google\Client as Google_Client;
@@ -85,15 +86,15 @@ class GoogleShoppingService
         $productUrl = url('/products/' . $product->id);
         $googleProduct->setLink($productUrl);
 
-        // Force load relations
-        $product->loadMissing(['categorias', 'imagens']);
+
+        $baseProduct = Produtos::with(['imagens', 'categorias'])->find($product->id_produto);
+
 
         // Category (Google Product Category)
-        $categoryId = $this->getGoogleCategoryId($product);
-        $googleProduct->setGoogleProductCategory((string)$categoryId ?? config('google_shopping.default_category_id'));
+        $categoryId = $this->getGoogleCategoryId($baseProduct);
+        $googleProduct->setGoogleProductCategory($categoryId);
 
-        // Image: use the first image from imagens relation (primary image is first)
-        $imageUrl = $this->getProductImageUrl($product);
+        $imageUrl = $this->getProductImageUrl($baseProduct);
         $googleProduct->setImageLink($imageUrl);
 
         $googleProduct->setContentLanguage('pt');
@@ -113,7 +114,7 @@ class GoogleShoppingService
     /**
      * Get the Google Product Category ID for a product.
      */
-    private function getGoogleCategoryId(ProdutosCombinados $product)
+    private function getGoogleCategoryId(Produtos $product)
     {
         $categoryId = null;
         if ($product->categorias && count($product->categorias) > 0) {

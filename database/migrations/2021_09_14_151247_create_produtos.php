@@ -18,6 +18,7 @@ class CreateProdutos extends Migration
             $table->string('nome')->nullable();
             $table->double('preco')->nullable();
             $table->integer('relevancia')->nullable();
+            $table->string('unidade_de_medida', 10)->nullable();
             $table->text('detalhes')->nullable();
             $table->string('sku')->nullable();
             $table->integer('qtd_estoque')->nullable();

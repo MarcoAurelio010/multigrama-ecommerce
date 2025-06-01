@@ -47,10 +47,6 @@
                             Grama Decorativa/Jardim</option>
                         <option value="6348" {{ (isset($category) && $category->google_category_id == 6348) ? 'selected' : '' }}>
                             Grama para Clubes/Condomínios</option>
-                        <option value="2962" {{ (isset($category) && $category->google_category_id == 2962) ? 'selected' : '' }}>Jardinagem </option>
-                        <option value="3173" {{ (isset($category) && $category->google_category_id == 3173) ? 'selected' : '' }}>Ferramentas para Jardinagem</option>
-                        <option value="543560" {{ (isset($category) && $category->google_category_id == 543560) ? 'selected' : '' }}>Plantas para Jardim</option>
-                        <option value="543559" {{ (isset($category) && $category->google_category_id == 543559) ? 'selected' : '' }}>Arbustos e Cercas Vivas</option>
                     </select>
                 </div>
                 <div class="d-flex flex-column align-items-center" style="min-width: 220px;">
