@@ -98,6 +98,10 @@ class GoogleShoppingService
         $googleProduct = new Google_Product();
         if (!$is_updating) {
             $googleProduct->setOfferId((string)($product->sku ?? $product->id));
+            $googleProduct->setTargetCountry('BR');
+            $googleProduct->setContentLanguage('pt');
+            $googleProduct->setChannel('online');
+            $googleProduct->setCondition('new');
         }
 
         $googleProduct->setTitle((string)($product->nome ?? ''));
@@ -118,11 +122,8 @@ class GoogleShoppingService
         $imageUrl = $this->getProductImageUrl($baseProduct);
         $googleProduct->setImageLink($imageUrl);
 
-        $googleProduct->setContentLanguage('pt');
-        $googleProduct->setTargetCountry('BR');
-        $googleProduct->setChannel('online');
+
         $googleProduct->setAvailability(($product->qtd_estoque ?? 0) > 0 ? 'Em estoque' : 'Esgotado');
-        $googleProduct->setCondition('new');
 
         $price = new Google_Price();
         $price->setValue(number_format((float)($product->preco ?? 0), 2, '.', ''));
