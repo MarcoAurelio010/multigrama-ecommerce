@@ -70,7 +70,8 @@ class GoogleShoppingService
     public function updateProduct(ProdutosCombinados $productData)
     {
         try {
-            $googleProduct = $this->mapToGoogleProduct($productData);
+            $is_updating = true;
+            $googleProduct = $this->mapToGoogleProduct($productData, $is_updating);
 
             $response = $this->service->products->update(
                 $this->merchantId,
@@ -92,10 +93,13 @@ class GoogleShoppingService
         }
     }
 
-    private function mapToGoogleProduct(ProdutosCombinados $product): Google_Product
+    private function mapToGoogleProduct(ProdutosCombinados $product, $is_updating = false): Google_Product
     {
         $googleProduct = new Google_Product();
-        $googleProduct->setOfferId((string)($product->sku ?? $product->id));
+        if (!$is_updating) {
+            $googleProduct->setOfferId((string)($product->sku ?? $product->id));
+        }
+
         $googleProduct->setTitle((string)($product->nome ?? ''));
         $googleProduct->setDescription((string)($product->detalhes ?? 'Descrição não disponível'));
 
