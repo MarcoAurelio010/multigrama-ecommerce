@@ -31,7 +31,7 @@ class ProdutosCombinadosObserver
             return;
         }
 
-        if ($this->onlyGoogleProductIdChanged($product)) {
+        if ($this->onlyGoogleProductIdChanged($product) || $this->onlyAmountChanged($product)) {
             return;
         }
 
@@ -58,5 +58,11 @@ class ProdutosCombinadosObserver
     {
         $changes = $product->getChanges();
         return count($changes) === 1 && array_key_exists('google_product_id', $changes);
+    }
+
+    private function onlyAmountChanged(ProdutosCombinados $product): bool
+    {
+        $changes = $product->getChanges();
+        return count($changes) === 1 && array_key_exists('qtd_estoque', $changes);
     }
 }

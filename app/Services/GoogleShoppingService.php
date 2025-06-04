@@ -71,7 +71,6 @@ class GoogleShoppingService
     {
         try {
             $googleProduct = $this->mapToGoogleProduct($productData);
-            $googleProduct->setId($productData->google_product_id);
 
             $response = $this->service->products->update(
                 $this->merchantId,
@@ -118,7 +117,7 @@ class GoogleShoppingService
         $googleProduct->setContentLanguage('pt');
         $googleProduct->setTargetCountry('BR');
         $googleProduct->setChannel('online');
-        $googleProduct->setAvailability(($product->qtd_estoque ?? 0) > 0 ? 'in stock' : 'out of stock');
+        $googleProduct->setAvailability(($product->qtd_estoque ?? 0) > 0 ? 'Em estoque' : 'Esgotado');
         $googleProduct->setCondition('new');
 
         $price = new Google_Price();
