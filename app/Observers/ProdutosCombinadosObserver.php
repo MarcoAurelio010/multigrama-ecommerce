@@ -35,11 +35,12 @@ class ProdutosCombinadosObserver
             return;
         }
 
-        if (empty($product->google_product_id)) {
-            $this->googleShoppingService->createProductAndSaveId($product);
-        } else {
+        if (!is_null($product->google_product_id)) {
             $this->googleShoppingService->updateProduct($product);
+            return;
         }
+
+        $this->googleShoppingService->createProductAndSaveId($product);
     }
 
     public function deleted(ProdutosCombinados $product): void
