@@ -49,18 +49,15 @@
     <link rel="stylesheet" href="{{ asset('css/site-responsive.css') }}">
     @livewireStyles
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3H2Q5C9BH"></script>
+   <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17050833643"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
+        function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-T3H2Q5C9BH');
+
+        gtag('config', 'AW-17050833643');
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3H2Q5C9BH&debug=true"></script>
 </head>
 
 <body>
