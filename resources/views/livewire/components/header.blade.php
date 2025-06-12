@@ -12,7 +12,7 @@
             <span id="hamburger"></span>
         </button>
 
-        <ul class="content__list" id="menu">
+        {{-- <ul class="content__list" id="menu">
             @foreach ($categories as $category)
                 <li class="content__item">
                     <a href="{{ route('site.porcategoria', $category->id) }}">{{ mb_strtoupper($category->nome, 'UTF-8') }}
@@ -25,7 +25,50 @@
                     CONTATO
                 </a>
             </li>
-        </ul>
+        </ul> --}}
+        <ul class="content__list dropdown" id="menu">
+            @foreach ($categories as $category)
+                @if ($category->parent_id === null)
+                    <li class="content__item">
+                        @php
+                            $isDropdown = false;
+                        @endphp
+
+                        @foreach ($categories as $subCategory)
+                            @if ($category->id === $subCategory->parent_id)
+                                @php
+                                    $isDropdown = true;
+                                @endphp
+                            @endif
+                        @endforeach
+
+                        @if ($isDropdown)
+                            <button type="button" class="dropdown-toggle" id="dropdownMenuButton"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                {{ mb_strtoupper($category->nome, 'UTF-8') }}
+                            </button>
+                        @else
+                            <a href="{{ route('site.porcategoria', $category->id) }}">
+                                {{ mb_strtoupper($category->nome, 'UTF-8') }}
+                            </a>
+                        @endif
+
+                        @if ($isDropdown)
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                @foreach ($categories as $subCategory)
+                                    @if ($category->id === $subCategory->parent_id)
+                                        <li class="content__item">
+                                            <a href="{{ route('site.porcategoria', $subCategory->id) }}">
+                                                {{ mb_strtoupper($subCategory->nome, 'UTF-8') }}
+                                            </a>
+                                        </li>
+                                    @endif
+                                @endforeach
+                            </ul>
+                        @endif
+                    </li>
+                @endif
+            @endforeach
     </nav>
 
     <form action="{{ route('site.product.list') }}" method="GET">
