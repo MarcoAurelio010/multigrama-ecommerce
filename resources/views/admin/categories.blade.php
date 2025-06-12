@@ -47,6 +47,9 @@
                             Grama Decorativa/Jardim</option>
                         <option value="6348" {{ (isset($category) && $category->google_category_id == 6348) ? 'selected' : '' }}>
                             Grama para Clubes/Condomínios</option>
+                            <option value="2826" {{ (isset($category) && $category->google_category_id == 2826) ? 'selected' : '' }}>
+                                Pisos e carpetes
+                            </option>
                     </select>
                 </div>
                 <div class="d-flex flex-column align-items-center" style="min-width: 220px;">
