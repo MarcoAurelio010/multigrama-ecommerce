@@ -231,7 +231,7 @@ return [
 
     ],
     'zip_origin' => env('ZIP_ORIGIN', null),
-    'limit_category_header' => 5,
+    'limit_category_header' => 90,
     'post_per_page' => 9,
     'products_list_per_page' => 12
 
