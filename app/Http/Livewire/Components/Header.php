@@ -29,8 +29,9 @@ class Header extends Component
     public function render(CategoriaService $categoryService)
     {
         $this->updateItemsCart();
-        $queryBuilder = $categoryService->whereWithoutSubCategories();
-        $queryBuilder = $categoryService->orderBy('nome', 'asc', true, $queryBuilder);
+        // $queryBuilder = $categoryService->whereWithoutSubCategories();
+        $queryBuilder = $categoryService->orderBy('nome', 'asc', true);
+
         $this->categories = $categoryService->limit(config('app.limit_category_header'), $queryBuilder);
         return view('livewire.components.header');
     }
