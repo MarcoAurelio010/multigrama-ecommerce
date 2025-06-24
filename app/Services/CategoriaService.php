@@ -198,8 +198,7 @@ class CategoriaService extends AbstractService
     public function onlyStandaloneCategories()
     {
         $parentIds = \App\Models\Categoria::whereNotNull('parent_id')->pluck('parent_id')->unique();
-        $subIds = \App\Models\Categoria::whereIn('parent_id', $parentIds)->pluck('id');
 
-        return \App\Models\Categoria::whereNotIn('id', $parentIds->merge($subIds))->whereNull('parent_id')->get();
+        return \App\Models\Categoria::whereNotIn('id', $parentIds)->get();
     }
 }
