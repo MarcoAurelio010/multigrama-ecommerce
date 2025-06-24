@@ -292,9 +292,16 @@
 
     /* ================ASIDE MENU BAG MENU================ */
     .menu-bag {
+        bottom: 0;
         width: 100vw;
         top: 113px;
         min-height: calc(100vh - 118px);
+    }
+
+    .menu-bag__cta {
+        position: sticky;
+        width: 100%;
+        flex-shrink: 0;
     }
 
     .menu-bag__header {
@@ -590,4 +597,5 @@
         width: 55px !important;
         height: 55px !important;
     }
+
 }

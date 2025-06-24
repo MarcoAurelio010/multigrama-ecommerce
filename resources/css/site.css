@@ -1,3 +1,19 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@supports (-webkit-touch-callout: none) {
+
+    a,
+    button,
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        color: inherit;
+    }
+}
+
+
 /* ================HEADER================ */
 i {
     font-size: 25px;
@@ -189,14 +205,14 @@ header {
 .menu-bag {
     position: fixed;
     top: 110px;
-    bottom: 0px;
+    bottom: 0;
     right: -100%;
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 40vw;
     min-height: calc(100vh - 90px);
     box-shadow: -10px 0px 20px #00000021;
     font-family: var(--ff-body);
-    overflow-y: scroll;
     background: var(--clr-menu-bag__background);
     color: var(--clr-menu-bag__text);
     scrollbar-width: none;
@@ -274,6 +290,7 @@ header {
     border: 1px solid #aaa;
     height: 30px;
     width: max-content;
+    width: -moz-max-content;
 }
 
 .menu-bag__item__quantity input {
@@ -281,6 +298,14 @@ header {
     width: 25px;
     text-align: center;
     -moz-appearance: textfield;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .menu-bag__item__quantity {
+        line-height: 1.2;
+        margin-top:5px;
+        height: 35px;
+    }
 }
 
 .menu-bag__item__quantity input::-webkit-outer-spin-button,
@@ -314,6 +339,9 @@ header {
 
 .menu-bag__list {
     padding: 0 50px;
+    flex-grow: 1; 
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch;
 }
 
 .menu-bag__price {
@@ -327,16 +355,17 @@ header {
 }
 
 .menu-bag__cta {
-    position: fixed;
     bottom: 0;
-    width: inherit;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    margin-top: 30px;
     padding: 30px 15px;
     align-items: center;
     background: #9bb664;
+    z-index: 9999;
+    flex-shrink: 0;
     color: #fff;
+
 }
 
 .menu-bag__cta .btn__hollow--dark {
