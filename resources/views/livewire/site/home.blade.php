@@ -17,7 +17,7 @@
                 </div>
             </div>
         </h2>
-        @livewire('components.categories.categories-list')
+        @livewire('components.categories.categories-list', ['onlyLeaf' => true])
     </section>
 
     {{-- <section class="product-releases separator container">

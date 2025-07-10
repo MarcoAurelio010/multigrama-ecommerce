@@ -190,4 +190,15 @@ class CategoriaService extends AbstractService
 
         return parent::update($category, $data);
     }
+
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection|static[]
+     */
+    public function onlyStandaloneCategories()
+    {
+        $parentIds = \App\Models\Categoria::whereNotNull('parent_id')->pluck('parent_id')->unique();
+
+        return \App\Models\Categoria::whereNotIn('id', $parentIds)->get();
+    }
 }
