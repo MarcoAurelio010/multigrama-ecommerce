@@ -200,6 +200,7 @@ class CategoriaService extends AbstractService
         $parentIds = \App\Models\Categoria::whereNotNull('parent_id')->pluck('parent_id')->unique();
 
         return \App\Models\Categoria::whereNotIn('id', $parentIds)
+        ->orderBy('parent_id')
         ->orderBy('ordem')
         ->get();
     }
