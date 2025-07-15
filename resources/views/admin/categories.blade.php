@@ -114,8 +114,9 @@
             <table id="custom-table">
                 <tr class="sub-category-row-fixed">
                     <th style="width: 10%">DATA ADIÇÃO</th>
-                    <th style="width: 10%; align-text: center;">FOTO PRINCIPAL</th>
-                    <th style="width: 10%; align-text: center;">FOTO DE FUNDO</th>
+                    <th style="width: 10%">FOTO PRINCIPAL</th>
+                    <th style="width: 10%">FOTO DE FUNDO</th>
+                    <th style="width: 5%">ORDEM</th>
                     <th>NOME</th>
                     <th style="width:50px"></th>
                     <th style="width:50px"></th>
@@ -164,7 +165,9 @@
                                         </div>
                                     </div>
                                 </td>
-
+                                <td>
+                                    <input type="number" name="ordem" class="form-control" value="{{ $subCategory->ordem }}" min="1">
+                                </td>
                                 <td>
                                     <input type="text" class="form-control add-category-name" name="nome"
                                         value="{{ $subCategory->nome }}">

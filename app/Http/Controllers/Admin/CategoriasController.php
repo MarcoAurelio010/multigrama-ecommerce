@@ -155,6 +155,7 @@ class CategoriasController extends Controller
             $data = [];
             $data['nome'] = array_key_exists('nome', $request->all()) ? $request->nome : null;
             $data['parent_id'] = $categoryId;
+            $data['ordem'] = $request->input('ordem');
 
             if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
                 $string = str_replace(' ', '-', $request->imagem->getClientOriginalName());

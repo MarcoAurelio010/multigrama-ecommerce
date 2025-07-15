@@ -42,7 +42,7 @@
                     {{ mb_strtoupper($category->nome, 'UTF-8') }}
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton-{{ $category->id }}">
-                    @foreach ($subCategories as $subCategory)
+                    @foreach ($subCategories->sortBy('ordem') as $subCategory)
                     <li>
                         <a href="{{ route('site.porcategoria', $subCategory->id) }}">
                             {{ mb_strtoupper($subCategory->nome, 'UTF-8') }}

@@ -23,7 +23,8 @@ class Categoria extends Model
         'imagem',
         'imagem_thumb',
         'parent_id',
-        'google_category_id'
+        'google_category_id',
+        'ordem',
     ];
 
     public function sub_categorias()
