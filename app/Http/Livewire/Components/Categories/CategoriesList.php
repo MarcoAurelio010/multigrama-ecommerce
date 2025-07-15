@@ -24,7 +24,9 @@ class CategoriesList extends Component
             // Apenas categorias que não são pai nem subcategoria de ninguém
             $this->categories = $categoryService->onlyStandaloneCategories();
         } else {
-            $this->categories = $categoryService->withCount('sub_categorias');
+            $this->categories = \App\Models\Categoria::whereNotNull('parent_id')
+            ->orderBy('ordem')
+            ->get();
         }
         return view('livewire.components.categories.categories-list');
     }
