@@ -86,7 +86,10 @@ class CategoriasController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . 'thumb' . $path;
-                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->fit(300)->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
+                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem_thumb'] = $filename;
             }
 
@@ -154,6 +157,30 @@ class CategoriasController extends Controller
             $data = [];
             $data['nome'] = array_key_exists('nome', $request->all()) ? $request->nome : null;
             $data['parent_id'] = $categoryId;
+
+             if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
+                $string = str_replace(' ', '-', $request->imagem->getClientOriginalName());
+                $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
+                $path = $string;
+                $filename = time() . $path;
+                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
+                $data['imagem'] = $filename;
+            }
+            
+            if ($request->hasFile('imagem_thumb') && $request->file('imagem_thumb')->isValid()) {
+                $string = str_replace(' ', '-', $request->imagem_thumb->getClientOriginalName());
+                $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
+                $path = $string;
+                $filename = time() . 'thumb' . $path;
+                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
+                    $c->aspectRatio();
+                    $c->upsize();
+                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
+                $data['imagem_thumb'] = $filename;
+            }
 
             if (empty($category)) {
                 $category = $this->categoryService->create($data);
