@@ -98,8 +98,7 @@
     </form>
     @if (isset($category))
         <div class="sub-category">
-            <form action="{{ route('admin.sub-categories.store') }}" id="form_create_subcategory" method="POST"
-                enctype="multipart/form-data">
+            <form action="{{ route('admin.sub-categories.store') }}" id="form_create_subcategory" method="POST">
                 @csrf
                 <input type="hidden" name="categoryId" value="{{ $category->id }}">
                 <div class="sub-category-header d-flex justify-content-between">
@@ -115,7 +114,8 @@
             <table id="custom-table">
                 <tr class="sub-category-row-fixed">
                     <th style="width: 10%">DATA ADIÇÃO</th>
-                    <th style="width: 10%; align-text: center;">FOTO</th>
+                    <th style="width: 10%; align-text: center;">FOTO PRINCIPAL</th>
+                    <th style="width: 10%; align-text: center;">FOTO DE FUNDO</th>
                     <th>NOME</th>
                     <th style="width:50px"></th>
                     <th style="width:50px"></th>
@@ -125,7 +125,7 @@
                         <tr>
                             <td>{{ formatDateWithoutTime($subCategory->created_at) }}</td>
                             <form action="{{ route('admin.sub-categories.store', ['id' => $subCategory->id]) }}"
-                                method="POST">
+                                method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="categoryId" value="{{ $category->id }}">
                                 <td id="imagem-sub-categoria">
@@ -146,6 +146,25 @@
                                         </div>
                                     </div>
                                 </td>
+                                <td id="imagem-de-fundo-subcategoria">
+                                    <div class="category-input-image">
+                                        <div class="drag-image">
+                                            @if (isset($subCategory) && filled($subCategory->imagem))
+                                                <div class="img-preview" style="display: block; border: none;">
+                                                    <img class="img-thumb-already-preview"
+                                                        src="{{ asset($subCategory::DIR_UPLOADS_IMAGES . '/' . $subCategory->imagem) }}"
+                                                        alt="">
+                                                </div>
+                                            @else
+                                                <div class="img-preview">
+                                                    <i class="las la-upload"></i>
+                                                </div>
+                                            @endif
+                                            <input type='file' name="imagem" class="choose-file drag-image-input" />
+                                        </div>
+                                    </div>
+                                </td>
+
                                 <td>
                                     <input type="text" class="form-control add-category-name" name="nome"
                                         value="{{ $subCategory->nome }}">

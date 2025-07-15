@@ -56,7 +56,7 @@ class CategoriasController extends Controller
         }
     }
 
-    public function store(StoreCategoryRequest $request)
+     public function store(StoreCategoryRequest $request)
     {
         try {
             $id = array_key_exists('id', $request->all()) ? $request->id : null;
@@ -86,10 +86,7 @@ class CategoriasController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . 'thumb' . $path;
-                Image::make($request->file('imagem')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
-                    $c->aspectRatio();
-                    $c->upsize();
-                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
+                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->fit(300)->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem_thumb'] = $filename;
             }
 
@@ -107,6 +104,7 @@ class CategoriasController extends Controller
         }
         return redirect()->route('admin.categories.index');
     }
+
 
 
     public function multipleDestroy(Request $request)
@@ -158,7 +156,7 @@ class CategoriasController extends Controller
             $data['nome'] = array_key_exists('nome', $request->all()) ? $request->nome : null;
             $data['parent_id'] = $categoryId;
 
-             if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
+            if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
                 $string = str_replace(' ', '-', $request->imagem->getClientOriginalName());
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
@@ -175,10 +173,7 @@ class CategoriasController extends Controller
                 $string = preg_replace('/[^A-Za-z0-9.-]/', '', $string);
                 $path = $string;
                 $filename = time() . 'thumb' . $path;
-                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->resize(1920, 500, function ($c) {
-                    $c->aspectRatio();
-                    $c->upsize();
-                })->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
+                Image::make($request->file('imagem_thumb')->getRealPath())->orientate()->fit(300)->save(Categoria::DIR_UPLOADS_IMAGES . '/' . $filename);
                 $data['imagem_thumb'] = $filename;
             }
 
