@@ -15,7 +15,6 @@ class UsersSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('users')->delete();
         DB::table('users')->insert([
             [
                 'id' => 1,
@@ -34,25 +33,9 @@ class UsersSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'id' => 2,
-                'tipo' => 1,
-                'nome' => 'Flávio Lopes',
-                'email' => 'flavio.lopes@vibryt.com.br',
-                'email_verified_at' => null,
-                'password' =>  bcrypt('123456789'),
-                'telefone' => '11952254795',
-                'cpf' => '31136541916',
-                'nascimento' => Carbon::now()->subYears(33),
-                'id_facebook' => null,
-                'id_google' => null,
-                'id_apple' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
                 'id' => 3,
-                'tipo' => 2, 
-                'nome' => 'User', 
+                'tipo' => 2,
+                'nome' => 'User',
                 'email' => 'user@peexell.com.br',
                 'email_verified_at' => null,
                 'password' =>  bcrypt('P33x3ll123'),

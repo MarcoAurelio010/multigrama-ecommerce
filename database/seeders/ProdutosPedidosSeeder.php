@@ -14,7 +14,6 @@ class ProdutosPedidosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('produtos_pedidos')->delete();
         DB::table('produtos_pedidos')->insert([
             [
                 'id' => 1,

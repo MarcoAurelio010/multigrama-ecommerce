@@ -14,7 +14,6 @@ class PostsSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('posts')->delete();
         DB::table('posts')->insert([
             [
                 'id' => 1,
