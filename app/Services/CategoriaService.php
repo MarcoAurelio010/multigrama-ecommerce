@@ -204,4 +204,5 @@ class CategoriaService extends AbstractService
         ->orderBy('ordem')
         ->get();
     }
+    
 }
