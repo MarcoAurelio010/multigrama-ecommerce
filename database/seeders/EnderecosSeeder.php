@@ -14,7 +14,6 @@ class EnderecosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('enderecos')->delete();
         DB::table('enderecos')->insert([
             [
                 'id' => 1,

@@ -14,7 +14,6 @@ class AtributosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('atributos')->delete();
         DB::table('atributos')->insert([
             [
                 'id' => 1,

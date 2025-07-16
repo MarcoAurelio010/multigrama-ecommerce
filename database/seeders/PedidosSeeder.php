@@ -15,7 +15,6 @@ class PedidosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('pedidos')->delete();
         DB::table('pedidos')->insert([
             [
                 'id' => 1,

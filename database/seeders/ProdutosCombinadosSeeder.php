@@ -15,7 +15,6 @@ class ProdutosCombinadosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('produtos_combinados')->delete();
         DB::table('produtos_combinados')->insert([
             [
                 'id' => 1,

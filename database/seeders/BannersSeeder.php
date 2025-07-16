@@ -14,7 +14,6 @@ class BannersSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('banners')->delete();
         DB::table('banners')->insert([
             [
                 'id' => 1,

@@ -14,7 +14,6 @@ class ProdutosCategoriasSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('produtos_categorias')->delete();
         DB::table('produtos_categorias')->insert([
             [
                 'id' => 1,

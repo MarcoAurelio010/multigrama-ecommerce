@@ -14,7 +14,6 @@ class ProdutosRelacionadosSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('produtos_relacionados')->delete();
         DB::table('produtos_relacionados')->insert([
             [
                 'id_produto' => 1,
