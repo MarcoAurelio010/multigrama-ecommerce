@@ -20,14 +20,9 @@ class CategoriesList extends Component
 
     public function render(CategoriaService $categoryService)
     {
-        if ($this->onlyLeaf) {
-            // Apenas categorias que não são pai nem subcategoria de ninguém
-            $this->categories = $categoryService->onlyStandaloneCategories();
-        } else {
-            $this->categories = \App\Models\Categoria::whereNotNull('parent_id')
-            ->orderBy('ordem')
-            ->get();
-        }
+     
+        $this->categories = $categoryService->StandAloneCategoriesAndSubcategories();
+        
         return view('livewire.components.categories.categories-list');
     }
 }

@@ -195,7 +195,7 @@ class CategoriaService extends AbstractService
     /**
      * @return \Illuminate\Database\Eloquent\Collection|static[]
      */
-    public function onlyStandaloneCategories()
+    public function StandAloneCategoriesAndSubcategories()
     {
         $parentIds = \App\Models\Categoria::whereNotNull('parent_id')->pluck('parent_id')->unique();
 
