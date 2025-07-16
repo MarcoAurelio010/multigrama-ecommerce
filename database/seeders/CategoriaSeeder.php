@@ -14,7 +14,6 @@ class CategoriaSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('categoria')->delete();
         DB::table('categoria')->insert([
             [
                 'id' => 1,

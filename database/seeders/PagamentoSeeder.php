@@ -15,7 +15,6 @@ class PagamentoSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('pagamentos')->delete();
         DB::table('pagamentos')->insert([
             [
                 'id' => 1,

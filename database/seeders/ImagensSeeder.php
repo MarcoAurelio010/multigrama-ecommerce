@@ -14,7 +14,6 @@ class ImagensSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('imagens')->delete();
         DB::table('imagens')->insert([
             [
                 'id' => 1,
